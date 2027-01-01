@@ -4,7 +4,7 @@ title: "Study notes on the Langlands correspondence for general linear groups ov
 
 At the end of 2026, two bodies of work were released that claim to prove the Langlands correspondence for $\mathrm{GL}_n$ over number fields, the Ramanujan conjecture, the Grand Riemann hypothesis and related results.
 
-- **The OpenAI series "The arithmetic tensor curve"** (December 31, 2026, 39 papers and Lean code): To a number field it attaches the **arithmetic tensor curve** $\mathcal C_F$, on which places appear as closed orbits and fixed points, and it matches automorphic representations with equivariant local systems on $\mathcal C_F$.
+- **[The OpenAI series "The arithmetic tensor curve"](https://github.com/openai/math/tree/a2bbc6fd79/preprints/The-arithmetic-tensor-curve-December-30-2026)** (December 31, 2026, 39 papers and Lean code): To a number field it attaches the **arithmetic tensor curve** $\mathcal C_F$, on which places appear as closed orbits and fixed points, and it matches automorphic representations with equivariant local systems on $\mathcal C_F$.
 - **[constantterm/gln](https://github.com/constantterm/gln)** (December 29, 2026, anonymous, Lean code only; below, [[constantterm26]](/references/#constantterm26)): A different proof that also treats primes as closed orbits.
 
 These notes center on the OpenAI series and collect its claims, history, terminology, the course of its proofs, and references. The work [[constantterm26]](/references/#constantterm26) serves as a point of comparison and is covered in the appendix, starting with [Theorems claimed in constantterm/gln](/constantterm-gln/claims/).

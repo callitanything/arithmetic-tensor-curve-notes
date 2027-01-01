@@ -2,7 +2,7 @@
 title: "Introduction: the arithmetic tensor curve and the Langlands correspondence"
 ---
 
-On December 31, 2026, OpenAI released "The arithmetic tensor curve" (below, the OpenAI series), a collection of 39 papers with **about 19,000 pages in total**. It claims to prove the Langlands correspondence, the Ramanujan conjecture and the Grand Riemann hypothesis for $\mathrm{GL}_n$ over an arbitrary number field. The proofs use an object built from a number field $F$, the **arithmetic tensor curve** $\mathcal C_F$. These notes summarize the construction of $\mathcal C_F$, the course of the proofs and the results, and supply history and background.
+On December 31, 2026, OpenAI released ["The arithmetic tensor curve"](https://github.com/openai/math/tree/a2bbc6fd79/preprints/The-arithmetic-tensor-curve-December-30-2026) (below, the OpenAI series), a collection of 39 papers with **about 19,000 pages in total**. It claims to prove the Langlands correspondence, the Ramanujan conjecture and the Grand Riemann hypothesis for $\mathrm{GL}_n$ over an arbitrary number field. The proofs use an object built from a number field $F$, the **arithmetic tensor curve** $\mathcal C_F$. These notes summarize the construction of $\mathcal C_F$, the course of the proofs and the results, and supply history and background.
 
 ## Function fields
 

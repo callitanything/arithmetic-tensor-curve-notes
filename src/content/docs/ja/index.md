@@ -4,7 +4,7 @@ title: "数体上の一般線形群の Langlands 対応の勉強ノート"
 
 2026 年の末に、数体上の $\mathrm{GL}_n$ の Langlands 対応、Ramanujan 予想、Grand Riemann 予想などの証明を主張する成果が 2 つ公開された。
 
-- **OpenAI 連作 "The arithmetic tensor curve"**（2026-12-31、論文 39 本と Lean コード）: 数体に、素点が閉軌道や固定点として現れる**数論的テンソル曲線**（arithmetic tensor curve） $\mathcal C_F$ を付随させ、保型表現を $\mathcal C_F$ 上の同変局所系に対応させる。
+- **[OpenAI 連作 "The arithmetic tensor curve"](https://github.com/openai/math/tree/a2bbc6fd79/preprints/The-arithmetic-tensor-curve-December-30-2026)**（2026-12-31、論文 39 本と Lean コード）: 数体に、素点が閉軌道や固定点として現れる**数論的テンソル曲線**（arithmetic tensor curve） $\mathcal C_F$ を付随させ、保型表現を $\mathcal C_F$ 上の同変局所系に対応させる。
 - **[constantterm/gln](https://github.com/constantterm/gln)**（2026-12-29、匿名、Lean コードだけ。以下 [[constantterm26]](/references/#constantterm26)）: 素数を閉軌道とみなす別の証明。
 
 このノートは OpenAI 連作を中心に、主張の一覧・歴史・用語・証明の流れ・文献をまとめる。[[constantterm26]](/references/#constantterm26) は比較の対象とし、付録 [constantterm/gln で主張されている定理の一覧](/constantterm-gln/claims/) にまとめる。

@@ -2,7 +2,7 @@
 title: "序論: 数論的テンソル曲線と Langlands 対応"
 ---
 
-OpenAI は 2026 年 12 月 31 日に、39 本の論文、**合計約 19,000 ページ**からなる "The arithmetic tensor curve"（以下、OpenAI 連作）を公開した。任意の数体上の $\mathrm{GL}_n$ について、Langlands 対応、Ramanujan 予想、Grand Riemann 予想を証明したと主張するもので、証明には、数体 $F$ から作られる**数論的テンソル曲線**（arithmetic tensor curve） $\mathcal C_F$ が使われる。このノートでは、 $\mathcal C_F$ の構成と証明の流れ、得られる結果を要約し、歴史と背景知識を補う。
+OpenAI は 2026 年 12 月 31 日に、39 本の論文、**合計約 19,000 ページ**からなる ["The arithmetic tensor curve"](https://github.com/openai/math/tree/a2bbc6fd79/preprints/The-arithmetic-tensor-curve-December-30-2026)（以下、OpenAI 連作）を公開した。任意の数体上の $\mathrm{GL}_n$ について、Langlands 対応、Ramanujan 予想、Grand Riemann 予想を証明したと主張するもので、証明には、数体 $F$ から作られる**数論的テンソル曲線**（arithmetic tensor curve） $\mathcal C_F$ が使われる。このノートでは、 $\mathcal C_F$ の構成と証明の流れ、得られる結果を要約し、歴史と背景知識を補う。
 
 ## 関数体の場合
 
