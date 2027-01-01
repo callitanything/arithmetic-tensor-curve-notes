@@ -1,5 +1,5 @@
 ---
-title: "数体上の一般線形群の Langlands 対応の勉強ノート"
+title: "数体上の GLn Langlands 対応の勉強ノート"
 ---
 
 2026 年の末に、数体上の $\mathrm{GL}_n$ の Langlands 対応、Ramanujan 予想、Grand Riemann 予想などの証明を主張する成果が 2 つ公開された。

@@ -1,5 +1,5 @@
 ---
-title: "Study notes on the Langlands correspondence for general linear groups over number fields"
+title: "Study notes on the Langlands correspondence for GLn over number fields"
 ---
 
 At the end of 2026, two bodies of work were released that claim to prove the Langlands correspondence for $\mathrm{GL}_n$ over number fields, the Ramanujan conjecture, the Grand Riemann hypothesis and related results.
