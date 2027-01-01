@@ -1,0 +1,8 @@
+{
+  "heading.anchorLabel": "「{{title}}」へのリンク",
+  "pagefind.zero_results": "「[SEARCH_TERM]」に一致するページはありません",
+  "pagefind.many_results": "「[SEARCH_TERM]」の検索結果: [COUNT] 件",
+  "pagefind.one_result": "「[SEARCH_TERM]」の検索結果: [COUNT] 件",
+  "pagefind.searching": "「[SEARCH_TERM]」を検索しています…",
+  "pagefind.load_more": "さらに表示"
+}

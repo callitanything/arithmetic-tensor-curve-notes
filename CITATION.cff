@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the page you used and the commit you read. Cite the original paper for a result from the literature."
+title: "Notes on the Arithmetic Tensor Curve"
+authors:
+  - name: "callitanything"
+version: "2027-01-01"
+repository-code: "https://github.com/callitanything/arithmetic-tensor-curve-notes"
+url: "https://callitanything.github.io/arithmetic-tensor-curve-notes/"
+license: CC-BY-4.0
+keywords:
+  - Langlands correspondence
+  - arithmetic tensor curve
+  - automorphic representations
+  - Galois representations
+  - number theory
+preferred-citation:
+  type: website
+  title: "Notes on the Arithmetic Tensor Curve"
+  authors:
+    - name: "callitanything"
+  year: 2027
+  version: "2027-01-01"
+  url: "https://callitanything.github.io/arithmetic-tensor-curve-notes/"
+  license: CC-BY-4.0
