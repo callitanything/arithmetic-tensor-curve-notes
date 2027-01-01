@@ -37,7 +37,7 @@ $\rho$ が既約であることと、 $\Pi$ がカスプ的であることは同
 
 ### Grand Riemann 予想
 
-`GrandRiemann`（23636 行）は、ユニタリな isobaric 和とその対について、完備 $L$ 関数の解析接続と関数等式、および極を除いた後の零点が全て $\mathop{\mathrm{Re}}s=1/2$ にあることを主張する。同じ定理の最後の連言肢は、Mathlib の定義による ζ の Riemann 予想 `_root_.RiemannHypothesis` である。
+`GrandRiemann`（23636 行）は、ユニタリな isobaric 和とその対について、完備 $L$ 関数の解析接続と関数等式、および極を除いた後の零点が全て $\mathop{\mathrm{Re}}s=1/2$ にあることを主張する。`GrandRiemann` を含む定理 `riemann_hypothesis_standard_and_pairs`（37634 行）の最後の連言肢は、Mathlib の定義による ζ の Riemann 予想 `_root_.RiemannHypothesis` である。
 
 ### 強 Artin 予想
 
@@ -47,7 +47,7 @@ $\rho$ が既約であることと、 $\Pi$ がカスプ的であることは同
 
 予想の内容は [モチーフと Fontaine–Mazur 予想](/background/motives-and-fontaine-mazur/) で説明する。
 
-[[constantterm26]](/references/#constantterm26) には `FontaineMazur` という名前の命題が 2 つある（`Challenge.lean` の 25646 行と 31282 行）。どちらも、多様体から来ることは主張していない。半単純で連続な $\rho$ について、主に次の条件が同値だと述べる。
+`Challenge.lean` には `FontaineMazur` という名前の命題が 3 つある。33872 行のものは、Frobenius 重み 1 で Hodge–Tate 重みが 0 と 1 の場合に、多様体から来るための同値条件を述べる。一般の場合を扱う 2 つ（25646 行と 31282 行）は、多様体から来ることを主張していない。この 2 つは、半単純で連続な $\rho$ について、主に次の条件が同値だと述べる。
 
 - $\rho$ は幾何的である。
 - $\rho$ は、 $L$ 代数的な isobaric 和に対応する。

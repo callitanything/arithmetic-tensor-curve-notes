@@ -98,7 +98,7 @@ $\overline\rho_{E,3}$ と $\overline\rho_{E,5}$ がどちらも可約になる�
 
 ## Langlands 予想の研究への影響
 
-Wiles 以前は、Artin 表現や CM の場合を除くと、Galois から保型への向きを示す一般的な方法がなかった。Taylor–Wiles の方法は、問題を次の 2 つに分けた。
+Wiles 以前は、像が可解な 2 次元の Artin 表現や CM の場合などを除くと、Galois から保型への向きを示す一般的な方法がなかった。Taylor–Wiles の方法は、問題を次の 2 つに分けた。
 
 - **剰余表現の保型性**: mod $p$ 表現が保型的か。 $\mathbb Q$ 上の 2 次元の奇な場合は Serre 予想で、後に証明された（Khare と Wintenberger、2009 年）[[KhareWintenberger09]](/references/#kharewintenberger09)。
 - **持ち上げ**: 局所条件を制御した変形環と Hecke 環の比較。

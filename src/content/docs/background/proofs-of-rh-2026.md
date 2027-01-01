@@ -93,7 +93,7 @@ Dirichlet $L$ 関数を対象とする。整数を微分することにあたる
 
 Alpöge は、この証明を「Stepanov の議論の子孫」と説明している [[Alpoge26]](/references/#alpoge26)。きっかけは OpenAI の 10 月 1 日の原稿である。その原稿は、補助的な行列式が素数の高い冪で割り切れることを、Frobenius による合同式で示し、Landau–Siegel 零点がないことを導く [[LandauSiegel26]](/references/#landausiegel26)。Alpöge は、これを「重複度のない Stepanov」と読み、重複度を加える方法を探した。
 
-OpenAI は 9 月 30 日と 10 月 5 日にも、 $\mathop{\mathrm{Re}}s\gt7/8$、 $\mathop{\mathrm{Re}}s\gt11/12$ に零点がないことを示す原稿を書いている（quasi-Riemann 予想）。指標の族についての平均を使う方法で、Stepanov の方法とは異なる [[QuasiRH26]](/references/#quasirh26)、[[QuasiRH26b]](/references/#quasirh26b)。
+OpenAI は 9 月 30 日と 10 月 5 日にも、全ての Dirichlet $L$ 関数（ζ を含む）が、それぞれ $\mathop{\mathrm{Re}}s\gt7/8$、 $\mathop{\mathrm{Re}}s\gt11/12$ に零点をもたないと主張する原稿を書いている（quasi-Riemann 予想）。指標の族についての平均を使う方法で、Stepanov の方法とは異なる [[QuasiRH26]](/references/#quasirh26)、[[QuasiRH26b]](/references/#quasirh26b)。
 
 ### 高さを 2 通りに評価する方法（12 月、Alpöge ら）
 

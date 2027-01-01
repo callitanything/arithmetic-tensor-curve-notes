@@ -37,7 +37,7 @@ $$
 
 | 主題 | 結び目と 3 次元多様体 | 素数と数体 |
 |---|---|---|
-| 被覆と類体論 | $H_1(M)\simeq\mathrm{Gal}(M^{\mathrm{ab}}/M)$（Hurewicz） | イデアル類群 $\simeq\mathrm{Gal}(k^{\mathrm{ab}}/k)$（不分岐類体論） |
+| 被覆と類体論 | $H_1(M)\simeq\mathrm{Gal}(M^{\mathrm{ab}}/M)$（Hurewicz） | イデアル類群 $\simeq\mathrm{Gal}(H_k/k)$。 $H_k$ は Hilbert 類体（不分岐類体論） |
 | 群の表示 | 絡み目群の冪零商の関係式 $[x_i,y_i]=1$（Milnor） | $G_S$ の最大 pro- $l$ 商の関係式 $x_i^{p_i-1}[x_i,y_i]=1$（Koch） |
 | 高次の絡み | Milnor 不変量。長さ 2 は絡み数 | 数論的 Milnor 不変量。長さ 2 は冪剰余記号、長さ 3 は Rédei の 3 重記号 |
 | 分岐被覆の 1 次ホモロジー | $l$ 次巡回分岐被覆の $H_1$ の階数を、高次の絡み行列で決める | $l$ 次巡回拡大の類群の階数を、同じ形の行列で決める。Rédei の公式を含む |
@@ -52,7 +52,7 @@ $$
 
 どの行にも適当な仮定が付く。たとえば、零点の行では自明な表現を別に扱う。 $\alpha$ はメリディアン、 $\gamma$ は $\mathbb Z_p$ 拡大の Galois 群の生成元である。
 
-岩澤主予想は、有理数体の円分 $\mathbb Z_p$ 拡大では Mazur と Wiles が 1984 年に証明したが、モチーフへ一般化した形は予想である。結び目の側の対応する主張は、定理として成り立つ。
+岩澤主予想は、円分体の塔 $\mathbb Q(\mu_{p^\infty})$ の類群については（ $p$ は奇素数）Mazur と Wiles が 1984 年に証明したが、モチーフへ一般化した形は予想である。結び目の側の対応する主張は、定理として成り立つ。
 
 ### Alexander 多項式と岩澤多項式
 
@@ -60,7 +60,7 @@ $$
 
 | 手順 | 結び目 $K$ | 素数 $p$ |
 |---|---|---|
-| 1. 分岐を $K$ または $p$ に限る | 補空間 $X=S^3\setminus K$ | $\mathrm{Spec}(\mathbb Z)\setminus\lbrace p\rbrace$ |
+| 1. 分岐を $K$ または $p$ に限る | 補空間 $X=S^3\setminus K$ | $\mathrm{Spec}(\mathcal O_k)\setminus\lbrace\mathfrak p\rbrace$。 $k$ は、 $p$ の上の素点が $\mathfrak p$ だけである数体（例: $\mathbb Q(\mu_p)$ ） |
 | 2. アーベル被覆の無限の塔をとる | 無限巡回被覆 $X_\infty\to X$、群は $\mathbb Z$ | $\mathbb Z_p$ 拡大 $k_\infty/k$、群は $\mathbb Z_p$ |
 | 3. 塔の上の 1 次ホモロジーをとる | $H_1(X_\infty)$ | 類群の $p$ 部分の逆極限 $H_\infty$ |
 | 4. 群環上の加群とみなす | $\mathbb Z[t^{\pm1}]$ 加群 | $\mathbb Z_p[[T]]$ 加群（ $\gamma$ と $1+T$ が対応） |
@@ -83,7 +83,7 @@ $R=T$ の役割は [Taylor–Wiles の方法](/background/taylor-wiles/) で説�
 
 **局所 Galois 群**: トーラスの基本群ではロンジチュードとメリディアンが可換だが、局所体では、Frobenius の持ち上げ $\sigma$ と惰性の生成元 $\tau$ が $\tau^{q-1}[\tau,\sigma]=1$ を満たす（ $q$ は剰余体の位数）。位相幾何の側は、形の上で $q=1$ の場合にあたる。
 
-**相互法則の符号**: $p$ と $q$ がどちらも 4 を法として 1 に合同でないときは、 $\left(\frac pq\right)=-\left(\frac qp\right)$ となり、絡み数の対称性と合わない。Kapranov と Smirnov は、 $\mathrm{Spec}(\mathbb Z)$ を $S^3$ とみなすのは単純化しすぎで、より一般の 3 次元多様体を使えば類似を回復できると説明した [[Deninger23, §2]](/references/#deninger23)。
+**相互法則の符号**: 相異なる奇素数 $p$、 $q$ がどちらも 4 を法として 3 に合同なときは、 $\left(\frac pq\right)=-\left(\frac qp\right)$ となり、絡み数の対称性と合わない。Kapranov と Smirnov は、 $\mathrm{Spec}(\mathbb Z)$ を $S^3$ とみなすのは単純化しすぎで、より一般の 3 次元多様体を使えば類似を回復できると説明した [[Deninger23, §2]](/references/#deninger23)。
 
 ## この類似から先の 2 つの方向
 

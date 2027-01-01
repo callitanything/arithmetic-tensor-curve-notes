@@ -58,7 +58,7 @@ Galois から保型への向きは、階数についての帰納法による。G
 - Arinkin、Gaitsgory、Kazhdan、Raskin、Rozenblyum、Varshavsky は、 $\mathrm{Bun}_G$ 上の、冪零な特異台をもつ層の圏の Frobenius の跡が、不分岐な保型形式の空間になることを示した [[AGKRRV21]](/references/#agkrrv21)。
 - Gaitsgory と Raskin は、標数 0 の結果を使って、正標数の幾何学的 Langlands 予想の一部を証明した [[GaitsgoryRaskin25]](/references/#gaitsgoryraskin25)。標数には条件が付き、 $\mathrm{GL}_n$ では標数が $n$ より大きいことを仮定する。不分岐な保型形式の空間は、 $G=\mathrm{GL}_n$ では $\widehat G$ 局所系のモジュライの双対化層の大域切断と一致し、一般の $G$ ではその直和因子になる [[Scholze26, §4.3]](/references/#scholze26)。圏同値から保型形式の空間を得る手順は、[幾何学的 Langlands 予想](/history/geometric/#関数体-圏同値から保型形式へ)で説明する。
 
-Yun と Zhang は、 $\mathrm{PGL}_2$ の不分岐な場合に、leg の数 $r$ の shtuka のモジュライ上のサイクルの交叉数を、 $L$ 関数の中心での $r$ 階微分と結びつけた [[YunZhang17]](/references/#yunzhang17)。数体の Gross–Zagier 公式は $r=1$ にあたり、 $r\ge2$ の類似は知られていない。
+Yun と Zhang は、 $\mathrm{PGL}_2$ の不分岐な場合に、偶数 $r$ について、leg の数 $r$ の shtuka のモジュライ上のサイクルの交叉数を、 2 次拡大へ底変換した $L$ 関数の中心での $r$ 階微分と結びつけた [[YunZhang17]](/references/#yunzhang17)。数体の Gross–Zagier 公式は、 $r=1$ の場合の類似にあたり、 $r\ge2$ の類似は知られていない。
 
 ## 2026 年 12 月に公開された関手性の証明の主張
 

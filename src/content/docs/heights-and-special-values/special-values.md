@@ -51,7 +51,7 @@ BSD 予想の主要項の公式には、周期、高さの行列式、Tate–Sha
 
 XV の主定理は、(1) の両辺が $\mathrm{vol}(G_2)/\mathrm{vol}(G_1)$ に等しいと主張する [[TensorCurveXV26, 定理 1.1]](/references/#tensorcurvexv26)。体積の計算と (1) は別々に証明され、両者を結ぶところで、[[StrongBSD26]](/references/#strongbsd26) の主要項の公式を使う。したがって、論文 XV は BSD 予想の新しい証明ではない。
 
-体積による表示の利点は、 $G_2$ を、 $A(F)$ の階数や $\mathrm{III}$ の有限性を仮定せずに定義できることである [[TensorCurveXV26, §1.1]](/references/#tensorcurvexv26)。
+体積による表示の利点は、 $G_2$ を、 $A(F)$ の有限生成性や $\mathrm{III}$ の有限性を仮定せずに定義できることである。 $G_2$ がコンパクトであることは、この 2 つの有限性がともに成り立つことと同値になる [[TensorCurveXV26, §1、命題 3.1]](/references/#tensorcurvexv26)。
 
 ### 符号と整数性
 

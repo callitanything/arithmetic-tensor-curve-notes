@@ -54,7 +54,7 @@ Kapustin と Witten は 2006 年に、この双対性を 4 次元の $N=4$ 超�
 | 形 | 保型側（ $G$ ） | 双対側（ $\widehat G$ ） |
 |---|---|---|
 | de Rham | $D$ 加群 | 平坦接続のモジュライ上の層 |
-| Betti [[BenZviNadler16]](/references/#benzvinadler16) | 冪零な特異台をもつ層。構成可能とは限らない | $\pi_1$ の表現のモジュライ（指標多様体）上の層 |
+| Betti [[BenZviNadler16]](/references/#benzvinadler16) | 冪零な特異台をもつ層。構成可能とは限らない | $\pi_1$ の表現のモジュライ（指標スタック）上の層 |
 | 制限型（restricted variation）[[AGKRRV20]](/references/#agkrrv20) | 冪零な特異台をもつ $\ell$ 進層など | restricted variation をもつ局所系のモジュライ上の層 |
 | 量子（quantum）[[Stoyanovsky06]](/references/#stoyanovsky06)、[[Gaitsgory16]](/references/#gaitsgory16) | $\mathrm{Bun}_G$ 上の、レベル $c$ の twisted $D$ 加群 | $\mathrm{Bun}_{\widehat G}$ 上の、レベル $-1/(rc)$ の twisted $D$ 加群 |
 
@@ -88,7 +88,7 @@ twisted $D$ 加群は、 $\mathrm{Bun}_G$ 上の行列式直線束の「 $c$ に
 - 放物型誘導と両立することから、Eisenstein 級数の部分を除いたカスプ的な部分に問題を帰着する（論文 III）。
 - カスプ的な部分で同値を示す（論文 IV、V）。
 
-証明されたのは不分岐な場合である。分岐を許す場合と、局所幾何学的 Langlands 対応は残る。2025 年には、Gaitsgory と Raskin が正標数の場合への移行を行った [[GaitsgoryRaskin25]](/references/#gaitsgoryraskin25)。制限型の圏同値が、 $\mathrm{GL}_n$ では、標数 0 か、標数が $n$ より大きい体上で示され、一般の $G$ では、右辺をいくつかの連結成分に限った形で示された [[Gaitsgory25, §1.4]](/references/#gaitsgory25)、[[GaitsgoryRaskin25, §0.1]](/references/#gaitsgoryraskin25)。
+証明されたのは不分岐な場合である。分岐を許す場合と、局所幾何学的 Langlands 対応は残る。2025 年には、Gaitsgory と Raskin が正標数の場合への移行を行った [[GaitsgoryRaskin25]](/references/#gaitsgoryraskin25)。制限型の圏同値は、標数 0 では全ての $G$ で示されている。正標数では、 $\mathrm{GL}_n$ の場合が、標数が $n$ より大きいときに示され、一般の $G$ の場合が、右辺をいくつかの連結成分に限った形で示された [[Gaitsgory25, §1.4]](/references/#gaitsgory25)、[[GaitsgoryRaskin25, §0.1]](/references/#gaitsgoryraskin25)。
 
 Ben-Zvi、Sakellaridis、Venkatesh は、 $L$ 関数の特殊値と周期の関係を、双対なハミルトン空間の組として定式化した（[相対 Langlands 双対性](/history/relative-langlands/)）[[BZSV24]](/references/#bzsv24)。
 
@@ -123,7 +123,7 @@ $\mathrm{LocSys}^{\mathrm{arithm}}_{\widehat G}$ は、 $\mathrm{LocSys}^{\mathr
 
 - Zhu は、大域 Langlands パラメータのスタックが数体ではまだないことなどを理由に、関数体の予想にあたるものの正確な定式化を見送った。期待するのは、Shimura 多様体のコホモロジーを、パラメータのスタック上の連接層で表す公式である [[Zhu20, §4.7]](/references/#zhu20)。
 - Emerton、Gee、Hellmann は、 $p$ 進係数の Langlands 対応について、大域の場合も含めて圏同値を望むのは妥当に見えるが、正確な予想は文献にないと述べた [[EGH22, 注意 1.4.6]](/references/#egh22)。大域 Galois 表現のモジュライスタックは定義している [[EGH22, §9.1]](/references/#egh22)。
-- Scholze は、 $\mathrm{Spec}(\mathbb Z)$ 上の shtuka の理論を目標に掲げ、現時点では構成できないと明記した [[Scholze26, §1.5]](/references/#scholze26)。
+- Scholze は、 $\mathrm{Spec}(\mathbb Z)$ 上の shtuka の理論を目標に掲げ、現時点では構成できないと明記した。同じ節の脚注は、[[constantterm26]](/references/#constantterm26) に定義の提案が現れたことに触れ、講義の内容との関係は分からないとしている [[Scholze26, §1.5]](/references/#scholze26)。
 
 このため、数体では、コホモロジーの公式や、個々の表現の対応の形で主張が述べられる。2026 年 12 月末に公開された OpenAI 連作と [[constantterm26]](/references/#constantterm26) の主張も、個々の表現の対応であり、式 (1) のような圏同値ではない。OpenAI 連作は、数論的テンソル曲線 $\mathcal C_F$ を構成するが、その上の $G$ 束のモジュライは、確認した範囲では定義していない。
 

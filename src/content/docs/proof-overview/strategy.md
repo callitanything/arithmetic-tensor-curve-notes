@@ -68,7 +68,7 @@ OpenAI 連作は、Dedekind $\zeta$ 関数の Riemann 予想と Artin $L$ 関数
 - **Galois 表現から同変局所系へ**: Frobenius の固有値の絶対値と半単純性を示した後（論文 V）、Frobenius の跡を、数論的テンソル曲線の 2 点での切断の比較によって、 $K_F$ の指標として実現する。
 - **同変局所系から Galois 表現へ**: 素数での跡の代数性と高さの評価を示し、 $\ell$ 進の補間で Galois 群上の連続関数を作る。この関数を既約な Galois 表現の跡に分解し、各成分が幾何的であることを示す。
 
-どちらの証明も、志村多様体のコホモロジーや、Taylor–Wiles の方法による保型性の持ち上げを使わない [[TensorCurveGuide26, §2.4]](/references/#tensorcurveguide26)。
+どちらの証明も、カスプ保型表現との対応を使わない [[TensorCurveGuide26, §2.4]](/references/#tensorcurveguide26)。志村多様体のコホモロジーや、Taylor–Wiles の方法による保型性の持ち上げも、論文 V と VI には現れない。
 
 
 

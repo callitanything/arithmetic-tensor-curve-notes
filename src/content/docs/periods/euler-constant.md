@@ -21,7 +21,7 @@ $M$ は Kontsevich–Zagier の周期を全て含むので、 $\gamma$ は周期
 | Fresán と Jossen | 指数周期についての予想を仮定して、周期の体の上で超越的であることを導いた |
 | 論文 XXIX（2026 年） | 予想を仮定せずに、 $M$ 上で超越的であると主張する |
 
-Belkale と Brosnan、Fresán と Jossen の結果は、論文 XXIX の序論による。2026 年以前は、 $\gamma$ が無理数であることも証明されていなかった [[Lagarias13]](/references/#lagarias13)。
+Belkale と Brosnan、Fresán と Jossen の結果は、論文 XXIX の序論による。2025 年以前は、 $\gamma$ が無理数であることも証明されていなかった [[Lagarias13]](/references/#lagarias13)。
 
 ## 展開係数の定義
 

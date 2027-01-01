@@ -105,7 +105,7 @@ $V$ が幾何的であるという仮定は、手順 1 で使われる。精度 
 
 次に、代数的な複素表現 $S$ から $\ell$ 進表現を構成する。主要な場合は $F=\mathbb Q$、 $w=0$ で、証明は次の順に進む。
 
-1. **跡の代数性**: $S$ と双対 $S^\vee$ を組み合わせて、 $S$ を含む自己双対な表現 $\tau$ を作る。有限個を除く素数 $p$ で、 $\tau(h_p)$ の冪の跡は 1 つの数体に属し、その高さは有界である [[TensorCurveVI26, 定理 70.1]](/references/#tensorcurvevi26)。 $S$ が代数的であるという仮定は、ここで使われる。
+1. **跡の代数性**: $S$ と双対 $S^\vee$ を組み合わせて、 $S$ を含む自己双対な表現 $\tau$ を作る。有限個を除く素数 $p$ で、 $\tau(h_p)$ の冪の跡は 1 つの数体に属し、 $\tau(h_p)$ の固有値の高さは、任意の $\epsilon\gt0$ について $O((\log p)^{1+\epsilon})$ である [[TensorCurveVI26, 定理 70.1]](/references/#tensorcurvevi26)。 $S$ が代数的であるという仮定は、ここで使われる。
 2. **有限群上の関数**: 跡を素イデアル $\lambda\mid\ell$ の冪を法として考えると、値は有限個になり、数論的テンソル曲線のある有限被覆の対称性の群で定義された関数とみなせる。このような有限被覆は、全て数体の拡大に対応する [[TensorCurveVI26, 定理 82.1]](/references/#tensorcurvevi26)。したがって、この関数は $G_{\mathbb Q}$ 上の関数になる。
 3. **表現の跡への分解**: 冪 $\lambda^k$ の $k$ を大きくした極限を $f$ とすると、 $f=\sum_ic_i\mathrm{tr}V_i$ と書ける。 $V_i$ は互いに同型でない既約な $\ell$ 進表現で、 $c_i$ は 0 でない有理数である [[TensorCurveVI26, 定理 93.1]](/references/#tensorcurvevi26)。
 4. **de Rham 条件**: 手順 1 の高さの評価から、全ての $V_i$ が幾何的であることが従う [[TensorCurveVI26, 定理 107.1]](/references/#tensorcurvevi26)。
@@ -132,7 +132,7 @@ $\ell$ の変更は、 $V$ を $Z_F$ の表現 $R_F(V)$ に移し、それに対
 ## 対応に含まれない主張
 
 - **多様体の存在**: 幾何的な $V$ が多様体のコホモロジーに現れるという Fontaine–Mazur 予想は、この対応からは従わない。一部の場合は論文 XVII が扱う（[OpenAI 連作での Fontaine–Mazur 予想](/background/motives-and-fontaine-mazur/#openai-連作での-fontainemazur-予想)）。
-- **表現の間の写像**: 対応は同型類の間の全単射である。テンソル積と両立する自然な写像の対応、つまり圏としての対応は与えられていない [[TensorCurveVI26, §1.4]](/references/#tensorcurvevi26)。
+- **表現の間の写像**: 対応は同型類の間の全単射である。テンソル積と両立する自然な写像の対応、つまり圏としての対応は、論文 VI では与えられていない [[TensorCurveVI26, §1.4]](/references/#tensorcurvevi26)。係数を $\mathbb C$ に広げた圏同値は、論文 XIII が与える（[Higgs 束と表現の拡大](/extensions-and-selmer-groups/higgs-bundles/)）。
 - **Galois 表現の拡大**: 対応の対象は半単純な Galois 表現に限られる。半単純でない Galois 表現は、論文 IX 以降で扱われる。
 
 

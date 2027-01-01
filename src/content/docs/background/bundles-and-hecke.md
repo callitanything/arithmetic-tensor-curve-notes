@@ -10,7 +10,7 @@ title: "束のモジュライと Hecke modification"
 
 ## 保型形式から層への置き換え
 
-$X$ を有限体 $\mathbb F_q$ 上の曲線とすると、不分岐な保型形式は $\mathrm{Bun}_G(\mathbb F_q)$ 上の関数である（[shtuka](/background/shtukas/) の式 (1)）。
+$G$ を分裂する簡約群、 $X$ を有限体 $\mathbb F_q$ 上の曲線とすると、不分岐な保型形式は $\mathrm{Bun}_G(\mathbb F_q)$ 上の関数である（[shtuka](/background/shtukas/) の式 (1)）。
 
 $\mathrm{Bun}_G$ 上の $\ell$ 進層 $\mathcal F$ からは、各点での Frobenius の跡をとって関数が得られる（Grothendieck の **function–sheaf correspondence**）。
 
@@ -22,7 +22,7 @@ $$
 
 ## Hecke modification
 
-$\mathrm{GL}_n$ の場合、点 $x\in X$ での型 $r$ の **Hecke modification**とは、ベクトル束の包含 $\mathcal E'\subset\mathcal E$ で、商 $\mathcal E/\mathcal E'$ が $x$ に台をもつ $r$ 次元の空間であるものをいう。 $\mathcal E$ を固定すると、modification は $\mathcal E$ の $x$ でのファイバーの商、つまり Grassmann 多様体の点で決まる。
+$\mathrm{GL}_n$ の場合、点 $x\in X$ での型 $r$ の **Hecke modification**とは、ベクトル束の包含 $\mathcal E(-x)\subset\mathcal E'\subset\mathcal E$ で、商 $\mathcal E/\mathcal E'$ が $r$ 次元であるものをいう。 $\mathcal E$ を固定すると、modification は $\mathcal E$ の $x$ でのファイバーの商、つまり Grassmann 多様体の点で決まる。
 
 この対応を使い、 $\mathcal E'$ 上の層を引き戻して $\mathcal E$ 上へ積分する操作が Hecke 関手 $\mathbb H_{r,x}$ である。関数の場合は、Hecke 作用素 $T_p$ の「指数 $p$ の部分格子についての和」にあたる。
 
@@ -59,7 +59,7 @@ $$
 
 ## 幾何学的 Langlands 予想（圏同値）
 
-固有層を 1 つずつ作る代わりに、全ての $\sigma$ をまとめて扱う。 $\widehat G$ 局所系のモジュライを $\mathrm{LocSys}_{\widehat G}$ とすると、期待される主張は次の形になる。
+固有層を 1 つずつ作る代わりに、全ての $\sigma$ をまとめて扱う。 $\widehat G$ 局所系のモジュライを $\mathrm{LocSys}_{\widehat G}$ とすると、幾何学的 Langlands 予想の主張は次の形になる。標数 0 の体上では、不分岐な場合の証明が 2024 年に発表された（[幾何学的 Langlands 予想の歴史](/history/geometric/)）。
 
 $$
 D(\mathrm{Bun}_G)\simeq\mathrm{IndCoh}_{\mathrm{Nilp}}(\mathrm{LocSys}_{\widehat G})

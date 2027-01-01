@@ -2,13 +2,13 @@
 title: "constantterm/gln の Lean コードの構成"
 ---
 
-[[constantterm26]](/references/#constantterm26) の Lean ファイルは 129,497 個ある。同じ主題の定義と定理が複数のフォルダに分かれ、Riemann 予想は対象ごとに、shtuka は互いに異なる定義ごとに、別の場所にある。ここでは、フォルダの内容と、主な概念の場所をまとめる。
+[[constantterm26]](/references/#constantterm26) の Lean ファイルは 129,497 個ある（直下の `Challenge.lean` を含む）。同じ主題の定義と定理が複数のフォルダに分かれ、Riemann 予想は対象ごとに、shtuka は互いに異なる定義ごとに、別の場所にある。ここでは、フォルダの内容と、主な概念の場所をまとめる。
 
 証明の数学的な流れは [constantterm/gln の証明戦略](/constantterm-gln/strategy/) で、主張の内容は [constantterm/gln の定理の一覧](/constantterm-gln/claims/) で説明する。
 
 ## 読むときの注意
 
-- **説明文がない**: README はなく、Lean の説明用コメント（docstring）は 1 つもない。概念の意図は、定義と使われ方から推測するしかない。
+- **説明文がない**: ここで参照する版 `2e2c0bfdd88e` に README はなく（次の版 `9924a353b78b` で、主張を数行で挙げる README が加わった）、Lean の説明用コメント（docstring）は 1 つもない。概念の意図は、定義と使われ方から推測するしかない。
 - **主張と証明が別の場所にある**: 主張は `Challenge.lean` 1 つにまとめられ、証明は `Results` にある。`Challenge.lean` は、主張に必要な定義を各フォルダから写している。同じ定義が 2 か所にあるのは、このためである。
 - **フォルダ名と名前空間が違う**: たとえば `GaussianModel/Foundations` の名前空間は `GaussianFoundations` である。
 - **同じ名前の別の定義がある**: `Shtuka`、`Curve`、`Ramanujan`、`RiemannHypothesis` などは、名前空間を確認しないと区別できない。
@@ -103,7 +103,7 @@ title: "constantterm/gln の Lean コードの構成"
 
 Drinfeld の定義に最も近いのは局所的な `Carrier.Shtuka` で、数体上の大域的な対象ではない。`ShtukaCondition` は、正の実数による拡大を Frobenius の代わりに使い、不変性の破れが leg に集中する形とみなせる。ただし `Challenge.lean` には現れず、第三者の検査の対象にも入っていない。
 
-Scholze は 2026 年の講義ノート [[Scholze26]](/references/#scholze26) の脚注 6 で、[[constantterm26]](/references/#constantterm26) に $\mathop{\mathrm{Spec}}\mathbb Z$ 上の shtuka の定義の提案が現れたことに触れ、"The relation to the contents of this course is not clear to me" と述べている。
+Scholze は 2026 年の講義ノート [[Scholze26]](/references/#scholze26) の脚注 6 で、[[constantterm26]](/references/#constantterm26) に $\mathop{\mathrm{Spec}}\mathbb Z$ 上の shtuka の定義の提案が現れ、"resolving virtually all the questions mentioned above, via very heavy use of AI"（講義で挙げた問いのほぼ全てを、AI を大量に使って解決する）と述べている。講義の内容との関係は "not clear to me" としている。
 
 ### 定義のファイル
 

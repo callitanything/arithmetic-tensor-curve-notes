@@ -24,7 +24,7 @@ $Z_F$ は大域 Langlands 群であり、(1) によって局所 Langlands 群の
 | $\mathbb R$ 成分が $\log q_v$ の元 | 時間 $\log q_v$ だけ流して軌道を 1 周した後、 $K_F$ の元の作用で出発点に戻す。Weil 群での像は、数論的 Frobenius の持ち上げになる |
 | $\mathbb R$ 成分が 0 の元 | $K_F$ の元だけで点を固定する。全体は、惰性群 $I_v$ と $\mathrm{SU}(2)$ の積になる |
 
-$\mathbb R$ 成分が $\log q_v$ の元の 1 つを $z_v=(\log q_v,h_v)$ と書く。原稿では first return と呼ばれる。 $v$ が不分岐で、 $\mathrm{SU}(2)$ が自明に作用する表現では、 $z_v$ の作用は共役を除いて 1 つに定まる。
+$\mathbb R$ 成分が $\log q_v$ の元の 1 つを $z_v=(\log q_v,h_v)$ と書く。原稿では first return と呼ばれる。 惰性群 $I_v$ と $\mathrm{SU}(2)$ がともに自明に作用する（ $v$ で不分岐な）表現では、 $z_v$ の作用は共役を除いて 1 つに定まる。
 
 惰性群の、上付き番号による分岐フィルトレーションも、切断の測定から復元される。
 
@@ -44,7 +44,7 @@ $$
 y^2+xy=x^3+p
 $$
 
-を使って示される [[TensorCurveIII26, 定理 14.1]](/references/#tensorcurveiii26)。この曲線は $Z_{\mathbb Q}$ の 2 次元表現を定める。固定群の元のうち、 $\mathbb R$ 成分が $\log p$ のもの全体で跡を平均すると $p^{-1/2}$、 $2\log p$ のもの全体では $p^{-1}$ になる。平均が 0 でないことから、惰性群は自明に作用する。もし $\mathrm{SU}(2)$ も自明に作用するなら、2 つの平均は、1 つの行列 $B\in\mathrm{SL}_2(\mathbb C)$ の $\mathrm{tr}B$ と $\mathrm{tr}(B^2)=(\mathrm{tr}B)^2-2$ に等しいはずだが、上の値はこの関係を満たさない。
+を使って示される [[TensorCurveIII26, 定理 14.1]](/references/#tensorcurveiii26)。この曲線は $Z_{\mathbb Q}$ の 2 次元表現を定める。切断の次数から、固定群の元の上の確率測度が定まる。この測度で、 $\mathbb R$ 成分が $\log p$ の元の跡を平均すると $p^{-1/2}$、 $2\log p$ の元では $p^{-1}$ になる。平均が 0 でないことから、惰性群は自明に作用する。もし $\mathrm{SU}(2)$ も自明に作用するなら、2 つの平均は、1 つの行列 $B\in\mathrm{SL}_2(\mathbb C)$ の $\mathrm{tr}B$ と $\mathrm{tr}(B^2)=(\mathrm{tr}B)^2-2$ に等しいはずだが、上の値はこの関係を満たさない。
 
 ## Euler 因子
 

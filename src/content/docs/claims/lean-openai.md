@@ -20,8 +20,8 @@ $F$ は任意の数体、 $n$ は任意の正の整数である。「主張の�
 
 | ファイル | Lean コードの主張 | 主張の範囲外 |
 |---|---|---|
-| `HeckeRiemannHypothesis` | ユニタリな Hecke 指標の Euler 積が有理型に接続され、 $0\lt\mathop{\mathrm{Re}}s\lt1$ にある零点は全て臨界線上にある。自明な指標の場合として、Dedekind $\zeta$ 関数を含む | 関数等式、零点を固有値にもつ作用素 |
-| `GrandRiemannHypothesis` | 有限個の素点を除いた標準 $L$ 関数と Rankin–Selberg $L$ 関数について、 $\mathop{\mathrm{Re}}s\gt0$ にある零点は全て臨界線上にあり、極は全て $\mathop{\mathrm{Re}}s=1$ にある 1 位の極である | 完備 $L$ 関数、関数等式 |
+| `HeckeRiemannHypothesis` | ユニタリな Hecke 指標の Euler 積が有理型に接続され、 $0\lt\mathop{\mathrm{Re}}s\lt1$ にある零点は全て臨界線上にある。自明な指標の場合として、Dedekind $\zeta$ 関数を含む | 関数等式、零点の虚部を固有値にもつ作用素 |
+| `GrandRiemannHypothesis` | 有限個の素点を除いた標準 $L$ 関数と Rankin–Selberg $L$ 関数について、 $\mathop{\mathrm{Re}}s\gt0$ の範囲で、零点は全て臨界線上にあり、極は全て $\mathop{\mathrm{Re}}s=1$ にある 1 位の極である | 完備 $L$ 関数、関数等式 |
 | `GeneralizedRamanujan` | ユニタリなカスプ保型表現の局所成分は、全ての素点で緩増加である。不分岐素点の Satake パラメータの絶対値は 1 である | |
 | `GlobalLanglandsGroup` | コンパクト群 $K$ があり、 $\mathbb R\times K$ の $n$ 次元既約ユニタリ表現と、ユニタリなカスプ保型表現が、同型を除いて一対一に対応する。不分岐素点では Satake パラメータが一致する | 分岐素点と無限素点での局所パラメータとの一致、局所 Langlands 群の埋め込み、数論的テンソル曲線との関係 |
 | `LanglandsFunctoriality` | $\mathrm{GL}_{n_j}(\mathbb C)$ の積から $\mathrm{GL}_m(\mathbb C)$ への連続準同型ごとに、カスプ保型表現の組を isobaric 和へ移せる。不分岐素点では Satake パラメータが一致する | 底変換、保型誘導、分岐素点での対応 |
@@ -33,7 +33,7 @@ $F$ は任意の数体、 $n$ は任意の正の整数である。「主張の�
 
 | ファイル | Lean コードの主張 | 主張の範囲外 |
 |---|---|---|
-| `GaloisReciprocity` | 既約で幾何的な $p$ 進表現は、代数的なカスプ保型表現と整数からなる組と、一対一に対応する。不分岐素点（ $p$ の上も含む）での一致、Hodge–Tate 重みと無限素点のパラメータの一致、実素点での符号の一致も含む | 分岐素点で、局所 Langlands 対応の**値**が一致すること |
+| `GaloisReciprocity` | 既約で幾何的な $p$ 進表現は、ユニタリなカスプ保型表現 $\pi$ と整数 $w$ の組のうち、 $\pi$ を $\lvert\det\rvert^{-w/2}$ で捻ると代数的になるものと、一対一に対応する。不分岐素点（ $p$ の上も含む）での一致、Hodge–Tate 重みと無限素点のパラメータの一致、実素点での符号の一致も含む | 分岐素点で、局所 Langlands 対応の**値**が一致すること |
 | `WeightMonodromy` | 数体の幾何的な $p$ 進表現が、既約であるか、ほとんど全ての素点で一定の Frobenius 重みをもつなら、重みモノドロミー予想の形の条件が、 $p$ の上も含む全ての有限素点で成り立つ。半単純な Galois 表現では Frobenius の作用も半単純である | $p$ 進体上の多様体についての主張 |
 | `HasseWeil` | 純次元で滑らかで固有な多様体の、次数ごとの $L$ 関数が有理型に接続され、関数等式を満たし、完備化の零点の実部が一定である | 保型性。悪い還元の素点の Euler 因子、無限素点の因子、導手が、多様体のコホモロジーから定まること |
 | `BlochKato` | Frobenius 重みが $-1$ の幾何的な Galois 表現について、 $s=0$ での零点の位数が Selmer 群の次元に等しい | ほかの重みの場合 |

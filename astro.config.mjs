@@ -4,6 +4,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import baseLinks from './plugins/base-links.mjs';
 import headingIds from './plugins/heading-ids.mjs';
+import mathCompounds from './plugins/math-compounds.mjs';
 import mermaid from './plugins/mermaid.mjs';
 import sidebar from './sidebar.mjs';
 
@@ -17,19 +18,20 @@ export default defineConfig({
   site: 'https://callitanything.github.io',
   base,
   markdown: {
-    remarkPlugins: [remarkMath, headingIds, mermaid, [baseLinks, { base }]],
+    remarkPlugins: [remarkMath, headingIds, mathCompounds, mermaid, [baseLinks, { base }]],
     rehypePlugins: [rehypeKatex],
   },
   integrations: [
     starlight({
       title,
+      expressiveCode: { frames: false },
       head: [
         { tag: 'meta', attrs: { property: 'og:image', content: image } },
         { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
         { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
         { tag: 'meta', attrs: { property: 'og:image:alt', content: title } },
       ],
-      locales: { root: { label: '日本語', lang: 'ja' } },
+      locales: { root: { label: '日本語', lang: 'ja' }, en: { label: 'English', lang: 'en' } },
       customCss: ['katex/dist/katex.min.css', './src/styles/site.css'],
       components: { Footer: './src/components/Footer.astro' },
       social: [{ icon: 'github', label: 'GitHub', href: `https://github.com/callitanything/${repository}` }],

@@ -1,12 +1,14 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
-const about = import.meta.env.BASE_URL.replace(/\/$/, '') + '/about/';
+const english = Astro.currentLocale === 'en';
+const about = import.meta.env.BASE_URL.replace(/\/$/, '') + (english ? '/en/about/' : '/about/');
+const license = `https://creativecommons.org/licenses/by/4.0/deed.${english ? 'en' : 'ja'}`;
 ---
 
 <Default />
 <p class="credit">
-	callitanything · <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> ·
-	<a href={about}>このサイトについて</a>
+	callitanything · <a href={license} rel="license">CC BY 4.0</a> ·
+	<a href={about}>{english ? 'About this site' : 'このサイトについて'}</a>
 </p>
 
 <style>
@@ -24,9 +26,19 @@ const about = import.meta.env.BASE_URL.replace(/\/$/, '') + '/about/';
 		const { default: mermaid } = await import('mermaid');
 		const draw = async () => {
 			const dark = document.documentElement.dataset.theme === 'dark';
-			mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default', fontFamily: getComputedStyle(document.body).fontFamily });
+			mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default', flowchart: { nodeSpacing: 20, rankSpacing: 40, padding: 10 }, fontFamily: getComputedStyle(document.body).fontFamily });
 			for (const [i, { el, source }] of diagrams.entries()) {
-				el.innerHTML = (await mermaid.render(`diagram-${i}`, source)).svg;
+				// A diagram wider than the page is hard to read. Turn it if the other direction fits better,
+				// and let it scroll in place rather than shrink below 75%.
+				const turned = source.replace(/^(\s*flowchart )(TD|LR)/, (_, head, way) => head + (way === 'TD' ? 'LR' : 'TD'));
+				const width = (svg: string) => Number(svg.match(/viewBox="\S+ \S+ (\S+)/)?.[1]);
+				let { svg } = await mermaid.render(`diagram-${i}`, source);
+				if (width(svg) * 0.75 > el.clientWidth) {
+					const other = (await mermaid.render(`diagram-${i}-turned`, turned)).svg;
+					if (width(other) < width(svg)) svg = other;
+				}
+				el.innerHTML = svg;
+				el.querySelector('svg')!.style.minWidth = `${Math.round(width(svg) * 0.75)}px`;
 				el.dataset.drawn = '';
 			}
 		};

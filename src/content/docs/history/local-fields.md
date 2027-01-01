@@ -38,7 +38,7 @@ Laumon らと Harris らの証明は大域的である。局所表現を大域�
 ## 非アルキメデス的局所体の一般の簡約群の場合
 
 - **岩堀不変ベクトルをもつ表現**: Kazhdan と Lusztig が、中心が連結な分裂群について、Hecke 環の表現論から分類した [[KazhdanLusztig87]](/references/#kazhdanlusztig87)。
-- **古典群**: Arthur が、準分裂な直交群と斜交群の緩増加表現の $L$ パケットを、跡公式から構成した [[Arthur13]](/references/#arthur13)。証明は、twisted weighted fundamental lemma という未証明の補題を仮定している [[AGIKMS24, 要旨]](/references/#agikms24)。
+- **古典群**: Arthur が、準分裂な直交群と斜交群の緩増加表現の $L$ パケットを、跡公式から構成した [[Arthur13]](/references/#arthur13)。証明は、twisted weighted fundamental lemma という、2024 年の時点で未証明の補題を仮定している [[AGIKMS24, 要旨]](/references/#agikms24)。
 - **正標数**: Genestier と V. Lafforgue が、任意の簡約群の半単純なパラメータを、restricted shtuka から構成した [[GenestierLafforgue17]](/references/#genestierlafforgue17)。
 
 ## $p$ 進局所 Langlands 対応
@@ -61,7 +61,7 @@ $$
 D(\mathrm{Bun}_G,\overline{\mathbb Q}_\ell)\simeq\mathrm{IndCoh}(\mathrm{LocSys}_{\widehat G})
 $$
 
-この式は、関数の細かい条件を省いた略式の形である [[Scholze26, 予想 4.2]](/references/#scholze26)。関数体の大域理論（shtuka）と幾何学的 Langlands 対応の方法が、ここで $p$ 進体に移された。実数体についても、Scholze が、twistor $\mathbb P^1$ を使って局所 Langlands 対応を幾何化する枠組みを、2024 年の草稿で作った。草稿には予想の正確な形がまだ書かれておらず、主結果は、局所志村多様体の類似のコホモロジーに $L$ パラメータを実現する定理である [[Scholze24, 序論]](/references/#scholze24)。
+この式は、関手の細かい条件を省いた略式の形である [[Scholze26, 予想 4.2]](/references/#scholze26)。関数体の大域理論（shtuka）と幾何学的 Langlands 対応の方法が、ここで $p$ 進体に移された。実数体についても、Scholze が、twistor $\mathbb P^1$ を使って局所 Langlands 対応を幾何化する枠組みを、2024 年の草稿で作った。草稿には予想の正確な形がまだ書かれておらず、主結果は、局所志村多様体の類似のコホモロジーに $L$ パラメータを実現する定理である [[Scholze24, 序論]](/references/#scholze24)。
 
 ### 圏論的局所 Langlands 予想の現状
 
@@ -80,7 +80,7 @@ $c_\psi$ は、Whittaker 層への spectral action $\mathcal E\mapsto\mathcal E\
 - 右辺には、全ての $m\ge0$ で $\mathrm{Ext}^{3m}(P,P)\ne0$ となる対象 $P$ がある。 $P$ は、自明な剰余パラメータに台をもつ。
 - 圏同値は Ext を保つので、両立しない。
 
-原因は、双対群 $\mathrm{SL}_2$ の標数 2 での性質にある。Lie 環 $\mathfrak{sl}_2$ のスカラー行列 $I$ が、標数 2 では跡 0 の不変元になる。また、 $\mathrm{SL}_2$ の有理コホモロジーが高い次数まで残る。
+原因は、双対群 $\mathrm{SL}_2$ の標数 2 での性質にある。Lie 環 $\mathfrak{sl}_2$ のスカラー行列 $I$ が、標数 2 では跡 0 の不変元になる。また、標準表現の Frobenius 捻り $V^{(1)}$ の対称冪を係数とする $\mathrm{SL}_2$ の有理コホモロジーは、いくらでも高い次数で 0 にならない [[LiChoZhang26, 命題 3.3]](/references/#lichozhang26)。
 
 Fargues と Scholze も、悪い素数では「冪零な特異台」の条件に修正が必要になりうると、予想の直後に書いていた [[FarguesScholze21, §I.10]](/references/#farguesscholze21)。反例が否定するのは整係数でのもとの形だけで、 $\overline{\mathbb Q}_\ell$ 係数の予想には及ばない [[LiChoZhang26, §1]](/references/#lichozhang26)。
 

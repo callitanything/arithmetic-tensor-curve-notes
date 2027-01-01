@@ -8,11 +8,11 @@ OpenAI は 2026 年 12 月 31 日に、39 本の論文、**合計約 19,000 ペ�
 
 $C$ を有限体 $\mathbb F_q$ 上の射影的で滑らかな曲線とする。 $C$ の $\zeta$ 関数に対する Riemann 予想は、Weil が 1940 年代に、曲面 $C\times C$ 上の対角線と Frobenius のグラフの交点数を使って証明した。 $C$ の関数体上の $\mathrm{GL}_n$ の Langlands 対応は、L. Lafforgue が 2002 年に、 $C$ 上の shtuka のモジュライ空間のコホモロジーから導いた（[関数体の Langlands 予想の歴史](/history/function-fields/)）。
 
-数体の場合、整数環のスペクトルは素イデアルを閉点とする 1 次元のスキームで、この点では $C$ と似ている。しかし、 $\mathop{\mathrm{Spec}}\mathbb Z$ は有限体上の曲線ではないので Frobenius をもたず、 $\mathop{\mathrm{Spec}}\mathbb Z$ どうしの直積も曲面にならない。 Weil や Lafforgue の証明は、このままでは数体に移せない。
+数体の場合、整数環のスペクトルは 0 でない素イデアルを閉点とする 1 次元のスキームで、この点では $C$ と似ている。しかし、 $\mathop{\mathrm{Spec}}\mathbb Z$ は有限体上の曲線ではないので Frobenius をもたず、 $\mathop{\mathrm{Spec}}\mathbb Z$ どうしの直積も曲面にならない。 Weil や Lafforgue の証明は、このままでは数体に移せない。
 
 ## 数論的テンソル曲線
 
-Deninger は 1990 年代に、数体には実数 $\mathbb R$ の作用（流れ）をもつ空間が付随し、素数 $p$ は長さ $\log p$ の閉軌道として、 $\zeta$ 関数の零点はコホモロジーへの流れの作用の固有値として現れると予想した（[Spec Z を曲線とみなす構想](/background/spec-z-as-a-curve/)）。 $\mathcal C_F$ は流れをもつ商スタックで、有限素点は閉軌道、無限素点は固定点になり、完備 $L$ 関数の零点は $\mathcal C_F$ 上の調和 1 形式への流れの作用から求まる。有限次拡大 $F'/F$ には、有限次の被覆 $\mathcal C_{F'}\to\mathcal C_F$ が対応する。
+Deninger は 1990 年代に、数体には実数 $\mathbb R$ の作用（流れ）をもつ空間が付随し、素数 $p$ は長さ $\log p$ の閉軌道として、 $\zeta$ 関数の零点はコホモロジーへの作用で、流れの生成作用素の固有値として現れると予想した（[Spec Z を曲線とみなす構想](/background/spec-z-as-a-curve/)）。 $\mathcal C_F$ は流れをもつ商スタックで、有限素点は閉軌道、無限素点は固定点になり、完備 $L$ 関数の零点は $\mathcal C_F$ 上の調和 1 形式への流れの作用から求まる。有限次拡大 $F'/F$ には、有限次の被覆 $\mathcal C_{F'}\to\mathcal C_F$ が対応する。
 
 $C$ を $\mathbb F_q$ の代数閉包に底変換した曲線を $\overline C$、その $q$ 乗 Frobenius を $\mathrm{Fr}$ とすると、関数体と数体の対応は次のようになる。
 
@@ -44,6 +44,6 @@ Ramanujan 予想と Grand Riemann 予想は、対応する $Z_F$ の表現のユ
 
 ## このノートの読み方
 
-背景から順に読む場合と、証明を中心に読む場合の順序を、[数体上の一般線形群の Langlands 対応の勉強ノート](/#読む順) に示した。 $\mathcal C_F$ の性質を認めて数論に応用する場合は [ユーザーガイド](/introduction/user-guide/) を、 $\mathcal C_F$ 上の代数幾何や層の理論に関心がある場合は [数論的テンソル曲線を底空間とする数論の展望](/introduction/outlook/) を参照されたい。
+背景から順に読む場合と、証明を中心に読む場合の順序を、[README](/#読む順) に示した。 $\mathcal C_F$ の性質を認めて数論に応用する場合は [ユーザーガイド](/introduction/user-guide/) を、 $\mathcal C_F$ 上の代数幾何や層の理論に関心がある場合は [数論的テンソル曲線を底空間とする数論の展望](/introduction/outlook/) を参照されたい。
 
 

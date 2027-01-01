@@ -1,5 +1,6 @@
 /* Wide formulas scroll in place instead of widening the page on a phone. */
 .katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 0.25em; }
+.math-compound { white-space: nowrap; }
 pre.mermaid { overflow-x: auto; border: 0; padding: 0; background: none; text-align: center; font-family: var(--__sl-font); }
 @media (max-width: 50rem) { .site-title { font-size: var(--sl-text-sm); } }
 pre.mermaid:not([data-drawn]) { color: transparent; }

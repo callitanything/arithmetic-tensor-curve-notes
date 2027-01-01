@@ -38,7 +38,7 @@ $X$ を数体 $F$ 上の滑らかで射影的な多様体とする。 $X$ の $i
 
 | 種類 | 係数 | 付加構造 |
 |---|---|---|
-| Betti | $\mathbb Q$ | 複素共役 |
+| Betti（埋め込み $F\hookrightarrow\mathbb C$ ごと） | $\mathbb Q$ | 実の埋め込みでは、複素共役の作用 |
 | de Rham | $F$ | Hodge フィルトレーション |
 | $\ell$ 進エタール（素数 $\ell$ ごと） | $\mathbb Q_\ell$ | $G_F$ の作用 |
 
@@ -49,7 +49,7 @@ $X$ を数体 $F$ 上の滑らかで射影的な多様体とする。 $X$ の $i
 - **楕円曲線** $E$: $h^1(E)$ は 2 次元である。 $\ell$ 進実現は、Tate 加群 $V_\ell E=\varprojlim E[\ell^n]\otimes\mathbb Q$ の双対になる。
 - **Tate モチーフ**: $\mathbb Q(-1)=h^2(\mathbb P^1)$ は 1 次元で、 $\ell$ 進実現は円分指標の逆になる。これによるテンソル積を **Tate 捻り**という。
 - **Artin モチーフ**: 0 次元の多様体から生じ、像が有限な Galois 表現に対応する。
-- **モジュラー形式**: 重み $k\ge2$ の Hecke 固有形式 $f$ には、2 次元のモチーフが付随する [[Scholl90]](/references/#scholl90)。
+- **モジュラー形式**: 重み $k\ge2$ のカスプ形式の新形式 $f$ には、 $f$ の Hecke 固有値が生成する体を係数とする、2 次元のモチーフが付随する [[Scholl90]](/references/#scholl90)。
 
 楕円曲線では、Galois 表現はモチーフの情報を同種の違いを除いて失わない。Faltings の定理により、2 つの楕円曲線（一般にアーベル多様体）が $F$ 上で同種であることと、 $V_\ell$ が $G_F$ の表現として同型であることは同値である [[Faltings83]](/references/#faltings83)。一般のモチーフについては Tate 予想がこれにあたる。
 
@@ -57,11 +57,11 @@ $X$ を数体 $F$ 上の滑らかで射影的な多様体とする。 $X$ の $i
 
 $G_F$ の $\ell$ 進表現は連続的に変形でき、その大半は代数多様体と関係がない。
 
-**例**: 円分指標 $\chi_\ell:G_{\mathbb Q}\to\mathbb Z_\ell^\times$ の、 $1+\ell\mathbb Z_\ell$ への射影を $\langle\chi_\ell\rangle$ とする（ $\ell$ は奇素数）。任意の $s\in\mathbb Z_\ell$ について、 $\langle\chi_\ell\rangle^s$ は連続な指標で、 $\ell$ の外で不分岐である。しかし、多様体のコホモロジーに現れるのは $s$ が整数の場合に限られる。Hodge–Tate 重みにあたるのが $s$ で、多様体から来る Galois 表現では Hodge–Tate 重みが整数になるためである。
+**例**: 円分指標 $\chi_\ell:G_{\mathbb Q}\to\mathbb Z_\ell^\times$ の、 $1+\ell\mathbb Z_\ell$ への射影を $\langle\chi_\ell\rangle$ とする（ $\ell$ は奇素数）。任意の $s\in\mathbb Z_\ell$ について、 $\langle\chi_\ell\rangle^s$ は連続な指標で、 $\ell$ の外で不分岐である。しかし、多様体のコホモロジーに現れるのは $s$ が整数の場合に限られる。この指標の Hodge–Tate 重みは $-s$ にあたり、多様体から来る Galois 表現では Hodge–Tate 重みが整数になるためである。
 
 モチーフから来る Galois 表現 $\rho$ は、次の 2 条件を満たす。
 
-1. 有限個を除く全ての素点で不分岐である。 $X$ がよい還元をもつ素点では、smooth and proper base change から従う。
+1. 有限個を除く全ての素点で不分岐である。 $\ell$ の上になく、 $X$ がよい還元をもつ素点では、smooth and proper base change から従う。
 2. $\ell$ の上の全ての素点で de Rham である。 $p$ 進 Hodge 理論の比較定理から従う。
 
 この 2 条件を満たす Galois 表現を**幾何的**という。条件 2 が、上の例のような $p$ 進的な変形を除く。
@@ -73,13 +73,13 @@ $G_F$ の $\ell$ 進表現は連続的に変形でき、その大半は代数多
 この予想は、局所的な条件だけから、大域的な幾何の存在を導く。次の帰結からも、強さが分かる。
 
 - 全ての素点で不分岐な $\ell$ 進表現は、像が有限になる。Serre は当初この主張を疑い、反例を探したが見つからなかった [[Calegari21, 脚注 4]](/references/#calegari21)。
-- Hodge–Tate 重みを固定した幾何的な変形は、有限個しかない（次節）。
+- Hodge–Tate 重みと、 $\ell$ の上での分岐の型を固定した幾何的な変形は、有限個しかない（次節）。
 
 ## 変形環と Fontaine–Mazur 予想
 
 絶対既約な剰余表現 $\overline\rho:G_F\to\mathrm{GL}_n(k)$（ $k$ は標数 $\ell$ の有限体）を固定する。Mazur の**普遍変形環**は、 $\overline\rho$ の持ち上げで、有限集合 $S$ の外で不分岐なものを全て分類する [[Mazur89]](/references/#mazur89)。その点の空間は、一般に正の次元をもつ。
 
-$\ell$ の上の素点で de Rham という条件と Hodge–Tate 重みを課すと、商の環 $R$ が得られる。Fontaine–Mazur 予想を仮定すると、 $R$ の $\overline{\mathbb Q}_\ell$ 値点はモチーフに対応する。さらに相互律を仮定すると、有限次元の空間に属する保型形式に対応する。したがって、 $R$ の $\overline{\mathbb Q}_\ell$ 値点は**有限個**だと予想される [[Calegari21, §1.1]](/references/#calegari21)。この点と保型形式を実際に対応させるのが、Taylor–Wiles の方法である。
+$\ell$ の上の素点で、de Rham という条件を課し、Hodge–Tate 重みと、惰性群の作用の型（inertial type）を固定すると、商の環 $R$ が得られる。分岐の型を固定しないと、円分指標から得られる位数有限の指標だけで、無限個の変形が生じる。Fontaine–Mazur 予想を仮定すると、 $R$ の $\overline{\mathbb Q}_\ell$ 値点はモチーフに対応する。さらに相互律を仮定すると、有限次元の空間に属する保型形式に対応する。したがって、 $R$ の $\overline{\mathbb Q}_\ell$ 値点は**有限個**だと予想される [[Calegari21, §1.1]](/references/#calegari21)。この点と保型形式を実際に対応させるのが、Taylor–Wiles の方法である。
 
 ## 相互律を経由する Fontaine–Mazur 予想の証明
 

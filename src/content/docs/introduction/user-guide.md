@@ -15,7 +15,7 @@ $\mathcal C_F$ には、**大域 Langlands 群** $Z_F=\mathbb R\times K_F$ が�
 保型表現や Galois 表現を $Z_F$ の表現に置き換えると、テンソル積や誘導などの構成を、群の表現論の範囲で行える。その結果を再び保型表現や Galois 表現に翻訳する。 $L$ 関数の零点と極は、 $\mathcal C_F$ 上の調和形式から求まる。
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["カスプ保型表現、Galois 表現、<br/>多様体のコホモロジー"] -->|"Langlands 対応など"| V["大域 Langlands 群 Z_F の表現"]
   V -->|"テンソル積、制限、誘導、分解"| W["大域 Langlands 群 Z_F の別の表現"]
   W -->|"Langlands 対応など"| B["保型表現、Galois 表現"]
@@ -42,7 +42,7 @@ $\mathcal C_F$ の構成は、tensor price と呼ばれる補助的なデータ�
 | 数論的対象 | 大域 Langlands 群 $Z_F$ の表現 | 出典 |
 |---|---|---|
 | Artin 表現 | $Z_F\to K_F\to G_F$ による引き戻し | 構成から従う |
-| ユニタリな Hecke 指標 | 全射 $Z_F\to F^\times\backslash\mathbb A_F^\times$ による引き戻し | [[TensorCurveI26, 定理 23.1]](/references/#tensorcurvei26) |
+| ユニタリな Hecke 指標 $\chi$ | 全射 $Z_F\to F^\times\backslash\mathbb A_F^\times$ による $\chi^{-1}$ の引き戻し（次の行の $n=1$ の場合） | [[TensorCurveI26, 定理 23.1]](/references/#tensorcurvei26)、[[TensorCurveGuide26, §2.2]](/references/#tensorcurveguide26) |
 | $\mathrm{GL}_n(\mathbb A_F)$ のユニタリなカスプ保型表現 $\pi$ | $n$ 次元既約ユニタリ表現 $V_\pi$（一対一対応） | [[TensorCurveVIII26, 定理 1.1、1.2]](/references/#tensorcurveviii26) |
 | 半単純で幾何的な $\ell$ 進 Galois 表現 | 代数的な表現（一対一対応） | [[TensorCurveVI26, 定理 1.1]](/references/#tensorcurvevi26) |
 | 固有かつ滑らかな多様体の $i$ 次コホモロジー | 双対の半単純化に対応する代数的な表現 | [[TensorCurveVI26, 定理 1.1、系 113.3]](/references/#tensorcurvevi26) |
@@ -98,7 +98,7 @@ $n=2$ のときの下界 $1/8$ は、Ramakrishnan が 1994 年に $\mathrm{GL}_2
 
 ### レベル 1 の Maass 形式の Sato–Tate 分布
 
-$\pi$ を、レベル 1 の Maass カスプ形式が定める $\mathrm{GL}_2(\mathbb A_{\mathbb Q})$ の保型表現とし、素数 $p$ での Satake パラメータの和を $a_p$ とする。 $\pi$ に対応する Galois 表現は知られていないが、Galois 群の代わりに $K_{\mathbb Q}$ の像を調べることで、 $a_p$ が Sato–Tate 分布に従うことを示せる。
+$\pi$ を、レベル 1 の Maass カスプ形式で、Hecke 固有形式であるものが定める $\mathrm{GL}_2(\mathbb A_{\mathbb Q})$ の保型表現とし、素数 $p$ での Satake パラメータの和を $a_p$ とする。 $\pi$ に対応する Galois 表現は知られていないが、Galois 群の代わりに $K_{\mathbb Q}$ の像を調べることで、 $a_p$ が Sato–Tate 分布に従うことを示せる。
 
 1. $V=V_\pi$ は 2 次元既約ユニタリ表現である。 $\pi$ の中心指標は自明なので、 $\det V$ と $\mathbb R$ の作用は自明である。したがって、 $V$ の像 $G$ は $\mathrm{SU}(2)$ の閉部分群になる。
 2. $\mathrm{SU}(2)$ の閉部分群のうち、 $\mathbb C^2$ に既約に作用するものは、 $\mathrm{SU}(2)$ 全体、極大トーラスの正規化群、または有限群である。
@@ -144,7 +144,7 @@ $\pi$ を、レベル 1 の Maass カスプ形式が定める $\mathrm{GL}_2(\ma
 
 ### 表現の拡大
 
-$\mathbb R$ は $Z_F=\mathbb R\times K_F$ の中心に含まれるので、 $\mathbb R$ が異なる指標で作用する 2 つの表現の拡大は、必ず分裂する。たとえば、楕円曲線の有理点は Galois 表現の非自明な拡大を定めるが、 $Z_F$ の表現の拡大としては分裂し、有理点の情報が失われる。このような拡大は、調和形式や Higgs 束を使って扱う。
+$\mathbb R$ は $Z_F=\mathbb R\times K_F$ の中心に含まれるので、 $\mathbb R$ が異なる指標で作用する 2 つの表現の拡大は、必ず分裂する。たとえば、楕円曲線の位数無限の有理点は Galois 表現の非自明な拡大を定めるが、 $Z_F$ の表現の拡大としては分裂し、有理点の情報が失われる。このような拡大は、調和形式や Higgs 束を使って扱う。
 
 ### 循環論法
 

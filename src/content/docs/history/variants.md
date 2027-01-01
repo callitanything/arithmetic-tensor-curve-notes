@@ -20,8 +20,8 @@ title: "さまざまな Langlands 対応"
 |---|---|---|
 | [幾何学的 Langlands](/history/geometric/) | 保型形式を $\mathrm{Bun}_G$ 上の層に変え、圏同値を主張する | 標数 0 の体上の曲線の不分岐な場合は、2024 年に証明が公開された [[GLC24a]](/references/#glc24a) |
 | 分岐のある幾何学的 Langlands、局所幾何学的 Langlands | 局所系に特異点を許す。局所版では、ループ群 $G((t))$ の作用する圏を考える | Frenkel と Gaitsgory が予想の形を提案した [[FrenkelGaitsgory06, 要旨]](/references/#frenkelgaitsgory06)。一般には未解決 |
-| [量子幾何学的 Langlands](/history/geometric/#量子幾何学的-langlands-予想) | 両辺をレベル $c$ で変形し、 $G$ と $\widehat G$ を対称にする | 予想 |
-| [圏論的局所 Langlands](/history/local-fields/#圏論的局所-langlands-予想の現状) | 局所体で、表現の集合の対応を圏同値に強める | 一般には予想 [[FarguesScholze21]](/references/#farguesscholze21) |
+| [量子幾何学的 Langlands](/history/geometric/#量子幾何学的-langlands-予想) | 両辺をレベル $c$ で変形し、 $G$ と $\widehat G$ を対称にする | 予想。有理数でない $c$ について、OpenAI が 2026 年 10 月に証明を主張した |
+| [圏論的局所 Langlands](/history/local-fields/#圏論的局所-langlands-予想の現状) | 局所体で、表現の集合の対応を圏同値に強める | 一般には予想 [[FarguesScholze21]](/references/#farguesscholze21)。2026 年には、 $\mathrm{GL}_n$ の場合の証明と、整係数の場合の反例を主張する原稿が公開された |
 | 実簡約群の幾何化 | Fargues と Scholze の方法を実数体に移す | Scholze が 2024 年の草稿で枠組みを作った。予想の正確な形は、まだ書かれていない [[Scholze24, 序論]](/references/#scholze24) |
 | 解析的 Langlands | 局所体上の曲線で、層の代わりに $\mathrm{Bun}_G$ 上の $L^2$ 空間と、Hecke 作用素の固有値を考える | Etingof、Frenkel、Kazhdan の予想 [[EFK21]](/references/#efk21)、[[EFK23]](/references/#efk23) |
 
