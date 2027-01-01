@@ -11,6 +11,7 @@ import sidebar from './sidebar.mjs';
 const repository = 'arithmetic-tensor-curve-notes';
 const title = 'Notes on the Arithmetic Tensor Curve';
 const base = `/${repository}`;
+const image = `https://callitanything.github.io${base}/og.png`;
 
 export default defineConfig({
   site: 'https://callitanything.github.io',
@@ -22,6 +23,12 @@ export default defineConfig({
   integrations: [
     starlight({
       title,
+      head: [
+        { tag: 'meta', attrs: { property: 'og:image', content: image } },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: title } },
+      ],
       locales: { root: { label: '日本語', lang: 'ja' } },
       customCss: ['katex/dist/katex.min.css', './src/styles/site.css'],
       components: { Footer: './src/components/Footer.astro' },
