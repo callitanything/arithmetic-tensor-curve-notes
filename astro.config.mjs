@@ -6,7 +6,7 @@ import baseLinks from './plugins/base-links.mjs';
 import headingIds from './plugins/heading-ids.mjs';
 import mathCompounds from './plugins/math-compounds.mjs';
 import mermaid from './plugins/mermaid.mjs';
-import sidebar from './sidebar.mjs';
+import sidebar, { slugs } from './sidebar.mjs';
 
 // The name of the GitHub repository. The site is served at https://<owner>.github.io/<repository>/.
 const repository = 'arithmetic-tensor-curve-notes';
@@ -17,6 +17,8 @@ const image = `https://callitanything.github.io${base}/og.png`;
 export default defineConfig({
   site: 'https://callitanything.github.io',
   base,
+  // English pages were first published under /en/.
+  redirects: Object.fromEntries(slugs.map((s) => [`/en/${s}`, `${base}/${s && `${s}/`}`])),
   markdown: {
     remarkPlugins: [remarkMath, headingIds, mathCompounds, mermaid, [baseLinks, { base }]],
     rehypePlugins: [rehypeKatex],
@@ -31,7 +33,7 @@ export default defineConfig({
         { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
         { tag: 'meta', attrs: { property: 'og:image:alt', content: title } },
       ],
-      locales: { root: { label: '日本語', lang: 'ja' }, en: { label: 'English', lang: 'en' } },
+      locales: { root: { label: 'English', lang: 'en' }, ja: { label: '日本語', lang: 'ja' } },
       customCss: ['katex/dist/katex.min.css', './src/styles/site.css'],
       components: { Footer: './src/components/Footer.astro' },
       social: [{ icon: 'github', label: 'GitHub', href: `https://github.com/callitanything/${repository}` }],

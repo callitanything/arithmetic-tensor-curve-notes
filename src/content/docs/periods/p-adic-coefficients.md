@@ -1,90 +1,88 @@
 ---
-title: "p 進 L 関数の展開係数"
+title: "Expansion coefficients of p-adic L-functions"
 ---
 
-$\zeta$ 関数や Dirichlet の $L$ 関数には、素数 $p$ ごとに、 $p$ 進数を変数とする $p$ 進 $L$ 関数がある。[Euler 定数と L 関数の展開係数](/periods/euler-constant/) では、複素数の $L$ 関数の展開係数 $J_{U,d}$ を調べた。このファイルでは、論文 XXIX が扱う、 $p$ 進 $L$ 関数の展開係数 $\lambda_d$ を説明する。
+For each prime $p$, the $\zeta$ function and Dirichlet $L$-functions have $p$-adic $L$-functions, whose variable is a $p$-adic number. [Euler's constant and expansion coefficients of L-functions](/periods/euler-constant/) discussed the expansion coefficients $J_{U,d}$ of complex $L$-functions. This page describes the expansion coefficients $\lambda_d$ of $p$-adic $L$-functions, also treated in Paper XXIX.
 
-$p$ 進 $L$ 関数は、Galois コホモロジーの行列式の基底から作ることができ、基底の選び方を変えると係数も変わる。論文 XXIX は、係数について 2 つの問いを扱う。
+A $p$-adic $L$-function can be constructed from bases of determinants of Galois cohomology, and changing the choice of bases changes the coefficients. Paper XXIX treats two questions about the coefficients.
 
-| 問い | 基底の選び方 | 主張 |
+| Question | Choice of bases | Claim |
 |---|---|---|
-| 基底に、アーベル多様体の $L$ 関数の値を再現するという条件を課すと、係数はどこまで決まるか | 条件を満たす選び方を全て動かす | $p=2$ では、1 次以上の係数が全て決まる。 $p$ が奇数なら、特定の線型結合だけが決まる（定理 1.2） |
-| 係数は、どの体の上で代数的に独立か | 論文 XV.A の基底に固定する | Galois コホモロジーの局所化写像から定まる体の上で、1 次以上の係数が全て独立である（定理 1.3） |
+| If the bases are required to reproduce values of $L$-functions of abelian varieties, to what extent are the coefficients determined? | All choices satisfying the condition | For $p=2$, all coefficients of degree 1 and higher are determined. If $p$ is odd, only certain linear combinations are determined (Theorem 1.2) |
+| Over which field are the coefficients algebraically independent? | Fixed to be the bases of Paper XV.A | All coefficients of degree 1 and higher are independent over the field defined by the localization maps of Galois cohomology (Theorem 1.3) |
 
-## 行列式の基底と p 進 L 関数
+## Bases of determinants and p-adic L-functions
 
-### 両立する基底
+### Compatible bases
 
-数体のイデアル類群などの有限群の位数は、 $L$ 関数の値に現れる。加藤和也などは、この関係を、Galois コホモロジーの行列式で述べた。Galois 表現を係数とするコホモロジーの複体から、最高次の外冪を組み合わせて、1 次元のベクトル空間が決まる。 $L$ 関数の値は、この空間の、整数係数の部分の基底に対応する。
+The orders of finite groups such as ideal class groups of number fields appear in values of $L$-functions. Kazuya Kato and others expressed this relation in terms of determinants of Galois cohomology. A cohomology complex with coefficients in a Galois representation determines a one-dimensional vector space by combining top exterior powers. The value of an $L$-function corresponds to a basis of the integral part of this space.
 
-$\mathbb Q$ の有限次 Galois 拡大を全て動かすと、Galois 群 $G$ ごとに、群環 $\mathbb Z_p[G]$ 上の行列式が得られる。拡大の間の射影で移り合うように選んだ基底の組を、論文は **orientation** と呼ぶ。基底の符号を指標ごとに独立には変えられないことは、[基底の符号と群環](/heights-and-special-values/special-values/#基底の符号と群環) の例で説明した。論文 XV.A は、Artin 表現の主要項から、1 つの orientation を決める。
+As one runs over all finite Galois extensions of $\mathbb Q$, one obtains for each Galois group $G$ a determinant over the group ring $\mathbb Z_p[G]$. The paper calls a family of bases that are compatible under the projections between extensions an **orientation**. The example in [signs of bases and group rings](/heights-and-special-values/special-values/#基底の符号と群環) explains why the signs of the bases cannot be changed independently for each character. Paper XV.A determines one orientation from the leading terms of Artin representations.
 
-### 展開係数
+### Expansion coefficients
 
-対象とする Galois 表現は、 $G_{\mathbb Q}$ の絶対既約な Artin 表現 $\alpha$ を整数 $h$ だけ Tate 捻りした $Y=\alpha(h)$ のうち、複素共役が $-1$ で作用するものである。自明な指標と $h=1$ の組が、 $\zeta$ 関数の $s=1$ での展開にあたる。
+The Galois representations considered are the Tate twists $Y=\alpha(h)$, by integers $h$, of absolutely irreducible Artin representations $\alpha$ of $G_{\mathbb Q}$ on which complex conjugation acts as $-1$. The trivial character with $h=1$ corresponds to the expansion of the $\zeta$ function at $s=1$.
 
-捻り $h$ を $h+z$ に連続的に広げると、行列式の基底は $p$ 進の変数 $z$ の関数になる。論文 XV.A の orientation を使うと、Dirichlet 指標の場合、この関数は Kubota–Leopoldt の $p$ 進 $L$ 関数である。関数を $z=0$ で
+Extending the twist $h$ continuously to $h+z$ makes the basis of the determinant a function of the $p$-adic variable $z$. With the orientation of Paper XV.A, this function is the Kubota–Leopoldt $p$-adic $L$-function in the case of Dirichlet characters. Write the function at $z=0$ as
 
 $$
 az^m\exp\left(\lambda_1z+\lambda_2z^2+\cdots\right)
 $$
 
-と書く。 $\lambda_d$ は、複素数の側の $J_{U,d}$ にあたる。別の orientation を選ぶと、関数には、0 にならない解析関数が掛かる。位数 $m$ は変わらないが、 $a$ と $\lambda_d$ は変わりうる。
+The $\lambda_d$ are the counterparts of the $J_{U,d}$ on the complex side. Choosing another orientation multiplies the function by an analytic function that does not vanish. The order $m$ does not change, but $a$ and the $\lambda_d$ may.
 
-## 階数 0 のアーベル多様体による条件
+## The condition from abelian varieties of rank 0
 
-### 条件の内容
+### The condition
 
-$\mathbb Q$ 上のアーベル多様体 $A$ の $H_1$ から、 $\mathrm{End}(A)\otimes\overline{\mathbb Q}$ のべき等元で直和因子 $X$ を切り出す。次の条件を満たす $X$ を全て考える。
+Let $X$ be a direct summand cut out of the $H_1$ of an abelian variety $A$ over $\mathbb Q$ by an idempotent of $\mathrm{End}(A)\otimes\overline{\mathbb Q}$. Consider all $X$ satisfying the following conditions.
 
-- $X$ は既約で、有限次拡大の上では Galois 群の像がアーベル群になる（虚数乗法をもつ場合など）。
-- $X$ に対応する有理点の階数は 0 である。
-- $X$ は $X^!=X^\vee(1)$ と同型でない。
+- $X$ is irreducible, and over some finite extension the image of the Galois group becomes abelian (as in the case of complex multiplication).
+- The rank of the rational points corresponding to $X$ is 0.
+- $X$ is not isomorphic to $X^!=X^\vee(1)$.
 
-階数 0 では、行列式の空間がスカラーと同一視でき、論文 XV.A の基底は中心値 $L(X,0)$ に対応する（[論文 XV.B](/heights-and-special-values/special-values/#論文-xvb-代数的-hecke-指標)）。論文 XXIX は、全ての $X$ について、中心値に対応する基底を与える orientation だけを考える。
+In rank 0 the determinant space can be identified with the scalars, and the basis of Paper XV.A corresponds to the central value $L(X,0)$ ([Paper XV.B](/heights-and-special-values/special-values/#論文-xvb-代数的-hecke-指標)). Paper XXIX considers only the orientations that give the basis corresponding to the central value for every $X$.
 
-個々の $X$ の値を使うことが重要である。基底を取り替えると、 $X$ の値と $X^!$ の値には、互いに逆数の因子が掛かりうる。 $X\oplus X^!$ の値だけを指定しても、この変化は検出できない。同様に、 $X\simeq X^!$ である表現の値だけを指定した場合は、係数がほとんど決まらない。この場合、1 次以上の係数が全て代数的数になるような orientation もとれる。論文 XV.A の orientation では、係数は超越数である（定理 1.3）。
+It is important that the values for the individual $X$ are used. When the bases are changed, the values for $X$ and $X^!$ can be multiplied by factors that are inverse to each other, and prescribing only the value for $X\oplus X^!$ does not detect this change. Similarly, if one prescribes only the values for representations with $X\simeq X^!$, the coefficients are hardly determined at all. In that case there is even an orientation for which all coefficients of degree 1 and higher are algebraic numbers. For the orientation of Paper XV.A, the coefficients are transcendental (Theorem 1.3).
 
-### 例: 自明な指標と 2 次指標
+### Example: the trivial character and a quadratic character
 
-$\mathbb Q(\sqrt2)$ に対応する 2 次指標を $\chi_8$ とし、 $\zeta(s)$ と $L(\chi_8,s)$ の $p$ 進版の $s=1$ での係数 $\lambda_d$ を比べる。
+Let $\chi_8$ be the quadratic character corresponding to $\mathbb Q(\sqrt2)$, and compare the coefficients $\lambda_d$ at $s=1$ of the $p$-adic versions of $\zeta(s)$ and $L(\chi_8,s)$.
 
-| $p$ | 一意に定まる値 |
+| $p$ | Values that are uniquely determined |
 |---|---|
-| 2 | $\zeta$ の $\lambda_d$ と、 $\chi_8$ の $\lambda_d$ の両方 |
-| 奇数 | $\zeta$ の $\lambda_d$ と $\chi_8$ の $\lambda_d$ の差。個々の値は決まらない |
+| 2 | Both $\lambda_d$ for $\zeta$ and $\lambda_d$ for $\chi_8$ |
+| Odd | The difference between $\lambda_d$ for $\zeta$ and $\lambda_d$ for $\chi_8$. The individual values are not determined |
 
-この違いは、条件を満たしたまま基底を変える方法を調べると分かる。
+The difference between the two cases comes from the ways in which the bases can be changed while the condition is preserved.
 
-### 残る自由度
+### The remaining freedom
 
-orientation の取り替えは、群環の両立する単元 $u$ の組で表される。上の条件を満たすことは、 $u$ による変化が、全ての CM 体（総実体の総虚な 2 次拡大）の上で消えることと同値である [[TensorCurveXXIX26, 定理 6.3]](/references/#tensorcurvexxix26)。
+A change of orientation is given by a compatible family of units $u$ in the group rings. The condition above is satisfied if and only if the change caused by $u$ vanishes over every CM field (totally imaginary quadratic extension of a totally real field) [[TensorCurveXXIX26, Theorem 6.3]](/references/#tensorcurvexxix26).
 
-どの CM 体のどの埋め込みも固定しない Galois 群の元 $g$ を使うと、CM 体の上では消え、 $\mathbb Q$ の上では消えない変化を作れる。 $\epsilon$ を円分指標とすると、 $\zeta$ の $\lambda_1$ は $\log_p\epsilon(g)$ に比例する量だけ変わる [[TensorCurveXXIX26, §8]](/references/#tensorcurvexxix26)。したがって、 $\log_p\epsilon(g)\ne0$ となる $g$ があるかどうかで、係数が動くかどうかが決まる。
+Using an element $g$ of the Galois group that fixes no embedding of any CM field, one can construct changes that vanish over CM fields but not over $\mathbb Q$. Let $\epsilon$ be the cyclotomic character. Then $\lambda_1$ for $\zeta$ changes by an amount proportional to $\log_p\epsilon(g)$ [[TensorCurveXXIX26, §8]](/references/#tensorcurvexxix26). Whether the coefficient can move therefore depends on whether there is such a $g$ with $\log_p\epsilon(g)\ne0$.
 
-どの CM 体のどの埋め込みも固定しない元は、CM 体の合成体の Galois 群の中で $ct$ と書ける。 $c$ は複素共役で、 $t$ は、全ての有限商で位数が奇数の元である。 $\epsilon(c)=-1$ の対数は 0 なので、 $\log_p\epsilon(ct)=\log_p\epsilon(t)$ となる。
+In the Galois group of the compositum of all CM fields, an element that fixes no embedding of any CM field can be written $ct$, where $c$ is complex conjugation and $t$ is an element whose order is odd in every finite quotient. Since the logarithm of $\epsilon(c)=-1$ is 0, we have $\log_p\epsilon(ct)=\log_p\epsilon(t)$.
 
-- $p=2$ の場合: $\mathbb Z_2^\times$ の有限商の位数は全て 2 冪なので、 $\epsilon(t)=1$ であり、対数は 0 になる。 $\lambda_d$ は動かない。ただし、定数 $a$ は動きうる [[TensorCurveXXIX26, 例 8.5]](/references/#tensorcurvexxix26)。
-- $p$ が奇数の場合: $\log_p\epsilon(t)\ne0$ となる $t$ があるので、 $\lambda_1$ が動く。
+- The case $p=2$: every finite quotient of $\mathbb Z_2^\times$ has order a power of 2, so $\epsilon(t)=1$ and the logarithm is 0. The $\lambda_d$ do not move, although the constant $a$ can [[TensorCurveXXIX26, Example 8.5]](/references/#tensorcurvexxix26).
+- The case of odd $p$: there is a $t$ with $\log_p\epsilon(t)\ne0$, so $\lambda_1$ moves.
 
-$\chi_8$ でも同じ計算ができる。 $\chi_8(c)=1$ であり、位数が奇数の元の像は $\pm1$ のうち 1 だけなので、 $\chi_8(ct)=1$ となる。したがって、 $\chi_8$ の $\lambda_1$ は、 $\zeta$ の $\lambda_1$ と同じだけ動き、差は変わらない。
+The same computation applies to $\chi_8$. We have $\chi_8(c)=1$, and the image of an element of odd order can only be 1 among $\pm1$, so $\chi_8(ct)=1$. Hence $\lambda_1$ for $\chi_8$ moves by the same amount as $\lambda_1$ for $\zeta$, and the difference does not change.
 
-一般に、 $p$ が奇数のとき、 $\overline{\mathbb Q}$ を係数とする $\lambda_d$ の有限線型結合が決まるための必要十分条件は、 $h$ と $d$ のそれぞれについて、対応する指標の線型結合が、有限商の位数が奇数の全ての元で 0 になることである。1 つの係数だけをとると、単位元での指標の値が 0 でないので、その値は決まらない。
+In general, when $p$ is odd, a finite linear combination of the $\lambda_d$ with coefficients in $\overline{\mathbb Q}$ is determined if and only if, for each $h$ and $d$, the corresponding linear combination of characters vanishes at all elements whose order is odd in finite quotients. A single coefficient is not determined, because the value of a character at the identity is nonzero.
 
-## 係数の独立性
+## Independence of the coefficients
 
-定理 1.3 は、論文 XV.A の orientation から得られる係数 $\lambda_{p,Y,d}$ が、異なる $Y$ と全ての $d\ge1$ について、体 $\mathcal K_p$ の上で代数的に独立であると述べる。
+Theorem 1.3 states that the coefficients $\lambda_{p,Y,d}$ obtained from the orientation of Paper XV.A, for distinct $Y$ and all $d\ge1$, are algebraically independent over a field $\mathcal K_p$.
 
-$\mathcal K_p$ は、数体の Galois コホモロジーを局所体の Galois コホモロジーに制限する写像から定まる。係数には、幾何的な Galois 表現を拡大した表現も使う。捻りを $z$ の 1 次まで展開すると、自明な表現の、自明な表現による拡大が現れ、この拡大は $p$ で de Rham でないからである。係数の体の自己同型のうち、純な対象の $p$ 進周期が生成する体を固定し、これらの写像の全体を、元と同型なものに移すものを考える。それらで固定される数が生成する体に、代数的数を加えたものが $\mathcal K_p$ である [[TensorCurveXXIX26, 定義 52.3]](/references/#tensorcurvexxix26)。行列式の基底は写像のデータに含まれないので、基底から生じる $\lambda_{p,Y,d}$ が新しい数を加えるかどうかを問うことができる。
+The field $\mathcal K_p$ is defined by the maps that restrict Galois cohomology of number fields to Galois cohomology of local fields. The coefficients allowed here include extensions of geometric Galois representations. The reason is that expanding a twist to first order in $z$ produces an extension of the trivial representation by the trivial representation, and this extension is not de Rham at $p$. Consider the automorphisms of the coefficient field that fix the field generated by the $p$-adic periods of pure objects and carry the whole collection of these maps to one isomorphic to the original. The field $\mathcal K_p$ is generated by the numbers fixed by these automorphisms together with the algebraic numbers [[TensorCurveXXIX26, Definition 52.3]](/references/#tensorcurvexxix26). Bases of determinants are not part of the data of the maps, so it makes sense to ask whether the $\lambda_{p,Y,d}$ arising from the bases add new numbers.
 
-素数 $p$ ごとに体の同型 $\overline{\mathbb Q}_p\simeq\mathbb C$ をうまく選ぶと、 $\lambda_{p,Y,d}$ は、複素数の $L$ 関数から $p$ の Euler 因子を除いたものの展開係数に、全て同時に移る。 $\zeta$ の 1 次の係数は
+If a field isomorphism $\overline{\mathbb Q}_p\simeq\mathbb C$ is chosen suitably for each prime $p$, all the $\lambda_{p,Y,d}$ are carried simultaneously to the expansion coefficients of the complex $L$-functions with the Euler factor at $p$ removed. For the first coefficient of $\zeta$ this gives
 
 $$
 \lambda_1\ \longmapsto\ \gamma+\frac{\log p}{p-1}
 $$
 
-となる。右辺は、 $J_{\mathbb Q(1),1}=\gamma$ に、 $p$ の因子を除いた補正を加えた値で、 $p=3$ なら $\gamma+\frac12\log3$ である。この同型による $\mathcal K_p$ の像は、 $\mathcal C_{\mathbb Q}$ の周期が生成する体 $M$（[数論的テンソル曲線の周期](/periods/periods-of-the-curve/#周期をもつ対象の圏)）を含む。
+The right-hand side is $J_{\mathbb Q(1),1}=\gamma$ plus the correction for removing the factor at $p$. For $p=3$ it is $\gamma+\frac12\log3$. The image of $\mathcal K_p$ under this isomorphism contains the field $M$ generated by the periods of $\mathcal C_{\mathbb Q}$ ([Periods of the arithmetic tensor curve](/periods/periods-of-the-curve/#周期をもつ対象の圏)).
 
-体の同型は、独立な係数どうしを対応させるように選んだもので、自然に決まるものではない。この主張から、 $p$ 進数と複素数の間に標準的な対応が得られるわけではない。
-
-
+The field isomorphism is chosen so that independent coefficients correspond to each other, and it is not canonical. The claim does not give a standard correspondence between $p$-adic numbers and complex numbers.

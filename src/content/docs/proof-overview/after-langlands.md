@@ -1,224 +1,222 @@
 ---
-title: "Langlands 対応以後の論文の全体像"
+title: "Overview of the papers after the Langlands correspondence"
 ---
 
-OpenAI 連作の論文 I〜VIII では、 $\mathrm{GL}_n$ のカスプ保型表現、数論的テンソル曲線 $\mathcal C_F$ 上の既約な同変局所系、Galois 表現の対応が得られる（[全体の証明戦略](/proof-overview/strategy/)）。論文 IX〜XXIX は、この対応を使って、表現の拡大、有理点の高さ、一般の簡約群などを扱う。ここでは、それらの論文を 7 つの主題に分け、主な結果と依存関係をまとめる。
+Papers I–VIII of the OpenAI series establish a correspondence between cuspidal automorphic representations of $\mathrm{GL}_n$, irreducible equivariant local systems on the arithmetic tensor curve $\mathcal C_F$, and Galois representations ([Strategy of the proof](/proof-overview/strategy/)). Papers IX–XXIX use this correspondence to study extensions of representations, heights of rational points, general reductive groups and other topics. This page divides these papers into seven themes and summarizes their main results and dependencies.
 
-| 主題 | 対象 | 関連する予想 | 論文 |
+| Theme | Subject | Related conjectures | Papers |
 |---|---|---|---|
-| A. 表現の拡大と零点の位数 | 半単純でない Galois 表現と、それに対応する $\mathcal C_F$ 上の対象。Selmer 群の次元と $L$ 関数の零点の位数の関係 | Birch–Swinnerton-Dyer 予想の階数の部分、Bloch–Kato 予想の零点の位数の部分 | IX、XI、XII、XIII |
-| B. 高さと特殊値 | 有理点の高さと、 $L$ 関数の主要項の係数 | Birch–Swinnerton-Dyer 予想の主要項の公式、Stark 予想、Beilinson 予想、同変玉河数予想 | XIV、XV、XV.A、XV.B、XVIII |
-| C. 幾何的起源 | Galois 表現とその拡大を、代数多様体のコホモロジーから構成する問題 | Fontaine–Mazur 予想、Bloch–Kato 予想のうち、Selmer 群と代数的サイクルに関する部分 | XVI、XVI.A〜XVI.D、XVII |
-| D. 一般の簡約群 | $\mathrm{GL}_n$ 以外の簡約群の関手性、緩増加性、保型表現の重複度 | Langlands の関手性予想、一般化 Ramanujan 予想、Arthur の重複度公式 | XIX〜XXIV、XXVI.A |
-| E. 整係数と $p$ 進 | $p$ 冪を法とする係数や $p$ 進係数の Langlands 対応 | $p$ 進 Langlands 対応、圏論的 $p$ 進 Langlands 対応（Emerton–Gee–Hellmann 予想） | XXV〜XXVIII |
-| F. 大域 Langlands 群の構造 | 大域 Langlands 群 $Z_F$ の一意性と、群としての構造 | 大域 Langlands 群の存在と構造（Langlands、Kottwitz、Arthur の構想） | X、X.A |
-| G. 周期 | $\mathcal C_F$ から得られる周期と、その tensor price への依存 | Euler 定数 $\gamma$ の超越性、 $\gamma$ が周期でないという Kontsevich–Zagier の予想、Grothendieck の周期予想 | XXIX |
+| A. Extensions of representations and orders of vanishing | Galois representations that are not semisimple, and the corresponding objects on $\mathcal C_F$. The relation between dimensions of Selmer groups and orders of vanishing of $L$-functions | The rank part of the Birch–Swinnerton-Dyer conjecture, the part of the Bloch–Kato conjecture on orders of vanishing | IX, XI, XII, XIII |
+| B. Heights and special values | Heights of rational points, and the coefficients of leading terms of $L$-functions | The formula for the leading term in the Birch–Swinnerton-Dyer conjecture, Stark's conjecture, Beilinson's conjecture, the equivariant Tamagawa number conjecture | XIV, XV, XV.A, XV.B, XVIII |
+| C. Geometric origin | The problem of constructing Galois representations and their extensions from the cohomology of algebraic varieties | The Fontaine–Mazur conjecture, the part of the Bloch–Kato conjecture on Selmer groups and algebraic cycles | XVI, XVI.A–XVI.D, XVII |
+| D. General reductive groups | Functoriality, temperedness and multiplicities of automorphic representations for reductive groups other than $\mathrm{GL}_n$ | Langlands's functoriality conjecture, the generalized Ramanujan conjecture, Arthur's multiplicity formula | XIX–XXIV, XXVI.A |
+| E. Integral and $p$-adic coefficients | The Langlands correspondence with coefficients modulo powers of $p$ and with $p$-adic coefficients | The $p$-adic Langlands correspondence, the categorical $p$-adic Langlands correspondence (the Emerton–Gee–Hellmann conjecture) | XXV–XXVIII |
+| F. Structure of the global Langlands group | Uniqueness of the global Langlands group $Z_F$ and its structure as a group | Existence and structure of the global Langlands group (proposals of Langlands, Kottwitz and Arthur) | X, X.A |
+| G. Periods | Periods obtained from $\mathcal C_F$, and their dependence on the tensor price | Transcendence of Euler's constant $\gamma$, the conjecture of Kontsevich and Zagier that $\gamma$ is not a period, Grothendieck's period conjecture | XXIX |
 
-「関連する予想」の列には、一部の場合だけが証明される予想や、別の原稿の結果を引用している予想も含めた。論文が主張する正確な範囲は、以下の各節に示す。
+The column "Related conjectures" includes conjectures of which only some cases are proved, and conjectures for which the series cites results of separate manuscripts. The sections below give the exact scope of what the papers claim.
 
-## 主題間の依存関係
+## Dependencies between the themes
 
 ```mermaid
 flowchart TD
-  G["Galois 表現との対応（I〜VI）"] --> A
-  G --> L["カスプ保型表現との対応（VII、VIII）"]
-  X["F. 大域 Langlands 群の構造<br/>X、X.A"] --> A
+  G["Correspondence with<br/>Galois representations (I–VI)"] --> A
+  G --> L["Correspondence with cuspidal<br/>automorphic representations (VII, VIII)"]
+  X["F. Structure of the global<br/>Langlands group<br/>X, X.A"] --> A
   L --> X
-  A["A. 表現の拡大と零点の位数<br/>IX、XI〜XIII"] --> B["B. 高さと特殊値<br/>XIV、XV、XVIII"]
-  A --> C["C. 幾何的起源<br/>XVI、XVII"]
-  L --> D["D. 一般の簡約群<br/>XIX〜XXIV"]
-  D --> E["E. 整係数と p 進<br/>XXV〜XXVIII"]
-  A --> P["G. 周期<br/>XXIX"]
+  A["A. Extensions of representations<br/>and orders of vanishing<br/>IX, XI–XIII"] --> B["B. Heights and special values<br/>XIV, XV, XVIII"]
+  A --> C["C. Geometric origin<br/>XVI, XVII"]
+  L --> D["D. General reductive groups<br/>XIX–XXIV"]
+  D --> E["E. Integral and p-adic coefficients<br/>XXV–XXVIII"]
+  A --> P["G. Periods<br/>XXIX"]
   B --> P
   P --> E
 ```
 
-図には主な依存関係だけを示した。A〜E は 2 つの系統に分かれ、F と G の結果はその両方で使われる。
+The figure shows only the main dependencies. Themes A–E fall into two lines, and both use the results of F and G.
 
-- **数論幾何の系統（A、B、C）**: 主に Galois 表現と $Z_F$ の表現の対応（論文 VI）に基づく。論文 XI と XII は、カスプ保型表現との対応を証明する論文 VII、VIII を引用していないが、XI と XII がどちらも引用する X.A は VIII の結果を使う。
-- **保型形式の系統（D、E）**: カスプ保型表現から $Z_F$ の表現を構成する論文 VII の方法を、一般の簡約群に拡張した論文 XXI に基づく。
+- **Arithmetic geometry (A, B, C)**: This line rests mainly on the correspondence between Galois representations and representations of $Z_F$ (Paper VI). Papers XI and XII do not directly cite Papers VII and VIII, which prove the correspondence with cuspidal automorphic representations, but X.A, which both of them cite, uses results of VIII.
+- **Automorphic forms (D, E)**: This line rests on Paper XXI, which extends to general reductive groups the method by which Paper VII constructs representations of $Z_F$ from cuspidal automorphic representations.
 
-## A. 表現の拡大と零点の位数
+## A. Extensions of representations and orders of vanishing
 
-論文 VI の対応は Frobenius の跡を比較して得られるので、半単純な Galois 表現しか扱えない。アーベル多様体の有理点や代数体の単数は、自明な表現の非自明な拡大を定めるが、跡だけを見ても、この拡大と直和は区別できない。論文 IX と XI〜XIII は、表現の拡大に対応する $\mathcal C_F$ 上の対象を定義し、Selmer 群の次元を $L$ 関数の零点の位数で表す。
+The correspondence of Paper VI is obtained by comparing traces of Frobenius, so it covers only semisimple Galois representations. Rational points of abelian varieties and units of number fields define nontrivial extensions involving the trivial representation, but traces alone do not distinguish such an extension from a direct sum. Papers IX and XI–XIII define objects on $\mathcal C_F$ corresponding to extensions of representations, and express dimensions of Selmer groups as orders of vanishing of $L$-functions.
 
 ```mermaid
 flowchart LR
-  VI["VI"] --> IX["IX 対数的接続"]
-  V["V"] --> XI["XI 上からの評価"]
+  VI["VI"] --> IX["IX Logarithmic connections"]
+  V["V"] --> XI["XI Upper bound"]
   VI --> XI
-  XA["X.A"] --> XII["XII 下からの評価"]
+  XA["X.A"] --> XII["XII Lower bound"]
   XI --> XII
-  IX --> XIII["XIII Bloch–Kato 予想"]
+  IX --> XIII["XIII Bloch–Kato conjecture"]
   XI --> XIII
   XII --> XIII
   V --> XIII
 ```
 
-| 論文 | 主張 |
+| Paper | Claim |
 |---|---|
-| IX | $\mathcal C_F$ 上の対数的接続の圏を作る。その圏での拡大の空間の次元が、 $L$ 関数の零点の位数から決まる。Galois 表現の拡大との比較は論文 XIII で行う |
-| XI | Frobenius 重みが $-1$ の Galois 表現について、Selmer 群の次元は、零点の位数以下である |
-| XII | 半単純なら、逆向きの不等式も成り立つ |
-| XIII | 一般の幾何的な Galois 表現の圏が、係数を $\mathbb C$ に広げると、対数的接続の圏と同値になる。Bloch–Kato 予想のうち、零点の位数の部分が、一般の重みで成り立つ |
+| IX | Constructs a category of logarithmic connections on $\mathcal C_F$. The dimensions of spaces of extensions in this category are determined by orders of vanishing of $L$-functions. The comparison with extensions of Galois representations is made in Paper XIII |
+| XI | For a Galois representation of Frobenius weight $-1$, the dimension of the Selmer group is at most the order of vanishing |
+| XII | In the semisimple case the reverse inequality also holds |
+| XIII | The category of general geometric Galois representations becomes equivalent to the category of logarithmic connections after extension of coefficients to $\mathbb C$. The part of the Bloch–Kato conjecture on orders of vanishing holds in general weight |
 
-解説は、XI と XII が [Selmer 群と零点の位数](/extensions-and-selmer-groups/selmer-groups/)、IX と XIII が [Higgs 束と表現の拡大](/extensions-and-selmer-groups/higgs-bundles/) にある。
+Papers XI and XII are explained in [Selmer groups and orders of zeros](/extensions-and-selmer-groups/selmer-groups/), and Papers IX and XIII in [Higgs bundles and extensions of representations](/extensions-and-selmer-groups/higgs-bundles/).
 
-## B. 高さと特殊値
+## B. Heights and special values
 
-A の結果からは Selmer 群の次元が分かるが、個々の元については分からない。論文 XIV は、Selmer 群の元に調和 1 形式を対応させ、有理点の高さを調和 1 形式の内積として表す。論文 XV、XV.A、XV.B は、 $L$ 関数の主要項を扱う。
+The results of A give the dimensions of Selmer groups but say nothing about individual elements. Paper XIV attaches a harmonic one-form to each element of a Selmer group and expresses heights of rational points as inner products of harmonic one-forms. Papers XV, XV.A and XV.B treat leading terms of $L$-functions.
 
 ```mermaid
 flowchart LR
-  XII["XII"] --> XIV["XIV 高さ"]
+  XII["XII"] --> XIV["XIV Heights"]
   XIII["XIII"] --> XIV
-  XIV --> XV["XV 主要項と体積"]
-  XIV --> XVA["XV.A Artin L 関数"]
-  XIV --> XVB["XV.B Hecke L 関数"]
+  XIV --> XV["XV Leading terms and volumes"]
+  XIV --> XVA["XV.A Artin L-functions"]
+  XIV --> XVB["XV.B Hecke L-functions"]
   XVA --> XVB
-  IX["IX"] --> XVIII["XVIII 有理点と零点の分裂"]
+  IX["IX"] --> XVIII["XVIII Rational points and<br/>splitting of zeros"]
   XIV --> XVIII
 ```
 
-| 論文 | 主張 |
+| Paper | Claim |
 |---|---|
-| XIV | Selmer 群の元ごとに調和 1 形式を決める。有理点では、その内積が Néron–Tate の高さになる |
-| XV | アーベル多様体の $L$ 関数の主要項を、流れの生成元の正則化された行列式で表す。Birch–Swinnerton-Dyer 予想の主要項の公式は、別の原稿 [[StrongBSD26]](/references/#strongbsd26) から使う |
-| XV.A | Artin $L$ 関数の全ての整数での主要項を、符号と偏角も含めて、1 つのベクトルの周期と regulator で表す。Stark 予想のうち、 $s=0$ での主要項の有理性の部分を含む |
-| XV.B | XV.A を、代数的 Hecke 指標など、潜在的にアーベルな Galois 表現に広げる |
-| XVIII | 良い還元をもつ素点での Euler 因子を変化させると、虚数乗法をもたない、 $\mathbb Q$ 上の階数 $r$ の楕円曲線の中心の零点は、 $r$ 個に分かれる。有理点に対応する調和形式も $r$ 個の成分に分かれ、その長さの 2 乗の和が高さの 2 倍になる |
+| XIV | Determines a harmonic one-form for each element of a Selmer group. For rational points, the inner product of these forms is the Néron–Tate height |
+| XV | Expresses the leading term of the $L$-function of an abelian variety as a regularized determinant of the generator of the flow. The formula for the leading term in the Birch–Swinnerton-Dyer conjecture is taken from a separate manuscript [[StrongBSD26]](/references/#strongbsd26) |
+| XV.A | Expresses the leading terms of Artin $L$-functions at all integers, including their signs and arguments, as the period and regulator evaluations of a single vector. This includes the part of Stark's conjecture on the rationality of the leading term at $s=0$ |
+| XV.B | Extends XV.A to potentially abelian Galois representations, such as those of algebraic Hecke characters |
+| XVIII | When the Euler factors at places of good reduction are varied, the central zero of an elliptic curve of rank $r$ over $\mathbb Q$ without complex multiplication separates into $r$ zeros. The harmonic form corresponding to a rational point also separates into $r$ components, and the sum of the squares of their lengths is twice the height |
 
-解説は、XIV と XVIII が [有理点の高さと調和形式](/heights-and-special-values/heights/)、XV、XV.A、XV.B が [L 関数の主要項と行列式](/heights-and-special-values/special-values/) にある。関連する予想と研究史は [楕円曲線の有理点と L 関数の特殊値](/background/rational-points-and-l-functions/) にまとめた。
+Papers XIV and XVIII are explained in [Heights of rational points and harmonic forms](/heights-and-special-values/heights/), and Papers XV, XV.A and XV.B in [Leading terms of L-functions and determinants](/heights-and-special-values/special-values/). The related conjectures and their history are collected in [Rational points on elliptic curves and special values of L-functions](/background/rational-points-and-l-functions/).
 
-## C. 幾何的起源
+## C. Geometric origin
 
-Galois 表現が幾何的であるとは、有限個の素点の外で不分岐で、 $\ell$ の上の素点で de Rham であることをいう。Fontaine–Mazur 予想は、既約で幾何的な Galois 表現が代数多様体のコホモロジーに現れると主張する（[モチーフと Fontaine–Mazur 予想](/background/motives-and-fontaine-mazur/)）。論文 XVII はこの予想の一部を証明し、論文 XVI と XVI.A〜XVI.D は、Galois 表現の拡大について同様の問題を扱う。
+A Galois representation is called geometric if it is unramified outside finitely many places and de Rham at the places above $\ell$. The Fontaine–Mazur conjecture asserts that every irreducible geometric Galois representation occurs in the cohomology of an algebraic variety ([Motives and the Fontaine–Mazur conjecture](/background/motives-and-fontaine-mazur/)). Paper XVII claims to prove part of this conjecture. Papers XVI and XVI.A–XVI.D treat similar questions for extensions of Galois representations.
 
 ```mermaid
 flowchart LR
-  XIII["XIII"] --> XVI["XVI サイクルの台"]
+  XIII["XIII"] --> XVI["XVI Support of cycles"]
   XIV["XIV"] --> XVI
-  XIII --> XVIA["XVI.A 高次 Chow 群の次数"]
-  XIII --> XVIB["XVI.B 正の Tate twist"]
+  XIII --> XVIA["XVI.A Degrees of<br/>higher Chow groups"]
+  XIII --> XVIB["XVI.B Positive Tate twists"]
   XVIA --> XVIB
-  XVIA --> XVIC["XVI.C 楕円曲線の積"]
+  XVIA --> XVIC["XVI.C Products of elliptic curves"]
   XVIB --> XVIC
-  XVIB --> XVID["XVI.D Tate 加群の逐次拡大"]
+  XVIB --> XVID["XVI.D Iterated extensions<br/>of Tate modules"]
   XVIC --> XVID
-  XVIB --> XVII["XVII Fontaine–Mazur 予想"]
+  XVIB --> XVII["XVII Fontaine–Mazur conjecture"]
   XIII --> XVII
-  VI["V、VI"] --> XVII
+  VI["V, VI"] --> XVII
 ```
 
-| 論文 | 主張 |
+| Paper | Claim |
 |---|---|
-| XVI | 十分大きい素数 $p$ について、滑らかで射影的な多様体 $X$ の奇数次のコホモロジーの、 $\mathbb Q_p/\mathbb Z_p$ 係数の Selmer 群の元を、 $X$ のどの余次元の閉部分集合に台をもつ類として実現できるかを決定する。代数的サイクルから得られる元を、この条件で特徴づける |
-| XVI.A | 与えられた表現の拡大を、高次 Chow 群のサイクルから得るときの、最小の次数を決める |
-| XVI.B | 正の Tate twist がある場合に、Galois 表現の幾何的な拡大は、代数多様体の対の相対コホモロジーから得られる |
-| XVI.C | $\mathbb Q$ 上の 2 つの楕円曲線の積について、regulator 写像が全射であることを示す |
-| XVI.D | $\mathbb Q$ 上の楕円曲線の Tate 加群の逐次拡大として得られる幾何的な Galois 表現は、代数多様体の対のコホモロジーから得られる |
-| XVII | Hodge–Tate 重みの全体が $\lbrace0,1\rbrace$ （円分指標の重みを 1 とする）である既約で幾何的な Galois 表現は、係数を広げると、アーベル多様体の Tate 加群の直和因子になる（この場合の Fontaine–Mazur 予想） |
+| XVI | For sufficiently large primes $p$ and Selmer groups with $\mathbb Q_p/\mathbb Z_p$-coefficients in the odd-degree cohomology of a smooth projective variety $X$, determines in which codimension an element can be realized as a class supported on a closed subset of $X$. Characterizes the elements coming from algebraic cycles by this condition |
+| XVI.A | Determines the least degree in which a given extension of representations can be obtained from a cycle in a higher Chow group |
+| XVI.B | In the presence of a positive Tate twist, geometric extensions of Galois representations come from the relative cohomology of pairs of algebraic varieties |
+| XVI.C | Shows that the regulator map is surjective for a product of two elliptic curves over $\mathbb Q$ |
+| XVI.D | Geometric Galois representations that are iterated extensions of Tate modules of elliptic curves over $\mathbb Q$ come from the cohomology of pairs of algebraic varieties |
+| XVII | An irreducible geometric Galois representation whose set of Hodge–Tate weights is $\lbrace0,1\rbrace$ (with the cyclotomic character of weight 1) becomes, after extension of coefficients, a direct summand of the Tate module of an abelian variety (the Fontaine–Mazur conjecture in this case) |
 
-Selmer 群の全ての元が代数的サイクルから得られるかどうかと、一般の Hodge–Tate 重みの Fontaine–Mazur 予想は、未解決である。解説は [既約な Galois 表現の幾何的起源](/geometric-origin/irreducible-representations/) と [Galois 表現の拡大とサイクル](/geometric-origin/extensions-and-cycles/) にある。
+Whether all elements of Selmer groups come from algebraic cycles is open, as is the Fontaine–Mazur conjecture for general Hodge–Tate weights. Details are in [Geometric origin of irreducible Galois representations](/geometric-origin/irreducible-representations/) and [Extensions of Galois representations and cycles](/geometric-origin/extensions-and-cycles/).
 
-応用として、Ueda は、奇素数 $p$ に対し、 $\mathbb Z$ 上の $p$ 可除群が $\mathbb Q_p/\mathbb Z_p$ と $\mu_{p^\infty}$ のいくつかの直積に限られることを、論文 VI、VIII、XVII のいずれか 1 つの定理を仮定して証明した [[Ueda27]](/references/#ueda27)。Tate は、これら以外の $p$ 可除群が存在するかを問うていた。
+As an application, Ueda proved that for an odd prime $p$ every $p$-divisible group over $\mathbb Z$ is a product of copies of $\mathbb Q_p/\mathbb Z_p$ and $\mu_{p^\infty}$, assuming any one of certain theorems of Papers VI, VIII and XVII [[Ueda27]](/references/#ueda27). Tate had asked whether any other $p$-divisible groups exist.
 
-## D. 一般の簡約群
+## D. General reductive groups
 
-$\mathrm{GL}_n$ の積の間の関手性は、論文 VIII で、 $Z_F$ の表現のテンソル積などから導かれる。一般の簡約群では、カスプ保型表現が緩増加とは限らず、1 つのパラメータに複数の保型表現が対応する。そのため、関手性だけでなく、緩増加性の条件と、離散スペクトルでの重複度も調べる必要がある。
+Paper VIII deduces functoriality between products of $\mathrm{GL}_n$ from tensor products and other operations on representations of $Z_F$. For a general reductive group, cuspidal automorphic representations need not be tempered, and several automorphic representations can correspond to one parameter. Besides functoriality, one therefore has to study conditions for temperedness and multiplicities in the discrete spectrum.
 
 ```mermaid
 flowchart LR
-  VIII["VIII"] --> XIX["XIX 保型形式の積分作用素"]
-  VIII --> XX["XX 整数点の個数"]
-  VII["VII、VII.A、VII.B"] --> XXI["XXI 緩増加性"]
-  XXI --> XXII["XXII 関手性と重複度"]
-  XXII --> XXIII["XXIII カスプ性と底変換"]
+  VIII["VIII"] --> XIX["XIX Integral operators<br/>on automorphic forms"]
+  VIII --> XX["XX Counts of integral points"]
+  VII["VII, VII.A, VII.B"] --> XXI["XXI Temperedness"]
+  XXI --> XXII["XXII Functoriality<br/>and multiplicities"]
+  XXII --> XXIII["XXIII Cuspidality and base change"]
   XIX --> XXIII
-  XXII --> XXIV["XXIV E8 型への帰着"]
-  XXII --> XXVIA["XXVI.A F4 型と E 型の重み"]
+  XXII --> XXIV["XXIV Reduction to type E8"]
+  XXII --> XXVIA["XXVI.A Weights for<br/>types F4 and E"]
   XXV["XXV"] --> XXVIA
 ```
 
-| 論文 | 主張 |
+| Paper | Claim |
 |---|---|
-| XIX | 関手性を、保型表現の対応としてだけでなく、保型形式を保型形式に移す積分作用素として実現する。Braverman–Kazhdan 型の Poisson 和公式を使う |
-| XX | 階数の上限 $N$ ごとに、 $\mathbb Z$ 上の滑らかな 4 次超曲面を 1 つ作る。その正の整数点の個数が、 $\mathbb Q$ 上の階数 $N$ 以下の全てのカスプ保型 $L$ 関数の零点を決める |
-| XXI | 離散スペクトルに属する表現が、1 つの素点で Whittaker 模型をもつか、無限個の素点で緩増加なら、全ての素点で緩増加である |
-| XXII | 任意の連結簡約群から、双対群の単純因子が A〜D 型または $G_2$ 型の準分裂群への関手性を、全ての素点で局所パラメータを保つ形で示す。一般の簡約群の離散スペクトルの重複度を、 $Z_F$ のパラメータについての和で表す |
-| XXIII | A〜D 型の群への関手性が、全ての有限次拡大で、カスプ保型表現を常にカスプ保型表現に移すための条件を決める |
-| XXIV | 全ての準分裂群への関手性を、分裂型の $E_8$ についての 2 つの主張に帰着する。2 つの主張は証明されていない |
-| XXVI.A | $F_4$、 $E_6$、 $E_7$、 $E_8$ 型で、XXII の重複度の公式に現れる重みを調べる。 $F_4$ 型では、Weil 群を通るパラメータについて、無限素点での条件の下で重みが 1 になる。 $E$ 型では、追加の仮定を置く |
+| XIX | Realizes functoriality not only as a correspondence of automorphic representations but also by integral operators that take automorphic forms to automorphic forms. Uses a Poisson summation formula of Braverman–Kazhdan type |
+| XX | For each upper bound $N$ on the rank, constructs a smooth quartic hypersurface over $\mathbb Z$. The counts of its positive integral points determine the zeros of all cuspidal automorphic $L$-functions over $\mathbb Q$ of rank at most $N$ |
+| XXI | If a representation in the discrete spectrum has a Whittaker model at one place, or is tempered at infinitely many places, then it is tempered at all places |
+| XXII | Shows functoriality from any connected reductive group to quasi-split groups whose dual group has simple factors of types A–D or $G_2$, in a form that preserves local parameters at all places. Expresses multiplicities in the discrete spectrum of a general reductive group as a sum over parameters of $Z_F$ |
+| XXIII | Determines the condition under which functoriality to groups of types A–D always takes cuspidal automorphic representations to cuspidal automorphic representations over every finite extension |
+| XXIV | Reduces functoriality to all quasi-split groups to two assertions about split $E_8$. The two assertions are not proved |
+| XXVI.A | Studies the weights in the multiplicity formula of XXII for types $F_4$, $E_6$, $E_7$ and $E_8$. In type $F_4$ the weight is 1 for parameters that factor through the Weil group, under a condition at the archimedean places. In type $E$ additional assumptions are made |
 
-解説は、XXI が [一般の簡約群の緩増加性](/reductive-groups/temperedness/)、XXII と XXIII が [関手性と保型表現の重複度](/reductive-groups/functoriality-and-multiplicity/)、XXIV と XXVI.A が [F4 型と E 型の群の関手性と重み](/reductive-groups/exceptional-groups/)、XIX と XX が [保型形式の移送と整数点の個数](/reductive-groups/poisson-summation/) にある。
+Paper XXI is explained in [Temperedness for general reductive groups](/reductive-groups/temperedness/), Papers XXII and XXIII in [Functoriality and multiplicities of automorphic representations](/reductive-groups/functoriality-and-multiplicity/), Papers XXIV and XXVI.A in [Functoriality and weights for groups of types F4 and E](/reductive-groups/exceptional-groups/), and Papers XIX and XX in [Transfer of automorphic forms and counts of integral points](/reductive-groups/poisson-summation/).
 
-## E. 整係数と $p$ 進
+## E. Integral and $p$-adic coefficients
 
-局所対称空間の整係数コホモロジーには捩れがあり、 $p$ を法とする係数では、Hecke 作用素の作用は固有値だけからは決まらない。論文 XXV〜XXVIII では、コホモロジー群の代わりに複体を、Hecke 固有値の代わりに Galois パラメータのスタック上の層を使う。主な定理は、圏論的 $p$ 進 Langlands 対応に近い形で述べられる。
+The integral cohomology of locally symmetric spaces has torsion, and with coefficients modulo $p$ the action of Hecke operators is not determined by eigenvalues alone. Papers XXV–XXVIII replace cohomology groups by complexes, and Hecke eigenvalues by sheaves on stacks of Galois parameters. Their main theorems are stated in a form close to the categorical $p$-adic Langlands correspondence.
 
 ```mermaid
 flowchart LR
-  XXV["XXV 局所の対応"] --> XXVI["XXVI GL_n の大域的な比較"]
+  XXV["XXV Local correspondence"] --> XXVI["XXVI Global comparison<br/>for GL_n"]
   VIIA["VII.A"] --> XXVI
-  XXV --> XXVIII["XXVIII 志村多様体"]
-  XXII["XXI、XXII、XXVI.A"] --> XXVIII
+  XXV --> XXVIII["XXVIII Shimura varieties"]
+  XXII["XXI, XXII, XXVI.A"] --> XXVIII
   XXVI <--> XXVIII
-  XXV --> XXVII["XXVII eigenvariety"]
+  XXV --> XXVII["XXVII Eigenvarieties"]
   XXVI --> XXVII
   XXIX["XXIX"] --> XXVII
 ```
 
-| 論文 | 主張 |
+| Paper | Claim |
 |---|---|
-| XXV | $p$ 進体上の簡約群の、 各元が $p$ の冪で消える滑らかな表現の導来圏を、Galois パラメータのスタック上の層の圏に、充満忠実に埋め込む |
-| XXVI | $\mathrm{GL}_n$ の局所対称空間の整係数の複体を、Hecke 作用素の作用も含めて、Galois パラメータと局所表現で記述する |
-| XXVII | 完備コホモロジーの Hecke 固有空間への、 $p$ での群の作用を決める。Hansen が予想した eigenvariety の次元の公式を、絶対既約で、奇で幾何的な Galois 表現に対応する点で示す |
-| XXVIII | 志村多様体のコンパクト台のコホモロジーを、 $p$ を法とする係数で、Galois 作用と Hecke 作用も含めて計算する。コンパクト台のコホモロジーから通常のコホモロジーへの写像を、 $p$ 冪を法とする係数で、同型を除いて決定する |
+| XXV | Embeds the derived category of smooth representations of a reductive group over a $p$-adic field in which every element is killed by a power of $p$ fully faithfully into a category of sheaves on a stack of Galois parameters |
+| XXVI | Describes the integral complexes of locally symmetric spaces for $\mathrm{GL}_n$, including the action of Hecke operators, in terms of Galois parameters and local representations |
+| XXVII | Determines the action of the group at $p$ on Hecke eigenspaces in completed cohomology. Shows the dimension formula for eigenvarieties conjectured by Hansen at points corresponding to absolutely irreducible, odd, geometric Galois representations |
+| XXVIII | Computes the compactly supported cohomology of Shimura varieties with coefficients modulo $p$, including the Galois and Hecke actions. Determines, up to isomorphism, the map from compactly supported cohomology to ordinary cohomology with coefficients modulo powers of $p$ |
 
-XXVI と XXVIII は互いに引用し合っている。ガイドによれば、XXVIII は XXVI の局所的な結果を使って志村多様体の境界を調べ、XXVI の大域的な比較はその結果を使う。証明が循環していないかどうかは確認されていない。
+Papers XXVI and XXVIII cite each other. According to the guide, XXVIII uses the local results of XXVI to study the boundary of Shimura varieties, and the global comparison in XXVI uses the outcome. It has not been checked whether the proofs are circular.
 
-解説は、XXV が [p 進係数の局所対応](/integral-and-p-adic/local-correspondence/)、XXVI が [局所対称空間の整係数コホモロジー](/integral-and-p-adic/locally-symmetric-spaces/)、XXVII が [完備コホモロジーと eigenvariety](/integral-and-p-adic/eigenvarieties/)、XXVIII が [志村多様体のコホモロジー](/integral-and-p-adic/shimura-varieties/) にある。
+Paper XXV is explained in [The local correspondence with p-adic coefficients](/integral-and-p-adic/local-correspondence/), Paper XXVI in [Integral cohomology of locally symmetric spaces](/integral-and-p-adic/locally-symmetric-spaces/), Paper XXVII in [Completed cohomology and eigenvarieties](/integral-and-p-adic/eigenvarieties/), and Paper XXVIII in [Cohomology of Shimura varieties](/integral-and-p-adic/shimura-varieties/).
 
-## F. 大域 Langlands 群の構造
+## F. Structure of the global Langlands group
 
-$\mathcal C_F$ と大域 Langlands 群 $Z_F$ の構成は、tensor price と呼ばれる補助的なデータの選択に依存する。論文 X は、 $Z_F$ が同型を除いてこの選択によらないことを示し、論文 X.A は、 $Z_F$ から Weil 群 $W_F$ への全射の核の構造を決定する。
+The construction of $\mathcal C_F$ and of the global Langlands group $Z_F$ depends on the choice of auxiliary data called a tensor price. Paper X shows that $Z_F$ is independent of this choice up to isomorphism, and Paper X.A determines the structure of the kernel of the surjection from $Z_F$ to the Weil group $W_F$.
 
 ```mermaid
 flowchart LR
-  I["I"] --> XA["X.A 核の単連結性"]
+  I["I"] --> XA["X.A Simple connectedness<br/>of the kernel"]
   VIII["VIII"] --> XA
-  XA --> X["X 一意性"]
+  XA --> X["X Uniqueness"]
   VIII --> X
   IX["IX"] --> X
 ```
 
-| 論文 | 主張 |
+| Paper | Claim |
 |---|---|
-| X.A | $Z_F\to W_F$ の核は、単連結なコンパクト単純群の積である。Arthur が大域 Langlands 群に求めた性質にあたる |
-| X | tensor price の選択を変えても、 $Z_F$ は $W_F$ 上の群として同型になる |
+| X.A | The kernel of $Z_F\to W_F$ is a product of simply connected compact simple groups. This is a property that Arthur required of the global Langlands group |
+| X | Different choices of tensor price give groups $Z_F$ that are isomorphic as groups over $W_F$ |
 
-解説は [大域 Langlands 群の一意性と構造](/langlands-correspondence/global-langlands-group/) にある。
+Details are in [Uniqueness and structure of the global Langlands group](/langlands-correspondence/global-langlands-group/).
 
-## G. 周期
+## G. Periods
 
-論文 XXIX は、 $\mathcal C_F$ を使って、Betti、de Rham、 $\ell$ 進の構造をあわせもつ対象の圏を構成する。代数多様体のコホモロジーから得られる対象は、この圏に含まれる。Betti 構造と de Rham 構造を比較する行列の成分を、このノートでは「 $\mathcal C_F$ の周期」と呼ぶ。有理数を係数とする式の積分で書ける Kontsevich–Zagier の周期を含むが、2 つが同じ体を生成するかは分かっていない（[2 種類の周期](/periods/periods-of-the-curve/#kontsevichzagier-の周期との関係)）。周期についての主な結果は次のとおりで、証明には XIII、XV.A、XV.B の結果が使われる。
+Paper XXIX uses $\mathcal C_F$ to construct a category of objects that carry Betti, de Rham and $\ell$-adic structures together. Objects obtained from the cohomology of algebraic varieties belong to this category. In these notes, the entries of the matrices comparing the Betti and de Rham structures are called "periods of $\mathcal C_F$." They include the periods of Kontsevich and Zagier, which are integrals of expressions with rational coefficients, but it is not known whether the two kinds of period generate the same field ([two kinds of period](/periods/periods-of-the-curve/#kontsevichzagier-の周期との関係)). The main results on periods are the following. Their proofs use results of XIII, XV.A and XV.B.
 
-- **構成の選択への依存**: 代数多様体から得られる対象の周期は、tensor price の選択によらない。全ての対象で周期が一致するかは、分かっていない。
-- **代数的な関係**: 圏の対象を有限個とると、その周期が生成する体の超越次数は、対応するテンソル圏の対称性の群の次元に等しい。Grothendieck の周期予想に似た等式だが、この群がモチーフ的 Galois 群と一致するかどうかは示されていない。
-- **Euler 定数**: $\gamma$ と $\log(2\pi)$ は、 $\mathbb Q$ 上の全ての対象の周期で生成される体の上で、代数的に独立である。特に、 $\gamma$ は超越数である。
+- **Dependence on the choices in the construction**: The periods of objects obtained from algebraic varieties do not depend on the choice of tensor price. It is not known whether the periods agree for all objects.
+- **Algebraic relations**: For finitely many objects of the category, the transcendence degree of the field generated by their periods equals the dimension of the symmetry group of the corresponding tensor category. This equality resembles Grothendieck's period conjecture, but the group has not been shown to agree with the motivic Galois group.
+- **Euler's constant**: $\gamma$ and $\log(2\pi)$ are algebraically independent over the field generated by the periods of all objects over $\mathbb Q$. In particular, $\gamma$ is a transcendental number.
 
-解説は [数論的テンソル曲線の周期](/periods/periods-of-the-curve/)、[Euler 定数と L 関数の展開係数](/periods/euler-constant/)、[p 進 L 関数の展開係数](/periods/p-adic-coefficients/) にある。周期の定義と関連する予想は [周期と超越数](/background/periods/) にまとめた。
+Details are in [Periods of the arithmetic tensor curve](/periods/periods-of-the-curve/), [Euler's constant and expansion coefficients of L-functions](/periods/euler-constant/) and [Expansion coefficients of p-adic L-functions](/periods/p-adic-coefficients/). The definition of periods and related conjectures are collected in [Periods and transcendental numbers](/background/periods/).
 
-## 主題別の読む順
+## Reading order by theme
 
-| 主題 | 論文 |
+| Theme | Papers |
 |---|---|
-| 有理点と $L$ 関数 | XI → XII → XIV → XVIII |
-| Galois 表現の圏と $\mathcal C_F$ の幾何 | IX → XIII |
-| モチーフ | XIII → XVII → XVI |
-| 一般の簡約群 | XXI → XXII |
-| 整係数のコホモロジーと、圏論的 Langlands | XXV → XXVI |
+| Rational points and $L$-functions | XI → XII → XIV → XVIII |
+| Categories of Galois representations and the geometry of $\mathcal C_F$ | IX → XIII |
+| Motives | XIII → XVII → XVI |
+| General reductive groups | XXI → XXII |
+| Integral cohomology and the categorical Langlands correspondence | XXV → XXVI |
 
-各論文の主定理の番号は [論文で主張されている定理](/claims/papers/#定理の一覧) に、未解決の問題は [OpenAI 連作で未解決とされている問題](/claims/papers/#openai-連作で未解決とされている問題) にまとめた。
-
-
+The numbers of the main theorems of each paper are listed in [Theorems claimed in the papers](/claims/papers/#定理の一覧), and the open problems in [Problems the OpenAI series leaves open](/claims/papers/#openai-連作で未解決とされている問題).

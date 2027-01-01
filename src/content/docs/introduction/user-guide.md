@@ -1,166 +1,163 @@
 ---
-title: "数論的テンソル曲線のユーザーガイド"
+title: "A user guide to the arithmetic tensor curve"
 ---
 
-数論的テンソル曲線（arithmetic tensor curve） $\mathcal C_F$ を数論に応用する読者のために、数論的対象との対応、応用例、未解決問題、注意事項をまとめる。構成と証明は扱わない。
+This page is for readers who want to apply the arithmetic tensor curve $\mathcal C_F$ in number theory. It collects the dictionary with arithmetic objects, sample applications, open problems and points that need care. It does not discuss the construction or the proofs.
 
-ここでは、主に保型表現と Galois 表現を結びつける道具として $\mathcal C_F$ を使う。 $\mathcal C_F$ を数体の底空間とみなし、その上で代数幾何や層の理論を展開する構想は、[数論的テンソル曲線を底空間とする数論の展望](/introduction/outlook/) で扱う。
+Here $\mathcal C_F$ serves mainly as a tool for relating automorphic representations to Galois representations. The idea of treating $\mathcal C_F$ as a base space for a number field, and of developing algebraic geometry and sheaf theory over it, is the subject of [Outlook: number theory over the arithmetic tensor curve](/introduction/outlook/).
 
-ここに挙げる結果は、OpenAI 連作の論文が証明を主張しているものである。2027-01-01 の時点で、査読や専門家による検証の報告はない。引用する場合は、OpenAI 連作を仮定した結論であることを明記する必要がある。
+The results listed here are those that the papers of the OpenAI series claim to prove. As of January 1, 2027, there is no report of peer review or of verification by experts. Anything deduced from them should be stated as conditional on the OpenAI series.
 
-## 基本的な使い方
+## Basic use
 
-$\mathcal C_F$ には、**大域 Langlands 群** $Z_F=\mathbb R\times K_F$ が付随する。大域 Langlands 群とは、その表現が保型表現と対応する群で、以前から存在が予想されていた。 $K_F$ はコンパクト群であり、絶対 Galois 群 $G_F$ への全射をもつ。 $Z_F$ の有限次元表現は、 $\mathcal C_F$ 上の同変局所系（流れの作用をもつ局所系）を定める。
+The curve $\mathcal C_F$ comes with the **global Langlands group** $Z_F=\mathbb R\times K_F$. A global Langlands group is a group whose representations correspond to automorphic representations, and its existence had long been conjectured. Here $K_F$ is a compact group that maps onto the absolute Galois group $G_F$. A finite-dimensional representation of $Z_F$ defines an equivariant local system on $\mathcal C_F$, that is, a local system with an action of the flow.
 
-保型表現や Galois 表現を $Z_F$ の表現に置き換えると、テンソル積や誘導などの構成を、群の表現論の範囲で行える。その結果を再び保型表現や Galois 表現に翻訳する。 $L$ 関数の零点と極は、 $\mathcal C_F$ 上の調和形式から求まる。
+Once automorphic or Galois representations have been replaced by representations of $Z_F$, operations such as tensor product and induction take place within the representation theory of groups. The result is then translated back into automorphic or Galois representations. The zeros and poles of $L$-functions are obtained from harmonic forms on $\mathcal C_F$.
 
 ```mermaid
 flowchart TD
-  A["カスプ保型表現、Galois 表現、<br/>多様体のコホモロジー"] -->|"Langlands 対応など"| V["大域 Langlands 群 Z_F の表現"]
-  V -->|"テンソル積、制限、誘導、分解"| W["大域 Langlands 群 Z_F の別の表現"]
-  W -->|"Langlands 対応など"| B["保型表現、Galois 表現"]
-  W -->|"調和形式"| L["L 関数の零点と極"]
+  A["Cuspidal automorphic representations,<br/>Galois representations,<br/>cohomology of varieties"] -->|"Langlands correspondence, etc."| V["Representations of the<br/>global Langlands group Z_F"]
+  V -->|"tensor product, restriction,<br/>induction, decomposition"| W["Other representations of the<br/>global Langlands group Z_F"]
+  W -->|"Langlands correspondence, etc."| B["Automorphic representations,<br/>Galois representations"]
+  W -->|"harmonic forms"| L["Zeros and poles<br/>of L-functions"]
 ```
 
-$\mathcal C_F$ の構成は、tensor price と呼ばれる補助的なデータに依存する。応用で $\mathcal C_F$ のどの構造を使うかによって、結論が tensor price に依存するかどうかも変わる。
+The construction of $\mathcal C_F$ depends on auxiliary data called a tensor price. Whether a conclusion depends on the tensor price is determined by which structure on $\mathcal C_F$ the application uses.
 
-| 構造 | 主な応用 | tensor price への依存 | 参照先 |
+| Structure | Main applications | Dependence on the tensor price | See |
 |---|---|---|---|
-| 大域 Langlands 群 $Z_F$ とその表現 | Langlands 対応、関手性、Frobenius の等分布 | なし。Weil 群への全射 $Z_F\to W_F$ も含めて、同型を除いて一意に定まる | [カスプ形式](/langlands-correspondence/cusp-forms/)、[Galois 表現](/langlands-correspondence/galois-representations/)、[大域 Langlands 群](/langlands-correspondence/global-langlands-group/) |
-| 調和形式と流れ | $L$ 関数の零点と極、有理点の高さ | 零点の位数と、高さの内積は依存しない | [調和形式](/arithmetic-tensor-curve/harmonic-forms/)、[Selmer 群](/extensions-and-selmer-groups/selmer-groups/)、[有理点の高さ](/heights-and-special-values/heights/) |
-| Higgs 束と対数的接続 | 半単純でない Galois 表現、表現の拡大 | tensor price を変えても圏は同値である。圏同値が全ての構造を同時に保つかどうかは未解決 | [Higgs 束と表現の拡大](/extensions-and-selmer-groups/higgs-bundles/) |
-| 切断とその階数、次数 | 上の 3 つの構造に関する定理の証明 | あり | [構成](/arithmetic-tensor-curve/construction/) |
+| The global Langlands group $Z_F$ and its representations | Langlands correspondence, functoriality, equidistribution of Frobenius | None. The group is unique up to isomorphism, together with the surjection $Z_F\to W_F$ onto the Weil group | [Cusp forms](/langlands-correspondence/cusp-forms/), [Galois representations](/langlands-correspondence/galois-representations/), [The global Langlands group](/langlands-correspondence/global-langlands-group/) |
+| Harmonic forms and the flow | Zeros and poles of $L$-functions, heights of rational points | Orders of zeros and the height pairing do not depend on it | [Harmonic forms](/arithmetic-tensor-curve/harmonic-forms/), [Selmer groups](/extensions-and-selmer-groups/selmer-groups/), [Heights of rational points](/heights-and-special-values/heights/) |
+| Higgs bundles and logarithmic connections | Galois representations that are not semisimple, extensions of representations | Different tensor prices give equivalent categories. Whether an equivalence can preserve all the structures at once is open | [Higgs bundles and extensions of representations](/extensions-and-selmer-groups/higgs-bundles/) |
+| Sections, with their ranks and degrees | Proofs of the theorems about the three structures above | Yes | [Construction](/arithmetic-tensor-curve/construction/) |
 
-多くの応用では、 $Z_F$ の表現と調和形式だけで十分であり、 $\mathcal C_F$ の点や切断は必要ない。その場合は、次の対応表を認めて使えばよい。
+Many applications need only representations of $Z_F$ and harmonic forms, not the points or sections of $\mathcal C_F$. In that case it is enough to accept the following dictionary.
 
-## 対応表
+## Dictionary
 
-定理の一覧は [論文で主張されている定理](/claims/papers/#定理の一覧) にある。
+The theorems are listed in [Theorems claimed in the papers](/claims/papers/#定理の一覧).
 
-### 大域 Langlands 群の表現に対応する対象
+### Objects corresponding to representations of the global Langlands group
 
-| 数論的対象 | 大域 Langlands 群 $Z_F$ の表現 | 出典 |
+| Arithmetic object | Representation of the global Langlands group $Z_F$ | Source |
 |---|---|---|
-| Artin 表現 | $Z_F\to K_F\to G_F$ による引き戻し | 構成から従う |
-| ユニタリな Hecke 指標 $\chi$ | 全射 $Z_F\to F^\times\backslash\mathbb A_F^\times$ による $\chi^{-1}$ の引き戻し（次の行の $n=1$ の場合） | [[TensorCurveI26, 定理 23.1]](/references/#tensorcurvei26)、[[TensorCurveGuide26, §2.2]](/references/#tensorcurveguide26) |
-| $\mathrm{GL}_n(\mathbb A_F)$ のユニタリなカスプ保型表現 $\pi$ | $n$ 次元既約ユニタリ表現 $V_\pi$（一対一対応） | [[TensorCurveVIII26, 定理 1.1、1.2]](/references/#tensorcurveviii26) |
-| 半単純で幾何的な $\ell$ 進 Galois 表現 | 代数的な表現（一対一対応） | [[TensorCurveVI26, 定理 1.1]](/references/#tensorcurvevi26) |
-| 固有かつ滑らかな多様体の $i$ 次コホモロジー | 双対の半単純化に対応する代数的な表現 | [[TensorCurveVI26, 定理 1.1、系 113.3]](/references/#tensorcurvevi26) |
+| Artin representation | Pullback along $Z_F\to K_F\to G_F$ | Follows from the construction |
+| Unitary Hecke character $\chi$ | Pullback of $\chi^{-1}$ along the surjection $Z_F\to F^\times\backslash\mathbb A_F^\times$ (the case $n=1$ of the next row) | [[TensorCurveI26, Theorem 23.1]](/references/#tensorcurvei26), [[TensorCurveGuide26, §2.2]](/references/#tensorcurveguide26) |
+| Unitary cuspidal automorphic representation $\pi$ of $\mathrm{GL}_n(\mathbb A_F)$ | $n$-dimensional irreducible unitary representation $V_\pi$ (bijective correspondence) | [[TensorCurveVIII26, Theorems 1.1 and 1.2]](/references/#tensorcurveviii26) |
+| Semisimple geometric $\ell$-adic Galois representation | Algebraic representation (bijective correspondence) | [[TensorCurveVI26, Theorem 1.1]](/references/#tensorcurvevi26) |
+| Degree $i$ cohomology of a smooth proper variety | Algebraic representation corresponding to the semisimplification of the dual | [[TensorCurveVI26, Theorem 1.1 and Corollary 113.3]](/references/#tensorcurvevi26) |
 
-$Z_F$ の表現が代数的であるとは、各無限素点の固定群に含まれる $\mathbb C^\times$ への制限が、 $z^a\bar z^b$（ $a,b\in\mathbb Z$ ）の形の指標の直和になることをいう。
+A representation of $Z_F$ is called algebraic if its restriction to the copy of $\mathbb C^\times$ in the stabilizer of each archimedean place is a direct sum of characters of the form $z^a\bar z^b$ with $a,b\in\mathbb Z$.
 
-カスプ保型表現 $\pi$ の性質は、次のように $V_\pi$ に反映される [[TensorCurveVIII26, 定理 1.1、1.2]](/references/#tensorcurveviii26)。 $z_v\in Z_F$ は、有限素点 $v$ の閉軌道を 1 周して出発点に戻す元とする。
+Properties of a cuspidal automorphic representation $\pi$ are reflected in $V_\pi$ as follows [[TensorCurveVIII26, Theorems 1.1 and 1.2]](/references/#tensorcurveviii26). Here $z_v\in Z_F$ denotes an element that goes once around the closed orbit of a finite place $v$ and returns to the starting point.
 
-| カスプ保型表現 $\pi$ | 大域 Langlands 群 $Z_F$ の表現 $V_\pi$ |
+| Cuspidal automorphic representation $\pi$ | Representation $V_\pi$ of the global Langlands group $Z_F$ |
 |---|---|
-| 不分岐素点 $v$ での Satake パラメータ | $V_\pi(z_v)$ の固有値 |
-| 有限素点 $v$ で不分岐 | $v$ の固定群に含まれる惰性群と $\mathrm{SU}(2)$ が自明に作用する |
-| 無限素点に共通の正のスカラーが自明に作用する | $\mathbb R\subset Z_F$ が自明に作用する |
-| 中心指標 | $\det V_\pi$ |
-| 完備 $L$ 関数 $\Lambda_\pi(s)$ | $\Lambda(V_\pi,s)$ |
+| Satake parameters at an unramified place $v$ | Eigenvalues of $V_\pi(z_v)$ |
+| Unramified at a finite place $v$ | The inertia group and the $\mathrm{SU}(2)$ in the stabilizer of $v$ act trivially |
+| The positive scalars embedded diagonally at the archimedean places act trivially | $\mathbb R\subset Z_F$ acts trivially |
+| Central character | $\det V_\pi$ |
+| Completed $L$-function $\Lambda_\pi(s)$ | $\Lambda(V_\pi,s)$ |
 
-### 調和形式や Higgs 束に対応する対象
+### Objects corresponding to harmonic forms and Higgs bundles
 
-次の対象を扱うには、 $Z_F$ の表現に加えて、 $\mathcal C_F$ 上の調和形式や Higgs 束が必要になる。
+The following objects require harmonic forms or Higgs bundles on $\mathcal C_F$ in addition to representations of $Z_F$.
 
-| 数論的対象 | $\mathcal C_F$ 上の対象 | 出典 |
+| Arithmetic object | Object on $\mathcal C_F$ | Source |
 |---|---|---|
-| 幾何的な Galois 表現（半単純とは限らない） | Higgs 束、対数的接続 | [[TensorCurveXIII26, 定理 1.2]](/references/#tensorcurvexiii26) |
-| 重み $-1$ の半単純で幾何的な Galois 表現の Selmer 群 | 対応する代数的な表現を係数とする、流れで不変な調和 1 形式の空間（次元が等しい） | [[TensorCurveIX26, 定理 1.1]](/references/#tensorcurveix26)、[[TensorCurveXII26, 定理 1.1]](/references/#tensorcurvexii26) |
-| アーベル多様体 $A$ の有理点 | $A$ の 1 次ホモロジーを係数とする、流れで不変な調和 1 形式 | [[TensorCurveXIV26, 定理 1.1]](/references/#tensorcurvexiv26) |
+| Geometric Galois representation, not necessarily semisimple | Higgs bundle, logarithmic connection | [[TensorCurveXIII26, Theorem 1.2]](/references/#tensorcurvexiii26) |
+| Selmer group of a semisimple geometric Galois representation of Frobenius weight $-1$ | The space of stationary harmonic one-forms (those fixed by the flow) with coefficients in the corresponding algebraic representation. The dimensions are equal | [[TensorCurveIX26, Theorem 1.1]](/references/#tensorcurveix26), [[TensorCurveXII26, Theorem 1.1]](/references/#tensorcurvexii26) |
+| Rational point of an abelian variety $A$ | Stationary harmonic one-form with coefficients in the first homology of $A$ | [[TensorCurveXIV26, Theorem 1.1]](/references/#tensorcurvexiv26) |
 
-### 大域 Langlands 群の表現の不変量
+### Invariants of representations of the global Langlands group
 
-$V$ を $Z_F$ の有限次元ユニタリ表現とする。
+Let $V$ be a finite-dimensional unitary representation of $Z_F$.
 
-| 不変量 | 計算方法 | 出典 |
+| Invariant | How to compute it | Source |
 |---|---|---|
-| 素点 $v$ での局所パラメータ、 $L$ 因子、導手 | $V$ を $v$ の固定群（局所 Langlands 群）に制限する | [[TensorCurveIII26, 定理 1.1、1.2]](/references/#tensorcurveiii26)、[[TensorCurveVIII26, 定理 1.1]](/references/#tensorcurveviii26) |
-| 完備 $L$ 関数 $\Lambda(V,s)$ の $s=s_0$ での零点の位数 | $V^\vee$ 係数の調和 1 形式のうち、時間 $x$ の流れが $e^{s_0x}$ 倍で作用する部分の次元を求める | [[TensorCurveIV26, 定理 1.1]](/references/#tensorcurveiv26) |
-| $\Lambda(V,s)$ の $s=1$ での極の位数（ $\mathbb R$ が自明に作用する場合） | 不変部分空間 $V^{K_F}$ の次元を求める | [[TensorCurveIV26, 定理 1.1]](/references/#tensorcurveiv26) |
-| $\mathrm{tr}V(z_v)$ の平均（ $\mathbb R$ が自明に作用する場合） | $V$ の指標を $K_F$ 上で Haar 積分する。平均は、有限素点を $q_v$ の小さい順に並べてとる | [[TensorCurveX26, 補題 4.2]](/references/#tensorcurvex26) |
+| Local parameter, $L$-factor and conductor at a place $v$ | Restrict $V$ to the stabilizer of $v$, which is the local Langlands group | [[TensorCurveIII26, Theorems 1.1 and 1.2]](/references/#tensorcurveiii26), [[TensorCurveVIII26, Theorem 1.1]](/references/#tensorcurveviii26) |
+| Order of the zero of the completed $L$-function $\Lambda(V,s)$ at $s=s_0$ | Take the dimension of the space of harmonic one-forms with coefficients in $V^\vee$ on which the flow by time $x$ acts as multiplication by $e^{s_0x}$ | [[TensorCurveIV26, Theorem 1.1]](/references/#tensorcurveiv26) |
+| Order of the pole of $\Lambda(V,s)$ at $s=1$, when $\mathbb R$ acts trivially | Take the dimension of the invariant subspace $V^{K_F}$ | [[TensorCurveIV26, Theorem 1.1]](/references/#tensorcurveiv26) |
+| Average of $\mathrm{tr}V(z_v)$, when $\mathbb R$ acts trivially | Integrate the character of $V$ over $K_F$ with respect to Haar measure. The average is taken over finite places ordered by increasing $q_v$ | [[TensorCurveX26, Lemma 4.2]](/references/#tensorcurvex26) |
 
-$\Lambda(V,s)$ の零点の実部は全て $1/2$ である [[TensorCurveIV26, 定理 1.1]](/references/#tensorcurveiv26)。また、 $V$ のテンソル積、対称冪、有限次拡大への制限、誘導は、それぞれ保型表現の対応する操作と一致する [[TensorCurveVIII26, 定理 1.3]](/references/#tensorcurveviii26)。
+All zeros of $\Lambda(V,s)$ have real part $1/2$ [[TensorCurveIV26, Theorem 1.1]](/references/#tensorcurveiv26). Tensor products, symmetric powers, restriction to a finite extension and induction of $V$ agree with the corresponding operations on automorphic representations [[TensorCurveVIII26, Theorem 1.3]](/references/#tensorcurveviii26).
 
-## 応用例
+## Sample applications
 
-対応表の定理から短い議論で導ける例を 2 つ挙げる。
+Here are two short deductions from the theorems in the dictionary.
 
-### Satake パラメータの和が異なる素数の密度
+### Density of the primes where sums of Satake parameters differ
 
-$\pi$ と $\pi'$ を、 $\mathrm{GL}_n(\mathbb A_{\mathbb Q})$ の同型でないユニタリなカスプ保型表現とし、どちらにも無限素点の正のスカラーが自明に作用すると仮定する。不分岐な素数 $p$ での Satake パラメータの和を、それぞれ $a_p$、 $a'_p$ とする。このとき、 $a_p\ne a'_p$ となる素数の自然密度は $1/(2n^2)$ 以上である。
+Let $\pi$ and $\pi'$ be non-isomorphic unitary cuspidal automorphic representations of $\mathrm{GL}_n(\mathbb A_{\mathbb Q})$, and assume that the positive scalars at the archimedean place act trivially on both. For an unramified prime $p$, write $a_p$ and $a'_p$ for the sums of their Satake parameters. Then the set of primes with $a_p\ne a'_p$ has natural density at least $1/(2n^2)$.
 
-1. $V=V_\pi$、 $V'=V_{\pi'}$ とおく。仮定から $\mathbb R$ は自明に作用するので、 $V$ と $V'$ は $K_{\mathbb Q}$ の同型でない既約表現である。また、 $a_p=\mathrm{tr}V(z_p)$、 $a'_p=\mathrm{tr}V'(z_p)$ が成り立つ。
-2. 跡の平均は Haar 積分に等しいので、指標の直交関係から、 $\lvert a_p-a'_p\rvert^2$ の平均は $1+1=2$ である。
-3. $V$ と $V'$ はユニタリなので、 $\lvert a_p-a'_p\rvert\le2n$ である。したがって、 $a_p\ne a'_p$ となる素数の密度は $2/(2n)^2=1/(2n^2)$ 以上である。
+1. Put $V=V_\pi$ and $V'=V_{\pi'}$. By assumption $\mathbb R$ acts trivially, so $V$ and $V'$ are non-isomorphic irreducible representations of $K_{\mathbb Q}$. Moreover $a_p=\mathrm{tr}V(z_p)$ and $a'_p=\mathrm{tr}V'(z_p)$.
+2. Averages of traces equal Haar integrals, so by orthogonality of characters the average of $\lvert a_p-a'_p\rvert^2$ is $1+1=2$.
+3. Since $V$ and $V'$ are unitary, $\lvert a_p-a'_p\rvert\le2n$. Hence the primes with $a_p\ne a'_p$ have density at least $2/(2n)^2=1/(2n^2)$.
 
-$n=2$ のときの下界 $1/8$ は、Ramakrishnan が 1994 年に $\mathrm{GL}_2$ に対して示した値と同じである。 手順 3 の不等式は Ramanujan 予想から従う評価で、ここでは $V$ と $V'$ のユニタリ性から得られる。
+For $n=2$ the lower bound $1/8$ is the one Ramakrishnan obtained for $\mathrm{GL}_2$ in 1994. The inequality in step 3 is the bound given by the Ramanujan conjecture. Here it comes from the unitarity of $V$ and $V'$.
 
-### レベル 1 の Maass 形式の Sato–Tate 分布
+### Sato–Tate distribution for Maass forms of level 1
 
-$\pi$ を、レベル 1 の Maass カスプ形式で、Hecke 固有形式であるものが定める $\mathrm{GL}_2(\mathbb A_{\mathbb Q})$ の保型表現とし、素数 $p$ での Satake パラメータの和を $a_p$ とする。 $\pi$ に対応する Galois 表現は知られていないが、Galois 群の代わりに $K_{\mathbb Q}$ の像を調べることで、 $a_p$ が Sato–Tate 分布に従うことを示せる。
+Let $\pi$ be the automorphic representation of $\mathrm{GL}_2(\mathbb A_{\mathbb Q})$ attached to a Hecke–Maass cusp form of level 1, and let $a_p$ be the sum of its Satake parameters at a prime $p$. No Galois representation attached to $\pi$ is known, but by studying the image of $K_{\mathbb Q}$ in place of a Galois group one can show that the $a_p$ follow the Sato–Tate distribution.
 
-1. $V=V_\pi$ は 2 次元既約ユニタリ表現である。 $\pi$ の中心指標は自明なので、 $\det V$ と $\mathbb R$ の作用は自明である。したがって、 $V$ の像 $G$ は $\mathrm{SU}(2)$ の閉部分群になる。
-2. $\mathrm{SU}(2)$ の閉部分群のうち、 $\mathbb C^2$ に既約に作用するものは、 $\mathrm{SU}(2)$ 全体、極大トーラスの正規化群、または有限群である。
-3. $G$ の単位元の連結成分を $G^\circ$ とすると、有限群への全射 $K_{\mathbb Q}\to G/G^\circ$ が得られる。 $K_{\mathbb Q}$ の有限商は $G_{\mathbb Q}$ の商なので [[TensorCurveVI26, 定理 82.1]](/references/#tensorcurvevi26)、この全射は $\mathbb Q$ の有限次 Galois 拡大を定める。 $\pi$ は全ての素数 $p$ で不分岐なので、 $p$ の固定群に含まれる惰性群は $V$ に自明に作用する。この惰性群の $G_{\mathbb Q}$ での像は $p$ の惰性群だから、拡大は全ての素数で不分岐である。Minkowski の定理により、そのような拡大は $\mathbb Q$ だけである。
-4. したがって $G$ は連結であり、手順 2 から $G=\mathrm{SU}(2)$ となる。素数を小さい順に並べると、 $V(z_p)$ の共役類は $\mathrm{SU}(2)$ の Haar 測度について等分布する。その跡 $a_p$ の分布が Sato–Tate 分布である。
+1. The representation $V=V_\pi$ is irreducible, unitary and two-dimensional. The central character of $\pi$ is trivial, so $\det V$ and the action of $\mathbb R$ are trivial. The image $G$ of $V$ is therefore a closed subgroup of $\mathrm{SU}(2)$.
+2. A closed subgroup of $\mathrm{SU}(2)$ that acts irreducibly on $\mathbb C^2$ is either $\mathrm{SU}(2)$ itself, the normalizer of a maximal torus, or a finite group.
+3. Let $G^\circ$ be the identity component of $G$. We obtain a surjection $K_{\mathbb Q}\to G/G^\circ$ onto a finite group. Every finite quotient of $K_{\mathbb Q}$ is a quotient of $G_{\mathbb Q}$ [[TensorCurveVI26, Theorem 82.1]](/references/#tensorcurvevi26), so this surjection defines a finite Galois extension of $\mathbb Q$. Since $\pi$ is unramified at every prime $p$, the inertia group in the stabilizer of $p$ acts trivially on $V$. The image of this group in $G_{\mathbb Q}$ is the inertia group at $p$, so the extension is unramified at every prime. By Minkowski's theorem, the only such extension is $\mathbb Q$.
+4. Hence $G$ is connected, and step 2 gives $G=\mathrm{SU}(2)$. When the primes are taken in increasing order, the conjugacy classes of $V(z_p)$ are equidistributed with respect to the Haar measure on $\mathrm{SU}(2)$. The distribution of their traces $a_p$ is the Sato–Tate distribution.
 
-## 証明の状況
+## What has been claimed and what is open
 
-### 保型表現、Galois 表現、 $L$ 関数
+### Automorphic representations, Galois representations and $L$-functions
 
-| 主題 | OpenAI 連作の結果 | 未解決問題 |
+| Topic | Results of the OpenAI series | Open problems |
 |---|---|---|
-| $\mathrm{GL}_n$ の Langlands 対応 | 任意の数体と任意の $n$ で成り立ち、全ての素点で局所パラメータと両立する | — |
-| 一般の簡約群の関手性 | 任意の連結簡約群から、双対群の単純因子が A〜D 型または $G_2$ 型の準分裂群への移送。分裂型の $F_4$ への移送は、条件付きで成り立つ | $F_4$ 型の群への移送の残りの場合と、 $E$ 型の群への移送 |
-| $L$ 関数の零点 | 実部は $1/2$ である | 虚部の分布、 $\zeta$ 関数などの零点の単純性 |
-| Galois 表現の幾何的起源 | Hodge–Tate 重みが 0 と 1 の場合など | 一般の Fontaine–Mazur 予想 |
-| Selmer 群の次元 | 重み $-1$ では、 $L$ 関数の中心での零点の位数に等しい。一般の重みでは、Selmer 群の次元から不変部分の次元を引いた値が、Tate 双対の $L$ 関数の $s=0$ での位数に等しい [[TensorCurveXIII26, 定理 1.1]](/references/#tensorcurvexiii26) | 与えられた多様体の代数的サイクルによる Selmer 群の生成 |
-| $\mathcal C_F$ から得られる[周期](/periods/periods-of-the-curve/) | 代数多様体から得られる対象では、tensor price に依存しない | 一般の対象での、tensor price への依存の有無 |
+| Langlands correspondence for $\mathrm{GL}_n$ | Holds for every number field and every $n$, compatibly with local parameters at all places | — |
+| Functoriality for general reductive groups | Transfer from any connected reductive group to quasi-split groups whose dual group has simple factors of types A–D or $G_2$. Transfer to split $F_4$ holds under a condition | The remaining cases of transfer to groups of type $F_4$, and transfer to groups of type $E$ |
+| Zeros of $L$-functions | The real part is $1/2$ | Distribution of the imaginary parts, simplicity of the zeros of the $\zeta$ function and others |
+| Geometric origin of Galois representations | Cases such as Hodge–Tate weights 0 and 1 | The Fontaine–Mazur conjecture in general |
+| Dimensions of Selmer groups | In Frobenius weight $-1$ the dimension equals the order of the zero of the $L$-function at the center. In general weight, the dimension of the Selmer group minus that of the invariants equals the order at $s=0$ of the $L$-function of the Tate dual [[TensorCurveXIII26, Theorem 1.1]](/references/#tensorcurvexiii26) | Generation of the Selmer group by algebraic cycles on a given variety |
+| [Periods](/periods/periods-of-the-curve/) obtained from $\mathcal C_F$ | For objects coming from algebraic varieties, they do not depend on the tensor price | Whether they depend on the tensor price for general objects |
 
-零点の虚部の分布と単純性に関する主張は、OpenAI 連作には見当たらない。調和形式の理論では、零点の位数は固有空間の次元に等しいが、この次元が 1 以下であることは導かれない。一般の $L$ 関数には多重零点があり、階数 2 以上の楕円曲線の $L$ 関数は中心で 2 位以上の零点をもつ。
+We have found no claim in the OpenAI series about the distribution of the imaginary parts of zeros or about their simplicity. In the theory of harmonic forms the order of a zero equals the dimension of an eigenspace, but nothing in the theory bounds this dimension by 1. General $L$-functions do have multiple zeros: for an elliptic curve of rank at least 2, the $L$-function vanishes at the center to order at least 2.
 
-### 数論的テンソル曲線の性質
+### Properties of the arithmetic tensor curve
 
-| 問題 | 状況 |
+| Question | Status |
 |---|---|
-| $\mathcal C_F$ は、流れ、切断、次数も含めて tensor price に依存しないか | 未解決 [[TensorCurveGuide26, §7.2]](/references/#tensorcurveguide26) |
-| 有限素点の局所 Langlands 群の埋め込みは、共役を除いて tensor price に依存しないか | 部分的に解決 [[TensorCurveX26, 定理 1.3]](/references/#tensorcurvex26) |
-| $\mathcal C_F$ は代数的スタックか | 主張されていない [[TensorCurveI26, §21]](/references/#tensorcurvei26) |
-| 調和形式は層コホモロジーとして得られるか | 調和形式から作った係数の超コホモロジーとしては得られる [[TensorCurveIV26, 定理 16.4、補題 18.2]](/references/#tensorcurveiv26)。定数層のような、調和形式を使わずに定義した係数から得られるとは主張されていない（[展望](/introduction/outlook/#層コホモロジー)） |
-| 素数 $p$ の閉軌道の近傍は、Fargues–Fontaine 曲線とどう関係するか | 未解決 [[TensorCurveGuide26, §1.1]](/references/#tensorcurveguide26) |
-| $Z_F\to W_F$ の核はどのような群か | 単連結なコンパクト単純群の積である [[TensorCurveXA26, 定理 1.1]](/references/#tensorcurvexa26)。Arthur が提案した、保型表現の族による各因子の分類は示されていない |
+| Is $\mathcal C_F$ independent of the tensor price, including the flow, sections and degrees? | Open [[TensorCurveGuide26, §7.2]](/references/#tensorcurveguide26) |
+| Are the embeddings of the local Langlands groups at finite places independent of the tensor price up to conjugacy? | Partly settled [[TensorCurveX26, Theorem 1.3]](/references/#tensorcurvex26) |
+| Is $\mathcal C_F$ an algebraic stack? | Not claimed [[TensorCurveI26, §21]](/references/#tensorcurvei26) |
+| Do harmonic forms arise as sheaf cohomology? | They arise as the hypercohomology of coefficients built from harmonic forms [[TensorCurveIV26, Theorem 16.4 and Lemma 18.2]](/references/#tensorcurveiv26). It is not claimed that they arise from coefficients defined without harmonic forms, such as a constant sheaf ([Outlook](/introduction/outlook/#層コホモロジー)) |
+| How is a neighborhood of the closed orbit of a prime $p$ related to the Fargues–Fontaine curve? | Open [[TensorCurveGuide26, §1.1]](/references/#tensorcurveguide26) |
+| What is the kernel of $Z_F\to W_F$? | A product of simply connected compact simple groups [[TensorCurveXA26, Theorem 1.1]](/references/#tensorcurvexa26). The labeling of the factors by families of automorphic representations proposed by Arthur has not been shown |
 
-## 注意事項
+## Points that need care
 
-### 正規化
+### Normalizations
 
-| 項目 | 規約 |
+| Item | Convention |
 |---|---|
-| Frobenius | $z_v$ は数論的 Frobenius に対応する。一方、局所 Langlands 対応は幾何的 Frobenius で正規化されている。そのため、 $\pi_v$ の局所パラメータは $V_\pi$ ではなく、双対 $P_\pi=V_\pi^\vee$ の制限になる。論文 VIII は $P_\pi$ を $\pi$ のパラメータと呼ぶ |
-| Frobenius 重みの符号 | 論文 VI と、論文 IX、XII〜XIV では符号が逆である。アーベル多様体の $V_\ell A$ の重みは、論文 VI では $1$、論文 IX などでは $-1$ になる。Selmer 群に関する「重み $-1$」は、論文 IX などの符号による |
-| ユニタリ性 | カスプ保型表現にはユニタリ表現が対応する。論文 VI の符号で重み $w$ の Galois 表現には、 $x\in\mathbb R$ が $e^{wx/2}$ 倍で作用する表現が対応し、 $w\ne0$ ではユニタリにならない |
-| 係数体 | Galois 表現との対応は、同型 $\overline{\mathbb Q}_\ell\simeq\mathbb C$ の選択に依存する |
+| Frobenius | The element $z_v$ corresponds to the arithmetic Frobenius, while the local Langlands correspondence is normalized by the geometric Frobenius. The local parameter of $\pi_v$ is therefore the restriction of the dual $P_\pi=V_\pi^\vee$, not of $V_\pi$. Paper VIII calls $P_\pi$ the parameter of $\pi$ |
+| Sign of Frobenius weights | The sign in Paper VI is opposite to that in Papers IX and XII–XIV. For an abelian variety, $V_\ell A$ has weight $1$ in Paper VI and $-1$ in Paper IX and the others. "Weight $-1$" in statements about Selmer groups uses the sign of Paper IX |
+| Unitarity | Cuspidal automorphic representations correspond to unitary representations. A Galois representation of weight $w$, in the sign convention of Paper VI, corresponds to a representation on which $x\in\mathbb R$ acts as multiplication by $e^{wx/2}$, which is not unitary when $w\ne0$ |
+| Coefficient field | The correspondence with Galois representations depends on the choice of an isomorphism $\overline{\mathbb Q}_\ell\simeq\mathbb C$ |
 
-### 表現の拡大
+### Extensions of representations
 
-$\mathbb R$ は $Z_F=\mathbb R\times K_F$ の中心に含まれるので、 $\mathbb R$ が異なる指標で作用する 2 つの表現の拡大は、必ず分裂する。たとえば、楕円曲線の位数無限の有理点は Galois 表現の非自明な拡大を定めるが、 $Z_F$ の表現の拡大としては分裂し、有理点の情報が失われる。このような拡大は、調和形式や Higgs 束を使って扱う。
+Since $\mathbb R$ lies in the center of $Z_F=\mathbb R\times K_F$, any extension between two representations on which $\mathbb R$ acts by different characters splits. For example, a rational point of infinite order on an elliptic curve defines a nontrivial extension of Galois representations, but the corresponding extension of representations of $Z_F$ splits and the information about the point is lost. Such extensions are handled with harmonic forms and Higgs bundles.
 
-### 循環論法
+### Circular arguments
 
-次の結果は、 $\mathcal C_F$ の構成や対応表の定理の証明に使われている。 $\mathcal C_F$ を使ってこれらの結果を導いても、独立した証明にはならない。
+The following results are used in the construction of $\mathcal C_F$ or in the proofs of the theorems in the dictionary. Deriving them from $\mathcal C_F$ does not give an independent proof.
 
-| 前提 | 使用箇所 | 出典 |
+| Input | Where it is used | Source |
 |---|---|---|
-| Dedekind $\zeta$ 関数の Riemann 予想 | 切断の体系の構成、次数の公式 | [[ERH26]](/references/#erh26) |
-| Artin $L$ 関数の正則性 | 次数の公式 | OpenAI の 2026 年 12 月 25 日の原稿 |
-| 楕円曲線の $L$ 関数に関する結果 | 切断の体系の構成、楕円曲線に対応する表現の構成 | [[EllipticRH26]](/references/#ellipticrh26) |
-| Tate–Shafarevich 群の有限性 | 有理点と調和 1 形式の対応 | [[ShaFiniteness26, 定理 1.1]](/references/#shafiniteness26) |
-| アーベル多様体の BSD 予想 | $L$ 関数の主要項の公式 | [[StrongBSD26]](/references/#strongbsd26) |
+| Riemann hypothesis for Dedekind $\zeta$ functions | Construction of the system of sections, degree formula | [[ERH26]](/references/#erh26) |
+| Holomorphy of Artin $L$-functions | Degree formula | OpenAI manuscript of December 25, 2026 |
+| Results on $L$-functions of elliptic curves | Construction of the system of sections, construction of the representations attached to elliptic curves | [[EllipticRH26]](/references/#ellipticrh26) |
+| Finiteness of Tate–Shafarevich groups | Correspondence between rational points and harmonic one-forms | [[ShaFiniteness26, Theorem 1.1]](/references/#shafiniteness26) |
+| Birch–Swinnerton-Dyer conjecture for abelian varieties | Formula for leading terms of $L$-functions | [[StrongBSD26]](/references/#strongbsd26) |
 
-### 具体的な計算
+### Explicit computation
 
-$\mathcal C_F$ は極限と存在定理を使って構成され、点や切断を具体的に計算する方法は与えられていない。 $z_v$ の共役類や零点の位置を求めるには、対応する保型表現や $L$ 関数を従来の方法で計算する必要がある。
-
-
-
+The construction of $\mathcal C_F$ relies on limits and existence theorems and gives no method for computing points or sections explicitly. To find the conjugacy class of $z_v$ or the location of a zero, one still has to compute the corresponding automorphic representation or $L$-function by existing methods.

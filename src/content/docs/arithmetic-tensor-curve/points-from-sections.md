@@ -1,51 +1,51 @@
 ---
-title: "切断による点の復元"
+title: "Recovering points from sections"
 ---
 
-OpenAI 連作は、数論的テンソル曲線を構成するために、切断の空間と零点の条件を先に作り、条件どうしの関係から点を復元する。このファイルでは、点が条件から復元できることを、多項式と整数行列の例で説明する。例では、多項式が切断に、多項式の空間の次元が階数に対応する。
+To construct the arithmetic tensor curve, the OpenAI series first builds spaces of sections and vanishing conditions on them, and then recovers the points from the relations between the conditions. This page uses polynomials and integer matrices to show how points can be recovered from conditions. In the examples, polynomials play the role of sections, and dimensions of spaces of polynomials play the role of ranks.
 
-| 例 | 結論 |
+| Example | Conclusion |
 |---|---|
-| [体上の多項式](#体上の多項式-点の区別) | 零点の条件の包含関係から、2 つの点が等しいかどうかが分かる |
-| [整数係数の多項式](#整数係数の多項式-素数での点の一致) | 2 つの点がどの素数で一致するかが、階数ではなく次数に現れる |
-| [有限体上の曲線の点](#有限体上の曲線の点-閉軌道の長さ) | Frobenius で動かした条件を比べると、閉点の次数が分かる |
+| [Polynomials over a field](#体上の多項式-点の区別) | Inclusions between vanishing conditions tell whether two points are equal |
+| [Polynomials with integer coefficients](#整数係数の多項式-素数での点の一致) | The primes at which two points coincide show up in the degree, not in the rank |
+| [Points of a curve over a finite field](#有限体上の曲線の点-閉軌道の長さ) | Comparing conditions moved by Frobenius gives the degree of a closed point |
 
-## 体上の多項式: 点の区別
+## Polynomials over a field: distinguishing points
 
-体 $k$ 上の、次数が $N$ 未満の多項式の空間を $V_N$ とする。次元は $N$ である。点 $a\in k$ と整数 $0\le m\le N$ について、 $a$ で $m$ 位以上の零点をもつ多項式の全体を
+Let $V_N$ be the space of polynomials of degree less than $N$ over a field $k$. Its dimension is $N$. For a point $a\in k$ and an integer $0\le m\le N$, let
 
 $$
-K_{a,m}=\lbrace f\in V_N:(x-a)^m\ \text{が}\ f\ \text{を割り切る}\rbrace
+K_{a,m}=\lbrace f\in V_N:(x-a)^m\ \text{divides}\ f\ \rbrace
 $$
 
-とする。零点の位数を 1 上げるごとに、次元は 1 下がるので、 $\dim K_{a,m}=N-m$ である。
+be the space of polynomials that vanish to order at least $m$ at $a$. Each increase of the order by 1 lowers the dimension by 1, so $\dim K_{a,m}=N-m$.
 
-2 つの点で同時に条件を課したときの次元は、点が等しいかどうかによって異なる（ $m$、 $m'$ は 0 以上で、 $m+m'\le N$ とする）。
+When conditions are imposed at two points at once, the dimension depends on whether the points are equal (assume that $m$ and $m'$ are nonnegative and $m+m'\le N$).
 
-| | $K_{a,m}\cap K_{a',m'}$ の次元 |
+| | Dimension of $K_{a,m}\cap K_{a',m'}$ |
 |---|---|
 | $a\ne a'$ | $N-m-m'$ |
 | $a=a'$ | $N-\max(m,m')$ |
 
-点が等しければ、高い位数の条件を満たす多項式は、低い位数の条件も満たす。 $1\le m'\le m\lt N$ のとき
+If the points are equal, a polynomial satisfying the condition of higher order also satisfies the one of lower order. For $1\le m'\le m\lt N$ we have
 
 $$
 a=a'\iff K_{a,m}\subset K_{a',m'}
 $$
 
-が成り立つ。 $a\ne a'$ なら、 $(x-a)^m$ は、 $a$ で $m$ 位の零点をもつが、 $a'$ では零点をもたない。
+because if $a\ne a'$, then $(x-a)^m$ vanishes to order $m$ at $a$ but does not vanish at $a'$.
 
-右辺の条件に、点の座標は現れない。ベクトル空間 $V_N$ と部分空間の族だけから、2 つの族が同じ点を表すかどうかを判定できる。数論的テンソル曲線でも、点が等しいかどうかをこの方法で判定する。
+The condition on the right does not mention the coordinates of the points. The vector space $V_N$ and the families of subspaces alone decide whether two families represent the same point. The same method decides whether points of the arithmetic tensor curve are equal.
 
-### 階数が実数になる理由
+### Why ranks are real numbers
 
-$0\le b\le1$ とし、点 $a$ で $bN$ 位以上の零点を課す。この条件を満たす空間の次元を $N$ で割ると、 $N\to\infty$ で $1-b$ に収束する。 $b$ は任意の実数をとれるので、極限での階数も実数になる。数論的テンソル曲線を構成するときの束の階数も、同じ理由で実数値をとる。
+Let $0\le b\le1$ and require vanishing to order at least $bN$ at a point $a$. The dimension of the space of polynomials satisfying this condition, divided by $N$, converges to $1-b$ as $N\to\infty$. Since $b$ can be any real number in this range, ranks in the limit are real numbers as well. The ranks of the bundles used to construct the arithmetic tensor curve are real for the same reason.
 
-## 整数係数の多項式: 素数での点の一致
+## Polynomials with integer coefficients: coincidence of points at primes
 
-係数を整数にして、2 点 $0$ と $p$（ $p$ は素数）を考える。有理数としては異なる点だが、 $p$ を法とすると一致する。
+Now take integer coefficients and consider the two points $0$ and $p$, where $p$ is a prime. They are different rational numbers but coincide modulo $p$.
 
-次数が 2 未満の多項式 $f=c_0+c_1x$ の、2 点での値は次のようになる。
+The values at the two points of a polynomial $f=c_0+c_1x$ of degree less than 2 are
 
 $$
 \begin{pmatrix}f(0)\\f(p)\end{pmatrix}
@@ -53,92 +53,90 @@ $$
 \begin{pmatrix}c_0\\c_1\end{pmatrix}
 $$
 
-| 係数 | この行列の階数 | 意味 |
+| Coefficients | Rank of this matrix | Meaning |
 |---|---|---|
-| $\mathbb Q$ | 2 | 2 点での値を独立に指定できる |
-| $\mathbb F_\ell$（ $\ell\ne p$ は素数） | 2 | 同上 |
-| $\mathbb F_p$ | 1 | $f(0)$ と $f(p)$ は常に等しい。2 点は一致している |
+| $\mathbb Q$ | 2 | The values at the two points can be prescribed independently |
+| $\mathbb F_\ell$ ($\ell\ne p$ a prime) | 2 | Same as above |
+| $\mathbb F_p$ | 1 | $f(0)$ and $f(p)$ are always equal. The two points coincide |
 
-$\mathbb Q$ 上の階数だけを見ても、2 点がどの素数で一致するかは分からない。違いは、値の組 $(f(0),f(p))$ の全体がなす格子に現れる。この格子は $\mathbb Z^2$ の中で指数 $p$ をもつ。格子の**次数**を、余体積の対数の符号を変えたものと定めると、 $\mathbb Z^2$ の次数は 0 で、この格子の次数は $-\log p$ になる。
+The rank over $\mathbb Q$ does not tell at which primes the two points coincide. The difference shows up in the lattice formed by all pairs of values $(f(0),f(p))$, which has index $p$ in $\mathbb Z^2$. Define the **degree** of a lattice as minus the logarithm of its covolume. Then $\mathbb Z^2$ has degree 0, and this lattice has degree $-\log p$.
 
-$0$ と $p$ の代わりに、異なる整数 $a$、 $a'$ をとると、行列式は $a'-a$ で、次数は
+If $0$ and $p$ are replaced by distinct integers $a$ and $a'$, the determinant is $a'-a$ and the degree is
 
 $$
 -\log\lvert a'-a\rvert=-\sum_pv_p(a'-a)\log p
 $$
 
-になる。 $v_p$ は $p$ で割り切れる回数である。次数には、2 点が一致する素数と、どこまで深く一致するかの両方が現れる。
+where $v_p$ is the number of times $p$ divides an integer. The degree records both the primes at which the two points coincide and the depth of the coincidence.
 
-つまり、 $\mathbb Q$ 上で 2 点が一致するかどうかは階数に、素数を法とする一致は次数に現れる。数論的テンソル曲線で素数 $p$ の閉軌道の長さが $\log p$ になることも、次数から分かる。
+Thus the rank shows whether two points coincide over $\mathbb Q$, and the degree shows their coincidence modulo primes. On the arithmetic tensor curve too, it is from degrees that one sees that the closed orbit of a prime $p$ has length $\log p$.
 
-## 有限体上の曲線の点: 閉軌道の長さ
+## Points of a curve over a finite field: lengths of closed orbits
 
-$C$ を $\mathbb F_q$ 上の曲線とし、 $\varphi$ を $q$ 乗 Frobenius とする。 $\overline{\mathbb F}_q$ 値点 $P$ で零点をもつという条件と、 $\varphi^n(P)$ で零点をもつという条件を比べる。上の判定により、2 つの条件が同じ点を表すような最小の $n\ge1$ が決まる。これが、 $P$ を含む閉点の次数 $f$ である。ここでは、係数を $\overline{\mathbb F}_q$ にとった関数で条件を比べている。
+Let $C$ be a curve over $\mathbb F_q$ and $\varphi$ the $q$-power Frobenius. Compare the condition of vanishing at an $\overline{\mathbb F}_q$-valued point $P$ with the condition of vanishing at $\varphi^n(P)$. The criterion above determines the least $n\ge1$ for which the two conditions represent the same point. This is the degree $f$ of the closed point containing $P$. The conditions compared here are on functions with coefficients in $\overline{\mathbb F}_q$.
 
-射影直線の点のうち、 $x^2+1$ の根では、次のようになる。
+Among the points of the projective line, the roots of $x^2+1$ behave as follows.
 
-| 体 | $x^2+1$ の根 | Frobenius の作用 | 軌道 |
+| Field | Roots of $x^2+1$ | Action of Frobenius | Orbits |
 |---|---|---|---|
-| $\mathbb F_3$ | $i$、 $-i$ （ $\mathbb F_9$ の元） | $i^3=-i$ なので、2 つの根を入れ替える | 長さ 2 の軌道が 1 つ |
-| $\mathbb F_5$ | 2、3 | それぞれを固定する | 長さ 1 の軌道が 2 つ |
+| $\mathbb F_3$ | $i$, $-i$ (elements of $\mathbb F_9$) | Exchanges the two roots, since $i^3=-i$ | One orbit of length 2 |
+| $\mathbb F_5$ | 2, 3 | Fixes each of them | Two orbits of length 1 |
 
-Frobenius で 1 回動かすことを「時間 $\log q$ だけ進む」と数えると、次数 $f$ の閉点は、長さ $f\log q$ の軌道になる。 $f\log q$ は、剰余体の位数 $q^f$ の対数である。[2 次体の例](/arithmetic-tensor-curve/curve/#例-2-次体での素数の分解)で、 $\mathbb Q(i)$ の素数 3 と 5 を割る素点の閉軌道が、長さ $\log9$ の 1 本と $\log5$ の 2 本になるのは、同じ分解の仕方である。
+If one application of Frobenius counts as "advancing by time $\log q$," a closed point of degree $f$ becomes an orbit of length $f\log q$, the logarithm of the order $q^f$ of the residue field. The same decomposition occurs in the [example of a quadratic field](/arithmetic-tensor-curve/curve/#例-2-次体での素数の分解), where the places of $\mathbb Q(i)$ above 3 and 5 give one closed orbit of length $\log9$ and two of length $\log5$.
 
-## 数体で必要になる条件
+## What is needed for number fields
 
-同じ方法を数体で使うには、全ての素数に共通する点の族と、素数での重なりの総量を制限する不等式が必要になる。
+To use the same method for number fields, one needs a family of points common to all primes and an inequality that limits the total amount of overlap at primes.
 
-### 全ての素数に共通する点の族
+### A family of points common to all primes
 
-有限体上の多項式では、係数のとり方によって、Frobenius で移り合う点の見え方が変わる。 $f$ の係数が $\mathbb F_q$ の元なら、
+For polynomials over a finite field, the choice of coefficients affects how points related by Frobenius appear. If the coefficients of $f$ lie in $\mathbb F_q$, then
 
 $$
 f(\varphi(P))=f(P)^q
 $$
 
-なので、 $P$ で零点をもつことと、 $\varphi(P)$ で零点をもつことは、同じ条件になる。係数を $\overline{\mathbb F}_q$ に広げると、 $P\ne\varphi(P)$ であれば 2 つの条件は異なる。
+so vanishing at $P$ and vanishing at $\varphi(P)$ are the same condition. Once the coefficients are extended to $\overline{\mathbb F}_q$, the two conditions differ whenever $P\ne\varphi(P)$.
 
-数体では、有理数を係数とする切断を素数 $p$ で還元すると、係数は $\mathbb F_p$ の元になる。したがって、 $p$ での Frobenius で移り合う 2 点の条件は、 $\mathbb Q$ 上では異なっていても、 $p$ を法とすると重なると期待される。点 $0$ と $p$ の例と同じように、重なりは次数に現れる。
+Over a number field, reducing a section with rational coefficients modulo a prime $p$ gives coefficients in $\mathbb F_p$. One therefore expects that the conditions at two points related by the Frobenius at $p$ overlap modulo $p$, even if they differ over $\mathbb Q$. As in the example of the points $0$ and $p$, the overlap shows up in the degree.
 
-Frobenius は素数ごとに異なるので、全ての素数を 1 つの空間で扱うには工夫が必要になる。OpenAI 連作では、実数 $x$ を添字とする点の族を 1 つ考え、 $p$ での Frobenius が $x$ を $x+\log p$ に移すようにする。 $x$ を時間と呼ぶ。このとき、 $2$ を法とすると $\log2$ だけ離れた点の条件が、 $3$ を法とすると $\log3$ だけ離れた点の条件が重なる。
+Since each prime has its own Frobenius, some device is needed to treat all primes in one space. The OpenAI series considers a single family of points indexed by a real number $x$, arranged so that the Frobenius at $p$ takes $x$ to $x+\log p$. The number $x$ is called time. Conditions at points $\log2$ apart then overlap modulo $2$, and conditions at points $\log3$ apart overlap modulo $3$.
 
-このような点の族をもつ代数曲線は知られていない。そのため、このような重なり方をする条件の族を、切断の空間とともに構成する。
+No algebraic curve with such a family of points is known. The series therefore constructs a family of conditions that overlap in this way, together with the spaces of sections.
 
-### 素数での重なりの総量を制限する不等式
+### An inequality that limits the total overlap at primes
 
-重なりは全ての素数で起こるので、その総量に上限がなければ、次数から点の情報を取り出すことができない。整数行列の場合には、次の不等式が上限を与える。
+Overlaps occur at all primes, so no information about points can be extracted from the degree unless their total is bounded. For integer matrices, the following inequality gives a bound.
 
-整数行列 $M$ の、 $\mathbb Q$ 上の階数を $r$、 $p$ を法とする階数を $r_p$ とし、成分の絶対値は $B$ 以下とする。このとき
+Let $M$ be an integer matrix of rank $r$ over $\mathbb Q$ and rank $r_p$ modulo $p$, whose entries have absolute value at most $B$. Then
 
 $$
 \sum_p(r-r_p)\log p\le r\log(\sqrt rB)
 \qquad\text{(1)}
 $$
 
-が成り立つ。0 でない $r$ 次の小行列式を 1 つとると、それは $p^{r-r_p}$ で割り切れるので、左辺はその絶対値の対数以下である。絶対値の上限は Hadamard の不等式による。
+To see this, take a nonzero minor of order $r$. It is divisible by $p^{r-r_p}$, so the left side is at most the logarithm of its absolute value, which is bounded by Hadamard's inequality.
 
-行列 $\mathrm{diag}(1,p)$ では、階数が下がるのは素数 $p$ だけで、左辺は $\log p$ になる。
+For the matrix $\mathrm{diag}(1,p)$, the rank drops only at the prime $p$, and the left side is $\log p$.
 
-(1) によれば、素数での階数の低下の総量は、成分の大きさによって制限される。1 次の行列 $(c)$ の場合は、 $c$ の素因数についての $\sum_{p\mid c}\log p\le\log\lvert c\rvert$ になり、積公式から従う。
+By (1), the size of the entries limits the total drop in rank at primes. For a matrix $(c)$ with a single entry it reads $\sum_{p\mid c}\log p\le\log\lvert c\rvert$, a sum over the prime factors of $c$, and follows from the product formula.
 
-## 行列からテンソルへ
+## From matrices to tensors
 
-積 $C\times C$ 上の関数を対角線や Frobenius のグラフに制限する操作を数体でも行うため、OpenAI 連作の証明では、複数の独立な変数をもつ切断を使う。その係数は、変数が 2 つなら行列、3 つ以上ならテンソルになる。
+To carry over to number fields the operation of restricting functions on the product $C\times C$ to the diagonal and to graphs of Frobenius, the proofs of the OpenAI series use sections in several independent variables. Their coefficients form a matrix when there are two variables and a tensor when there are three or more.
 
-| 変数の個数 | 多項式 | 係数 |
+| Number of variables | Polynomial | Coefficients |
 |---|---|---|
-| 2 | $\sum_{i,j}c_{ij}x^iy^j$ | 行列 |
-| 3 | $\sum_{i,j,k}c_{ijk}x^iy^jz^k$ | 添字が 3 つのテンソル |
+| 2 | $\sum_{i,j}c_{ij}x^iy^j$ | Matrix |
+| 3 | $\sum_{i,j,k}c_{ijk}x^iy^jz^k$ | Tensor with three indices |
 
-テンソルの階数は、テンソル積について乗法的でない。また、小行列式の整除性から階数の低下を検出する方法も、テンソルにはそのまま適用できない。そこで、階数の代わりに **tensor price** という不変量が使われる。
+The rank of tensors is not multiplicative under tensor products. Moreover, the method of detecting a drop in rank from the divisibility of minors does not apply directly to tensors. The series therefore replaces the rank by an invariant called the **tensor price**.
 
-このファイルの例は、[数論的テンソル曲線の構成](/arithmetic-tensor-curve/construction/) の次の部分に対応する。
+The examples on this page correspond to the following parts of [Construction of the arithmetic tensor curve](/arithmetic-tensor-curve/construction/).
 
-| このファイルの例 | 数体での構成 |
+| Example on this page | Construction for number fields |
 |---|---|
-| 不等式 (1) | tensor price についての不等式 |
-| 多項式の空間 $V_N$ と零点の条件 | 切断の体系 |
-| 点の一致を測る次数 | 切断の次数の公式 |
-| 条件の包含による点の判定 | 点の前層 $Y$ |
-
-
+| Inequality (1) | The inequality for the tensor price |
+| The space of polynomials $V_N$ and vanishing conditions | The system of sections |
+| The degree, which measures coincidence of points | The degree formula for sections |
+| The criterion for points by inclusion of conditions | The presheaf of points $Y$ |

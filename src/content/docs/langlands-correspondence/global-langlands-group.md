@@ -1,112 +1,108 @@
 ---
-title: "大域 Langlands 群の一意性と構造"
+title: "Uniqueness and structure of the global Langlands group"
 ---
 
-[カスプ形式と Langlands 対応](/langlands-correspondence/cusp-forms/) により、 $Z_F$ の $n$ 次元既約ユニタリ表現は、 $\mathrm{GL}_n(\mathbb A_F)$ のユニタリなカスプ保型表現と一対一に対応する。このような性質をもつ大域 Langlands 群は、Langlands、Kottwitz、Arthur が存在を予想し、満たすべき性質を提案していた。このファイルでは、 $Z_F$ の群としての構造と一意性を説明する。論文 X.A は、Arthur が提案した構造を $Z_F$ がもつことを示し、論文 X は、 $Z_F$ が構成の選択によらないことを示す。
+By [Cusp forms and the Langlands correspondence](/langlands-correspondence/cusp-forms/), $n$-dimensional irreducible unitary representations of $Z_F$ correspond bijectively to unitary cuspidal automorphic representations of $\mathrm{GL}_n(\mathbb A_F)$. Langlands, Kottwitz and Arthur had conjectured that a global Langlands group with this kind of property exists, and had proposed properties that it should satisfy. This page describes the structure of $Z_F$ as a group and its uniqueness. Paper X.A shows that $Z_F$ has the structure proposed by Arthur, and Paper X shows that $Z_F$ does not depend on the choices made in the construction.
 
-| 性質 | 提案者 | OpenAI 連作の主張 |
+| Property | Proposed by | Claim of the OpenAI series |
 |---|---|---|
-| 有限次元表現が、 $\mathrm{GL}_n$ の isobaric 保型表現を分類する | Langlands（1979 年） | ユニタリなカスプ保型表現の分類を、論文 VII、VIII が主張する |
-| Weil 群 $W_F$ への全射をもち、その核がコンパクトである。局所 Langlands 群からの準同型をもつ | Kottwitz（1984 年）[[Kottwitz84]](/references/#kottwitz84) | 論文 III、X が主張する |
-| 核が、単連結なコンパクト単純群の積である | Arthur（2002 年）[[Arthur02]](/references/#arthur02) | 論文 X.A が主張する |
+| Its finite-dimensional representations classify the isobaric automorphic representations of $\mathrm{GL}_n$ | Langlands (1979) | Papers VII and VIII claim the classification of unitary cuspidal automorphic representations |
+| It has a surjection onto the Weil group $W_F$ with compact kernel, and it receives homomorphisms from the local Langlands groups | Kottwitz (1984) [[Kottwitz84]](/references/#kottwitz84) | Claimed in Papers III and X |
+| The kernel is a product of simply connected compact simple groups | Arthur (2002) [[Arthur02]](/references/#arthur02) | Claimed in Paper X.A |
 
-Arthur は、核の因子を、ほかの簡約群も含めた保型表現の族で番号づけることも提案した。 $Z_F$ の核の因子がこの番号づけと一致することは、示されていない。
+Arthur also proposed labeling the factors of the kernel by families of automorphic representations, including those of other reductive groups. It has not been shown that the factors of the kernel for $Z_F$ match this labeling.
 
-## $Z_F$、Weil 群、Galois 群の関係
+## Relations between $Z_F$, the Weil group and the Galois group
 
-$Z_F$、Weil 群、絶対 Galois 群の間には、次の全射がある。群が大きいほど、その表現に対応する保型表現の範囲も広くなる。
+The global Langlands group $Z_F$, the Weil group and the absolute Galois group are related by the following surjections. The larger the group, the wider the range of automorphic representations that correspond to its representations.
 
 ```mermaid
 flowchart LR
-  Z["Z_F<br/>全てのユニタリなカスプ保型表現"] --> W["Weil 群 W_F<br/>Hecke 指標と、その保型誘導など"]
-  W --> G["絶対 Galois 群 G_F<br/>Artin 表現"]
+  Z["Z_F<br/>all unitary cuspidal<br/>automorphic representations"] --> W["Weil group W_F<br/>Hecke characters, their<br/>automorphic inductions, etc."]
+  W --> G["Absolute Galois group G_F<br/>Artin representations"]
 ```
 
-$Z_F=\mathbb R\times K_F$ で、 $K_F$ はコンパクト群である。 $Z_F\to W_F$ の核を $D$ と書く。 $D$ はコンパクトで連結であり、体 $F$ を有限次拡大に替えても変わらない [[TensorCurveX26, 補題 2.1]](/references/#tensorcurvex26)。 $Z_F$ の最大アーベル商は、 $W_F$ の最大アーベル商と同じ $F^\times\backslash\mathbb A_F^\times$ である。したがって、 $Z_F$ の 1 次元表現は全て $W_F$ を経由し、 $D$ は自明に作用する。
+Here $Z_F=\mathbb R\times K_F$, where $K_F$ is a compact group. Write $D$ for the kernel of $Z_F\to W_F$. It is compact and connected, and it does not change when the field $F$ is replaced by a finite extension [[TensorCurveX26, Lemma 2.1]](/references/#tensorcurvex26). The maximal abelian quotient of $Z_F$ is $F^\times\backslash\mathbb A_F^\times$, the same as that of $W_F$. Every one-dimensional representation of $Z_F$ therefore factors through $W_F$, and $D$ acts trivially on it.
 
-### 例: 楕円曲線に対応する 2 次元の表現
+### Example: the two-dimensional representation of an elliptic curve
 
-$E$ を $\mathbb Q$ 上の楕円曲線とし、対応する $Z_{\mathbb Q}$ の 2 次元ユニタリ表現を $P_E$ とする。
+Let $E$ be an elliptic curve over $\mathbb Q$, and let $P_E$ be the corresponding two-dimensional unitary representation of $Z_{\mathbb Q}$.
 
-| $E$ | $P_E$ の像 | $P_E(D)$ | $W_{\mathbb Q}$ の表現との関係 |
+| $E$ | Image of $P_E$ | $P_E(D)$ | Relation to representations of $W_{\mathbb Q}$ |
 |---|---|---|---|
-| 虚数乗法をもつ | 極大トーラスの正規化群 | 自明 | $W_{\mathbb Q}$ の表現。虚 2 次体の Hecke 指標から誘導される |
-| 虚数乗法をもたない | $\mathrm{SU}(2)$ 全体 | $\mathrm{SU}(2)$ | $W_{\mathbb Q}$ の表現にならない |
+| With complex multiplication | The normalizer of a maximal torus | Trivial | A representation of $W_{\mathbb Q}$, induced from a Hecke character of an imaginary quadratic field |
+| Without complex multiplication | All of $\mathrm{SU}(2)$ | $\mathrm{SU}(2)$ | Not a representation of $W_{\mathbb Q}$ |
 
-したがって、虚数乗法をもたない楕円曲線は、 $D$ の $\mathrm{SU}(2)$ 型の因子を 1 つ定める。
+An elliptic curve without complex multiplication thus determines one factor of $D$ of type $\mathrm{SU}(2)$.
 
-## 核の構造
+## Structure of the kernel
 
-[[TensorCurveXA26, 定理 1.1]](/references/#tensorcurvexa26) と [[TensorCurveX26, 系「The Weil kernel on every curve」]](/references/#tensorcurvex26) によれば、 $D$ は、単連結なコンパクト単純 Lie 群の積
+According to [[TensorCurveXA26, Theorem 1.1]](/references/#tensorcurvexa26) and [[TensorCurveX26, Corollary "The Weil kernel on every curve"]](/references/#tensorcurvex26), $D$ is a product of simply connected compact simple Lie groups:
 
 $$
 D\simeq\prod_\lambda D_\lambda
 $$
 
-である。
+### What simple connectedness means
 
-### 単連結性の意味
-
-$\mathrm{SU}(2)$ と $\mathrm{SO}(3)$ は、Lie 環が同じで、大域的な構造が異なる。 $\mathrm{SO}(3)=\mathrm{SU}(2)/\lbrace\pm1\rbrace$ は、 $\mathrm{SU}(2)$ の 2 次元の表現をもたない。因子が 2 つ以上あると、
+The groups $\mathrm{SU}(2)$ and $\mathrm{SO}(3)$ have the same Lie algebra but different global structures. The two-dimensional representation of $\mathrm{SU}(2)$ is not a representation of $\mathrm{SO}(3)=\mathrm{SU}(2)/\lbrace\pm1\rbrace$. With two or more factors, one can also divide by a subgroup that involves the centers of both factors, as in
 
 $$
 \bigl(\mathrm{SU}(2)\times\mathrm{SU}(2)\bigr)/\langle(-1,-1)\rangle
 $$
 
-のように、2 つの因子の中心にまたがる部分群で割った群も考えられる。この群は、2 つの 2 次元表現のテンソル積を表現にもつが、それぞれの 2 次元表現はもたない。論文 X.A の定理は、 $D$ がこのような商ではなく、単連結な単純群の積そのものであることを主張する。特に、各因子の基本表現は全て $D$ の表現になる。
+The tensor product of the two two-dimensional representations is a representation of this group, but neither two-dimensional representation is one by itself. The theorem of Paper X.A claims that $D$ is not a quotient of this kind but is itself the product of simply connected simple groups. In particular, all fundamental representations of each factor are representations of $D$.
 
-### 証明の考え方
+### Idea of the proof
 
-証明は背理法による。 $D$ が単連結な群の積でなければ、 $K_{\mathbb Q}$ の有限被覆に、カスプ保型表現が対応しない表現 $S$ がある。 $S$ と $K_{\mathbb Q}$ の表現の積について、素数の跡の和を、 $\mathcal C_F$ での交点数の正値性と、保型形式の族についてのモーメントの計算の 2 通りで評価すると、矛盾が生じる [[TensorCurveXA26, §1.3]](/references/#tensorcurvexa26)。
+The proof is by contradiction. If $D$ were not a product of simply connected groups, some finite covering of $K_{\mathbb Q}$ would have a representation $S$ with no corresponding cuspidal automorphic representation. For products of $S$ with representations of $K_{\mathbb Q}$, the sums of traces over primes are estimated in two ways, by positivity of intersection numbers on $\mathcal C_F$ and by computing moments over families of automorphic forms. The two estimates contradict each other [[TensorCurveXA26, §1.3]](/references/#tensorcurvexa26).
 
-## 一意性
+## Uniqueness
 
-### 主張
+### Statement
 
-$\mathcal C_F$ の構成では、tensor price と marking を選ぶ（[数論的テンソル曲線の構成](/arithmetic-tensor-curve/construction/)）。2 通りの選択から得られる $F=\mathbb Q$ の群を $Z_1$、 $Z_2$ とする。一般の $F$ の群は、その中の、 $G_F$ の逆像である。次の性質をもつ位相群の同型 $f:Z_1\to Z_2$ がある [[TensorCurveX26, 定理 1.1]](/references/#tensorcurvex26)。
+The construction of $\mathcal C_F$ involves the choice of a tensor price and a marking ([Construction of the arithmetic tensor curve](/arithmetic-tensor-curve/construction/)). Let $Z_1$ and $Z_2$ be the groups for $F=\mathbb Q$ obtained from two choices. The group for a general $F$ is the preimage of $G_F$ in the group for $\mathbb Q$. There is an isomorphism of topological groups $f:Z_1\to Z_2$ with the following properties [[TensorCurveX26, Theorem 1.1]](/references/#tensorcurvex26).
 
-- $f$ は、 $W_{\mathbb Q}$ への射影と、流れを表す $\mathbb R$ の成分を保つ。
-- 全ての数体 $F$ で、 $f$ で対応する既約ユニタリ表現は、同じカスプ保型表現に対応する。
+- $f$ preserves the projection to $W_{\mathbb Q}$ and the component $\mathbb R$ that represents the flow.
+- For every number field $F$, irreducible unitary representations that correspond under $f$ correspond to the same cuspidal automorphic representation.
 
-この 2 つの性質をもつ同型は、 $D$ の元による共役を除いて 1 つに決まる。つまり、数論的テンソル曲線から得られる群は、保型表現との対応と、Weil 群への射影によって、 $D$ の元による共役を除いて決まる。
+An isomorphism with these two properties is unique up to conjugation by an element of $D$. In other words, the correspondence with automorphic representations and the projection to the Weil group determine the group obtained from an arithmetic tensor curve, up to conjugation by elements of $D$.
 
-### 表現の一致だけでは足りない理由
+### Why matching representations is not enough
 
-$Z_1$ と $Z_2$ の既約表現は、どちらもカスプ保型表現に対応するので、互いに一対一に対応し、テンソル積の分解も一致する。しかし一般には、このことから群の同型は従わない。位数 8 の二面体群と四元数群は同型でないが、どちらも 1 次元の既約表現を 4 つ、2 次元の既約表現を 1 つもち、テンソル積の分解も同じである。
+The irreducible representations of $Z_1$ and of $Z_2$ both correspond to cuspidal automorphic representations. They therefore correspond bijectively to each other, with the same decompositions of tensor products. In general this does not imply that the groups are isomorphic. The dihedral group and the quaternion group of order 8 are not isomorphic, yet each has four one-dimensional irreducible representations and one two-dimensional irreducible representation, with the same decompositions of tensor products.
 
-連結なコンパクト Lie 群は、表現の直和とテンソル積の規則から復元できる（Kazhdan、Larsen、Varshavsky の定理 [[KLV14]](/references/#klv14) など）が、 $K_F$ は連結でない。
+A connected compact Lie group can be recovered from the rules for direct sums and tensor products of its representations, for example by the theorem of Kazhdan, Larsen and Varshavsky [[KLV14]](/references/#klv14), but $K_F$ is not connected.
 
-### 証明の方法
+### Method of proof
 
-証明は次の 2 段階からなる [[TensorCurveX26, §3]](/references/#tensorcurvex26)。
+The proof has two steps [[TensorCurveX26, §3]](/references/#tensorcurvex26).
 
-1. 表現を、大きな有限次拡大 $F'/F$ に制限すると、単位元の連結成分 $K^\circ$ の表現の規則が全て分かるので、 $K^\circ$ と、その中の $D$ が復元できる。
-2. $W_F$ の $D$ による拡大としての構造は、 $D$ への制限が一致する 2 つの表現を比べて決める。2 つの表現の違いは $W_F$ の指標で表され、この指標は対応する保型表現から決まる。
+1. Restricting representations to large finite extensions $F'/F$ reveals all the rules for representations of the identity component $K^\circ$. This recovers $K^\circ$ and the subgroup $D$ inside it.
+2. The structure of the group as an extension of $W_F$ by $D$ is determined by comparing pairs of representations whose restrictions to $D$ agree. Two such representations differ by a character of $W_F$, which is determined by the corresponding automorphic representations.
 
-## Weil 群からの section と Frobenius
+## Sections over the Weil group and Frobenius
 
-$Z_F\to W_F$ は、連続な群準同型の section $\eta:W_F\to Z_F$（右逆写像）をもつ [[TensorCurveX26, 定理 1.2]](/references/#tensorcurvex26)。したがって、 $Z_F$ は、群としては $D$ と $W_F$ の半直積である。ただし、 $D$ の各因子の極大トーラス、単純ルート、ルートベクトルの組（pinning）を保つ section は存在しない。Arthur は、大域 Langlands 群を Weil 群の分裂しない拡大と述べたが、pinning を保つかどうかの区別には触れていない。
+The map $Z_F\to W_F$ has a section $\eta:W_F\to Z_F$, that is, a right inverse, which is a continuous group homomorphism [[TensorCurveX26, Theorem 1.2]](/references/#tensorcurvex26). As a group, $Z_F$ is therefore a semidirect product of $D$ and $W_F$. However, no section preserves a pinning, which consists of a maximal torus, simple roots and root vectors for each factor of $D$. Arthur described the global Langlands group as a nonsplit extension of the Weil group, but did not address whether a section preserves a pinning.
 
-一方、有限素点 $v$ の Frobenius に対応する元 $z_v\in Z_F$ の共役類は、 $W_F$ での像だけからは決まらない。 $z_v$ の $W_F$ での像を $\eta$ で $Z_F$ に戻した元が $z_v$ と共役になる素点の密度は、どの section $\eta$ でも 0 である。
+On the other hand, the conjugacy class of the element $z_v\in Z_F$ corresponding to the Frobenius at a finite place $v$ is not determined by its image in $W_F$ alone. Take the image of $z_v$ in $W_F$ and map it back to $Z_F$ by $\eta$. For every section $\eta$, the places at which the resulting element is conjugate to $z_v$ have density 0.
 
-虚数乗法をもたない楕円曲線 $E$ を例に、その理由を説明する。良い還元をもつ素数 $p$ で、 $P_E(z_p)$ の跡は、 $p^{-1/2}$ を掛けて正規化した $a_p$ である。 $p$ を動かすと、 $z_p$ の $K_{\mathbb Q}$ 成分の共役類は、Haar 測度について等分布する。そのうち $W_{\mathbb Q}$ での像が同じ元だけを見ても、 $P_E$ の跡は $\mathrm{SU}(2)$ の跡と同じ連続な分布（Sato–Tate 分布）をもつ。 $\eta$ から得られる跡は、 $W_{\mathbb Q}$ での像ごとに 1 つの値に決まるので、正規化した $a_p$ と一致する素数の密度は 0 になる。
+An elliptic curve $E$ without complex multiplication illustrates the reason. At a prime $p$ of good reduction, the trace of $P_E(z_p)$ is $a_p$ normalized by the factor $p^{-1/2}$. As $p$ varies, the conjugacy classes of the $K_{\mathbb Q}$-components of $z_p$ are equidistributed with respect to Haar measure. Even among elements with the same image in $W_{\mathbb Q}$, the trace of $P_E$ has the same continuous distribution as the trace on $\mathrm{SU}(2)$, the Sato–Tate distribution. The trace obtained from $\eta$ takes a single value for each image in $W_{\mathbb Q}$, so the primes at which it equals the normalized $a_p$ have density 0.
 
-したがって、 $Z_F$ を $D$ と $W_F$ の半直積として表すだけでは、 $z_v$ の共役類は決まらない。 $z_v$ の共役類を定めるのは、局所 Langlands 群の埋め込みである。
+Expressing $Z_F$ as a semidirect product of $D$ and $W_F$ therefore does not determine the conjugacy class of $z_v$. That class is determined by the embedding of the local Langlands group.
 
-## 素点での埋め込みの一意性
+## Uniqueness of the embeddings at places
 
-素点 $v$ の局所 Langlands 群を $\mathcal L_v$ と書く（有限素点では $W_{F_v}\times\mathrm{SU}(2)$、無限素点では $W_{F_v}$ ）。2 通りの選択は、それぞれ、点の固定群として $\mathcal L_v$ の埋め込みを定める（[局所 Langlands 群](/arithmetic-tensor-curve/local-langlands-groups/)）。 $f:Z_1\to Z_2$ で群を同一視し、 $W_F$ への射影が一致するように埋め込みをとったとき、2 つの埋め込みが、 $D$ の 1 つの元による共役で移り合うかを考える。どの有限次元表現に合成しても、得られる局所パラメータは同型である。ただし、同型を与える行列は表現ごとに異なってよいので、群の元による共役が存在するとは限らない。
+Write $\mathcal L_v$ for the local Langlands group at a place $v$. It is $W_{F_v}\times\mathrm{SU}(2)$ at a finite place and $W_{F_v}$ at an archimedean place. Each of the two choices determines an embedding of $\mathcal L_v$ as the stabilizer of a point ([Local Langlands groups](/arithmetic-tensor-curve/local-langlands-groups/)). Identify the groups by $f:Z_1\to Z_2$ and take embeddings with the same projection to $W_F$. The question is whether conjugation by a single element of $D$ takes one embedding to the other. Composing them with any finite-dimensional representation gives isomorphic local parameters. But the matrix that gives the isomorphism may vary with the representation, so an element of the group that conjugates one embedding to the other need not exist.
 
-| 素点 | 埋め込みの共役性 [[TensorCurveX26, 定理 1.3]](/references/#tensorcurvex26) |
+| Place | Conjugacy of the embeddings [[TensorCurveX26, Theorem 1.3]](/references/#tensorcurvex26) |
 |---|---|
-| 無限素点 | $\mathcal L_v$ の全体で、1 つの元による共役で移り合う |
-| 有限素点 | $W_{F_v}$ の元 $w$ を 1 つ固定すると、 $w$ が生成する部分群と $\mathrm{SU}(2)$ の積の上では、1 つの元による共役で移り合う |
-| 有限素点で、 $D$ の因子の有限個の軌道だけを見る場合 | $F$ をある有限次拡大に替えると、 $\mathcal L_v$ の全体で共役になる |
+| Archimedean | Conjugate by a single element on all of $\mathcal L_v$ |
+| Finite | For any fixed element $w$ of $W_{F_v}$, conjugate by a single element on the product of the subgroup generated by $w$ and $\mathrm{SU}(2)$ |
+| Finite, considering only finitely many orbits of factors of $D$ | Conjugate on all of $\mathcal L_v$ after replacing $F$ by some finite extension |
 
-一般の有限素点で、 $\mathcal L_v$ 全体での 2 つの埋め込みが共役になるかどうかは未解決である。Frobenius と $\mathrm{SU}(2)$ での値を一致させたとき、惰性群での値も同時に一致させられるかどうかが問題になる。その障害は、因子ごとに有限個の候補に限られ、軌道ごとに有限回の計算で判定できる。
+Whether the two embeddings are conjugate on all of $\mathcal L_v$ at a general finite place is open. The question is whether, once the values on Frobenius and on $\mathrm{SU}(2)$ have been made to agree, the values on the inertia group can be made to agree at the same time. For each factor the obstruction is limited to finitely many candidates, and for each orbit a finite computation decides whether it vanishes.
 
-## 表現の拡大への影響
+## Effect on extensions of representations
 
-表現の拡大は、 $\mathcal C_F$ 上の対数的接続で表される（[Higgs 束と表現の拡大](/extensions-and-selmer-groups/higgs-bundles/)）。2 つの選択から得られる対数的接続の圏の間には、テンソル積を保つ圏同値と、全ての有限素点での Weil–Deligne 表現を保つ圏同値がある。前節の共役性が全ての素数で成り立てば、両方を保つ圏同値が得られる。
-
-
+Extensions of representations are described by logarithmic connections on $\mathcal C_F$ ([Higgs bundles and extensions of representations](/extensions-and-selmer-groups/higgs-bundles/)). Between the categories of logarithmic connections obtained from two choices there is an equivalence that preserves tensor products, and there is an equivalence that preserves the Weil–Deligne representations at all finite places. If the conjugacy discussed in the previous section holds at all primes, one obtains an equivalence that preserves both.

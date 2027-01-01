@@ -1,170 +1,158 @@
 ---
-title: "constantterm/gln の ζ の Riemann 予想の証明"
+title: "The proof of the Riemann hypothesis for ζ in constantterm/gln"
 ---
 
-[[constantterm26]](/references/#constantterm26) の ζ の Riemann 予想の証明は、有限体上の曲線についての **Stepanov–Bombieri の証明に近い**。素数を閉軌道とみなし、2 つのグラフの交わりを、切断の次元を数えて上から評価する。交点形式の正値性（Hodge 指数定理）は使わない。上からの評価だけから零点の位置を導くところでは、Landau の補題を使う。
+The proof of the Riemann hypothesis for ζ in [[constantterm26]](/references/#constantterm26) is **close to the proof of Stepanov and Bombieri** for curves over finite fields. It regards primes as closed orbits and bounds the intersection of two graphs from above by counting dimensions of spaces of sections. It does not use the positivity of an intersection form (the Hodge index theorem). To locate the zeros from an upper bound alone, it uses Landau's lemma.
 
-既存の証明と共通する手法が多い。新しい点は、[後の節](#これまでの証明と比べて新しい点) にまとめた。
+Many of its techniques are shared with existing proofs. What is new is collected in [a later section](#これまでの証明と比べて新しい点).
 
-この証明の、全体の中での位置は [constantterm/gln の証明戦略](/constantterm-gln/strategy/) で説明する。同じ時期に発表された証明の方法は [2026 年に発表された ζ の Riemann 予想の証明](/background/proofs-of-rh-2026/) にまとめた。ここでは、29 定理に使われる `GaussianFoundations.Main.riemann`（部分 B）を扱う。
+The place of this proof within the whole is described in [Proof strategy of constantterm/gln](/constantterm-gln/strategy/), and the methods of the proofs announced around the same time in [Proofs of the Riemann hypothesis for ζ announced in 2026](/background/proofs-of-rh-2026/). This page treats `GaussianFoundations.Main.riemann` (part B), which is the proof used in the 29 theorems.
 
-曲線の場合の 2 つの証明は [Weil の証明と Stepanov–Bombieri の証明](/background/weil-and-stepanov/) で、記号は [記号表](/constantterm-gln/notation/) で説明する。
+The two proofs for curves are explained in [The proofs of Weil and of Stepanov and Bombieri](/background/weil-and-stepanov/), and the symbols in the [table of notation](/constantterm-gln/notation/).
 
-
-
-
-## 全体の流れ
+## Overall course of the proof
 
 ```mermaid
 flowchart TD
-  S["計算量下界<br/>交差は、小さい平面的な<br/>テンソルネットワークの<br/>少数の組合せで近似できない"] --> W["World と Code を構成<br/>素数の合同条件をもつ族 A"]
-  E["素数の等分布<br/>素数定理と同程度の強さ"] --> W
-  W --> C["Curve を構成<br/>切断の Riemann–Roch をもつ"]
-  C --> B["交わりの上からの評価<br/>Curve.bezout"]
-  B --> U["素数の和の上からの評価<br/>WeilBound"]
-  U --> L["Landau の補題"]
-  L --> R["ζ の Riemann 予想"]
+  S["Complexity lower bound<br/>A crossing cannot be approximated<br/>by combinations of a few small<br/>planar tensor networks"] --> W["Construct World and Code<br/>A family A with congruence<br/>conditions at primes"]
+  E["Equidistribution of primes<br/>About as strong as the<br/>prime number theorem"] --> W
+  W --> C["Construct Curve<br/>Has Riemann–Roch for sections"]
+  C --> B["Upper bound for intersections<br/>Curve.bezout"]
+  B --> U["Upper bound for a sum<br/>over primes<br/>WeilBound"]
+  U --> L["Landau's lemma"]
+  L --> R["Riemann hypothesis for ζ"]
 ```
 
-| 段階 | 内容 | Lean |
+| Stage | Content | Lean |
 |---|---|---|
-| 1. 下界 | 交差を表す 4 階のテンソルは、結合次元の小さいテンソルネットワークの少数の線形結合では近似できない（計算量下界） | `PlanarCrossing/Main.lean` の `claim` |
-| 2. 構成 | 階数と高さが実数値の線形代数（`World`）と、素数 $p$ による平行移動が $p$ を法として恒等になる族（`Code`）を作る | `Cube/`、`ChargedBits/`、`Theta/` |
-| 3. 曲線 | `Code` の極限をとり、切断の空間について Riemann–Roch の定理が成り立つ `Curve` を作る | `CodesAndCurves/`、`RiemannRoch/` |
-| 4. 交わりの評価 | 閉軌道についての交わりの和を、2 つの高さの和で抑える | `Orbits/Bezout.lean` の `bezout` |
-| 5. 素数の和 | 4 を、素数についての和の上からの評価に直す | `Hecke/Defs.lean` の `WeilBound` |
-| 6. 零点 | Landau の補題で、5 から零点の位置を導く | `Hecke/Landau.lean` の `landau`、`Hecke/Zeta.lean` の `zeta` |
+| 1. Lower bound | The fourth-order tensor that represents a crossing cannot be approximated by linear combinations of a small number of tensor networks of small bond dimension (a complexity lower bound) | `claim` in `PlanarCrossing/Main.lean` |
+| 2. Construction | Construct a linear algebra in which ranks and heights are real numbers (`World`), and a family for which translation by a prime $p$ becomes the identity modulo $p$ (`Code`) | `Cube/`, `ChargedBits/`, `Theta/` |
+| 3. Curve | Take a limit of `Code` and construct a `Curve`, whose spaces of sections satisfy a Riemann–Roch theorem | `CodesAndCurves/`, `RiemannRoch/` |
+| 4. Bound for intersections | Bound a sum of intersections over closed orbits by a sum of two heights | `bezout` in `Orbits/Bezout.lean` |
+| 5. Sum over primes | Turn 4 into an upper bound for a sum over primes | `WeilBound` in `Hecke/Defs.lean` |
+| 6. Zeros | Derive the location of the zeros from 5 by Landau's lemma | `landau` in `Hecke/Landau.lean`, `zeta` in `Hecke/Zeta.lean` |
 
-最後の定理は `RiemannHypothesisAndCodes.lean` の `riemann` で、Mathlib の `RiemannHypothesis` をそのまま主張する。証明は `(Join.weilBound ℚ).zeta`、つまり段階 5 の評価に段階 6 を適用したものである。
+The final theorem is `riemann` in `RiemannHypothesisAndCodes.lean`, which states the `RiemannHypothesis` of Mathlib as it stands. Its proof is `(Join.weilBound ℚ).zeta`, that is, stage 6 applied to the bound of stage 5.
 
-## 出発点になる計算量下界
+## The complexity lower bound at the starting point
 
-四角形の頂点に、それぞれ $2^k$ 個の値をとる添字 $x_0,\ldots,x_3$ を置く。 $x_0=x_2$ かつ $x_1=x_3$ のとき 1、それ以外で 0 となるテンソルは、2 本の対角線が交差する図にあたる（[計算量下界の例](/background/arithmetic-tensor-geometry/#計算量下界の例-交差した-2-本の辺)）。
+Place indices $x_0,\ldots,x_3$, each taking $2^k$ values, at the vertices of a quadrilateral. The tensor that is 1 when $x_0=x_2$ and $x_1=x_3$, and 0 otherwise, corresponds to the picture of two crossing diagonals ([an example of a complexity lower bound](/background/arithmetic-tensor-geometry/#計算量下界の例-交差した-2-本の辺)).
 
-これと比べるのは、次の条件を満たすテンソルネットワークである（Lean の `IsThin`）。 $0\le\theta\le1$ で、 $\delta\gt0$ は小さい定数とする。
+It is compared with tensor networks that satisfy the following conditions (`IsThin` in Lean). Here $0\le\theta\le1$, and $\delta\gt0$ is a small constant.
 
-| 辺 | 結合次元の上限 |
+| Edges | Upper bound for the bond dimension |
 |---|---|
-| 向かい合う 1 組の辺 | $2^{(\theta+\delta)k}$ |
-| もう 1 組の辺 | $2^{(1-\theta+\delta)k}$ |
-| 2 本の対角線 | $2^{\delta k}$ |
+| One pair of opposite edges | $2^{(\theta+\delta)k}$ |
+| The other pair of edges | $2^{(1-\theta+\delta)k}$ |
+| The two diagonals | $2^{\delta k}$ |
 
-段階 1 の `claim` は、ある $\delta$ と $C$ について次が成り立つことを主張する。いくらでも大きい $k$ で、交差のテンソルは、このようなネットワークを $2^{\delta k}$ 個以下しか使わない方法では、誤差 $2^{-Ck}$ の範囲で作れない。使えるのは、それらの実係数の線形結合に近い整数値テンソルと、その有理係数の線形結合である。
+The `claim` of stage 1 states that the following holds for some $\delta$ and $C$. For arbitrarily large $k$, the crossing tensor cannot be produced to within an error of $2^{-Ck}$ by any procedure that uses at most $2^{\delta k}$ such networks. The procedure may use integer-valued tensors that are close to real linear combinations of these networks, and rational linear combinations of those tensors.
 
-証明は、計算量理論の対角線論法による。近似できると仮定すると、計算を小さい平面的なネットワークで模倣でき、自分自身の記述に適用して矛盾が生じる。
+The proof is a diagonal argument from complexity theory. If the approximation were possible, computations could be simulated by small planar networks, and applying this to the simulation's own description gives a contradiction.
 
-## 中心になる評価
+## The central estimate
 
-段階 5 の `WeilBound` は、有理数体では次の形の不等式である。台が十分に小さい、0 でない関数 $f\ge0$ があって、大きい $z$ について
+Over the rational numbers, the `WeilBound` of stage 5 is an inequality of the following form. There is a nonzero function $f\ge0$ with sufficiently small support such that, for large $z$,
 
 $$
 \sum_p\log p\cdot f(\mathrm{cl}_p z^{-1})\le\lvert z\rvert\int\lvert u\rvert f(u)du+C\lvert z\rvert^{1/2}
 $$
 
-となる。左辺は、大きさが $\lvert z\rvert$ に近い素数を、 $\log p$ の重みで数えたものである。右辺の第 1 項は素数定理の主要項、第 2 項は**平方根の大きさの誤差**で、曲線の場合の $\sqrt q$ にあたる。主張されるのは上からの評価だけである。
+The left side counts the primes of size close to $\lvert z\rvert$, weighted by $\log p$. On the right side, the first term is the main term of the prime number theorem and the second is an **error of square-root size**, corresponding to $\sqrt q$ for curves. Only the upper bound is claimed.
 
-平方根は、曲線の場合と同じ仕組みで現れる。2 つのグラフの一方に重複度 1、他方に重複度 $h$ をつけて段階 4 を適用すると、誤差は、 $h\lvert z\rvert$ と $1/h$ に比例する量の釣り合いで決まる。 $h=\lvert z\rvert^{-1/2}$ が最適な選び方になる。
+The square root arises by the same mechanism as for curves. Apply stage 4 with multiplicity 1 on one of the two graphs and multiplicity $h$ on the other. The error is then determined by balancing quantities proportional to $h\lvert z\rvert$ and to $1/h$, and the optimal choice is $h=\lvert z\rvert^{-1/2}$.
 
-## 曲線の場合の 2 つの証明との比較
+## Comparison with the two proofs for curves
 
 | | Weil | Stepanov–Bombieri | [[constantterm26]](/references/#constantterm26) |
 |---|---|---|---|
-| 点または素数 | $\varphi$ の固定点 | $\varphi$ の固定点 | 長さ $\log p$ の閉軌道 |
-| Frobenius | $\varphi$ | $\varphi$ | $Z$ による平行移動の族 |
-| 証明の舞台となる空間 | $C\times C$ | $C$ | 互いに独立な 2 つの複製 |
-| 証明の要点 | Hodge 指数定理 | Riemann–Roch の定理と、消える条件の数え上げ | Riemann の不等式と、消える条件の数え上げ |
-| 重複度 | 使わない | $\sqrt q$ 位の零点 | 実数の重複度 $h=\lvert z\rvert^{-1/2}$ |
-| 得られる評価 | 上と下の両方 | 上だけ | 上だけ |
-| 残りの処理 | 不要 | Galois 被覆から下の評価を得る | Landau の補題 |
+| Points or primes | Fixed points of $\varphi$ | Fixed points of $\varphi$ | Closed orbits of length $\log p$ |
+| Frobenius | $\varphi$ | $\varphi$ | The family of translations by $Z$ |
+| Space on which the proof takes place | $C\times C$ | $C$ | Two independent copies |
+| Key step | Hodge index theorem | Riemann–Roch theorem and a count of vanishing conditions | Riemann's inequality and a count of vanishing conditions |
+| Multiplicity | Not used | Zeros of order $\sqrt q$ | Real multiplicity $h=\lvert z\rvert^{-1/2}$ |
+| Resulting bound | Upper and lower | Upper only | Upper only |
+| What remains | Nothing | A lower bound from Galois coverings | Landau's lemma |
 
-**Stepanov–Bombieri と同じところ**: 補助的な切断の空間の次元を数え、多くの点で消える条件と比べる。交点数の正値性は使わない。
+**In common with Stepanov–Bombieri**: The proof counts the dimension of a space of auxiliary sections and compares it with the conditions of vanishing at many points. It does not use positivity of intersection numbers.
 
-**違うところ**
+**Differences**
 
-- **2 つの複製**: Bombieri の証明は曲線上だけで進む。[[constantterm26]](/references/#constantterm26) は互いに独立な 2 つの複製を使うので、使う場所は Weil の $C\times C$ に近い。
-- **下からの評価**: 曲線では、下からの評価を別に示す必要があった。[[constantterm26]](/references/#constantterm26) では Landau の補題が代わりになる。0 以上の関数の Laplace 変換は、収束する範囲の端の実数の点に特異点をもつ。上からの評価との差は 0 以上なので、この補題を使うと、臨界線の右側に零点がないことが従う。あとは関数等式による。
-- **種数にあたるもの**: 曲線の評価には種数 $g$ が現れるが、[[constantterm26]](/references/#constantterm26) には対応する整数がない。高さの評価の定数が、その位置にある。
-- **曲線の構成**: 曲線の場合、 $C$ は初めから与えられている。[[constantterm26]](/references/#constantterm26) では、段階 1 から 3 で、 $\mathbb Z$ に対して `Curve` を作ること自体が、証明の大きな部分を占める。
+- **Two copies**: Bombieri's proof stays on the curve. [[constantterm26]](/references/#constantterm26) uses two independent copies, so the space it works on is closer to Weil's $C\times C$.
+- **Lower bound**: For curves a lower bound had to be shown separately. In [[constantterm26]](/references/#constantterm26) Landau's lemma takes its place. The Laplace transform of a nonnegative function has a singularity at the real point on the boundary of its region of convergence. The difference from the upper bound is nonnegative, so the lemma shows that there are no zeros to the right of the critical line. The functional equation does the rest.
+- **Counterpart of the genus**: The bound for curves involves the genus $g$, but [[constantterm26]](/references/#constantterm26) has no corresponding integer. The constant in the height estimate takes its place.
+- **Construction of the curve**: For curves, $C$ is given from the start. In [[constantterm26]](/references/#constantterm26), constructing a `Curve` for $\mathbb Z$, in stages 1 to 3, is itself a large part of the proof.
 
-## Spec Z を曲線とみなす構想との比較
+## Comparison with proposals for viewing Spec Z as a curve
 
-[[constantterm26]](/references/#constantterm26) の Lean ファイルには、Connes への言及がなく、Deninger の名も一部の定義とファイル名に現れるだけである。しかし、ζ の Riemann 予想の証明は、係数体、積、Frobenius に代わるものを用意する点で、一元体、Connes–Consani、Deninger の理論（[Spec Z を曲線とみなす構想](/background/spec-z-as-a-curve/)）とよく似ている。
+The Lean files of [[constantterm26]](/references/#constantterm26) do not mention Connes, and the name of Deninger appears only in some definitions and file names. But in supplying substitutes for the field of coefficients, the product and Frobenius, the proof of the Riemann hypothesis for ζ closely resembles the theories of the field with one element, of Connes and Consani, and of Deninger ([Viewing Spec Z as a curve](/background/spec-z-as-a-curve/)).
 
-| 有限体上の曲線 | [[constantterm26]](/references/#constantterm26) で対応する対象 |
+| Curve over a finite field | Corresponding object in [[constantterm26]](/references/#constantterm26) |
 |---|---|
-| 係数体上の線形代数 | `World`: 階数が実数値をとる部分対象の lattice |
-| Frobenius | `Flow`: 実数への準同型 `pos` と、群の中心に含まれる $\mathbb R$ をもつ群。素数の類の `pos` は、`Primes` の構造の中で長さの役割を果たす |
-| 自分自身との積 | 互いに独立な複製（`Site` の置換で移り合う）と、その間の交叉の評価 |
+| Linear algebra over the field of coefficients | `World`: a lattice of subobjects whose ranks are real numbers |
+| Frobenius | `Flow`: a group with a homomorphism `pos` to the real numbers and a copy of $\mathbb R$ in its center. In the structure `Primes`, the value of `pos` on the class of a prime plays the role of its length |
+| Product with itself | Independent copies (interchanged by permutations of `Site`) and estimates of intersections between them |
 
-素数を長さ $\log p$ の閉軌道とみなす点は、Deninger の力学系とよく似ている。証明の筋は、交点数の正値性を使う Weil の証明よりも、補助関数を使う Stepanov–Bombieri の証明に近い。
+Regarding primes as closed orbits of length $\log p$ closely resembles Deninger's dynamical systems. The course of the proof is closer to that of Stepanov and Bombieri, which uses an auxiliary function, than to that of Weil, which uses positivity of intersection numbers.
 
-**実数値の次元**: `World` では、部分対象の階数が整数ではなく実数になる。Connes–Consani の理論でも、 $C_p$ についての Riemann–Roch の公式に実数値の次元が現れる [[ConnesConsani24, §1]](/references/#connesconsani24)。両者の間の数学的な関係は確認されていない。
+**Real-valued dimensions**: In `World` the rank of a subobject is a real number rather than an integer. In the theory of Connes and Consani too, real-valued dimensions appear in the Riemann–Roch formula for $C_p$ [[ConnesConsani24, §1]](/references/#connesconsani24). No mathematical relation between the two has been confirmed.
 
-[[constantterm26]](/references/#constantterm26) で実数値の階数を作る方法は、証明の部分によって異なる。
+[[constantterm26]](/references/#constantterm26) constructs real-valued ranks in different ways in different parts of the proof.
 
-- **ζ の Riemann 予想の証明**: 大きさ $n!$ の行列の階数を $n!$ で割り、 $n\to\infty$ の極限をとる。
-- **カスプ形式を被覆の表現とみなす定理など**: 有限の跡 $\tau$ をもつ von Neumann 環（`TracialVonNeumannAlgebra`）を使う部分がある。射影 $P$ の跡 $\tau(P)$ が実数の階数になる。ζ の Riemann 予想の証明は、この部分に依存しない。
+- **The proof of the Riemann hypothesis for ζ**: Divide the rank of a matrix of size $n!$ by $n!$ and take the limit $n\to\infty$.
+- **Theorems such as the one that regards cusp forms as representations of covers**: Some parts use a von Neumann algebra with a finite trace $\tau$ (`TracialVonNeumannAlgebra`). The trace $\tau(P)$ of a projection $P$ is a real-valued rank. The proof of the Riemann hypothesis for ζ does not depend on these parts.
 
-`GaussianModel/Arakelov/Statement/ZerosAndHeights.lean` には `deningerCohomology` という定義があり、零点に対応する固有空間を定めている。名前は Deninger の構想に由来すると推測できる。この定義は、与えられた Weil コホモロジーと、群が作用する Hilbert 空間のテンソル積の部分空間で、Deninger の構想にある葉層構造をもつ空間は現れない。
+The file `GaussianModel/Arakelov/Statement/ZerosAndHeights.lean` contains a definition `deningerCohomology`, which specifies the eigenspaces corresponding to zeros. The name was presumably taken from Deninger's proposal. The object defined is a subspace of the tensor product of a given Weil cohomology with a Hilbert space on which a group acts. The space with a foliation in Deninger's proposal does not appear.
 
+## What is new compared with earlier proofs
 
+Proofs of the Riemann hypothesis for ζ by other methods were also announced in November and December 2026, and they use many of the same individual techniques. What is new by comparison is that the proof **actually constructs an object that plays the role of a curve**, with the primes as closed orbits, and derives the Riemann hypothesis for ζ from a theorem about that object.
 
-## これまでの証明と比べて新しい点
+### Techniques shared with existing proofs
 
-ζ の Riemann 予想は、2026 年 11 月から 12 月に別の方法による証明も発表されていて、個々の手法の多くは、それらの証明でも使われている。これらと比べて新しいのは、素数を閉軌道としてもつ**曲線にあたる対象を実際に作り**、ζ の Riemann 予想をその対象についての定理から導いた点である。
-
-### 既存の証明と共通する手法
-
-| 手法・概念 | 先行する証明 |
+| Technique or concept | Earlier proofs |
 |---|---|
-| 交差についての計算量下界 | OpenAI の数論的テンソル幾何、Alpöge らの 12 月の証明 [[Washburn26]](/references/#washburn26) |
-| 階数と次数が実数値の線形代数 | 12 月の各証明 |
-| 周波数で添字づけられ、 $p$ を法として合同になる族（`Code`）と、その切断の空間 | [[EllipticRH26, §10]](/references/#ellipticrh26)。同じ code という名前の概念がある |
-| 素数の和の片側評価と Landau の補題 | テータリフトの方法、高さの方法 |
+| Complexity lower bound for a crossing | OpenAI's arithmetic tensor geometry, the December proof by Alpöge and others [[Washburn26]](/references/#washburn26) |
+| Linear algebra with real-valued ranks and degrees | The December proofs |
+| A family indexed by frequencies that becomes congruent modulo $p$ (`Code`), and its spaces of sections | [[EllipticRH26, §10]](/references/#ellipticrh26), which has a concept of the same name, code |
+| One-sided bound for a sum over primes, and Landau's lemma | The method of theta lifts, the method of heights |
 
-`Code` については、[[EllipticRH26]](/references/#ellipticrh26) との類似が特に強い。どちらも、低い周波数では高さが小さく、大きい素数の還元で値が一致する連続な族を使う。[[constantterm26]](/references/#constantterm26) は [[EllipticRH26]](/references/#ellipticrh26) を引用していないので、両者の関係は分からない。
+For `Code` the similarity to [[EllipticRH26]](/references/#ellipticrh26) is particularly strong. Both use a continuous family that has small height at low frequencies and whose values agree under reduction modulo large primes. [[constantterm26]](/references/#constantterm26) does not cite [[EllipticRH26]](/references/#ellipticrh26), so the relation between the two is unknown.
 
-### 新しいと考えられる点
+### Points that appear to be new
 
-1. **曲線にあたる対象を作る**: [[EllipticRH26]](/references/#ellipticrh26) は、積の片方の因子上にだけ、切断と評価写像を作る。[[constantterm26]](/references/#constantterm26) は、`Code` から極限をとって `Curve` を作る。これは、定数、流れ、素点、Riemann–Roch の定理をもつ、曲線の関数体にあたる対象である。積 $C\times C$ には、独立な 2 つの複製を使う。
-2. **素数が閉軌道であることを定理として示す**: `Curve` の素点のうち、流れで周期的に戻るものの同値類を閉軌道と定義する。有限個を除く素数 $p$ について、 $p$ に対応する流れの元 $\mathrm{cl}_p$ が、ある閉軌道の周期の冪になることを証明する（`Orbits/Theorems.lean` の `exists_orbit`）。Deninger の構想にある「素数は長さ $\log p$ の閉軌道」に対応する主張が、証明の一段階になっている。
-3. **数論を使う場所を 1 か所に分ける**: `CodesGiveWeil` は、合同条件を満たす `Code` があれば素数の和の評価が従う、という一般的な定理である。主張に数体は現れず、等分布する「素数」の系であれば適用できる。数体の性質は、`Code` を作る段階だけで使う。
-4. **ζ の場合を同じ枠組みの中で証明する**: [[EllipticRH26]](/references/#ellipticrh26) は、Dedekind $\zeta$ 関数の Riemann 予想を、別の証明 [[ERH26]](/references/#erh26) から引用する。[[constantterm26]](/references/#constantterm26) は、 $\zeta$ と、任意の数体の全ての Hecke 指標の $L$ 関数を、同じ `Curve` の議論で扱う。
+1. **An object playing the role of a curve is constructed**: [[EllipticRH26]](/references/#ellipticrh26) constructs sections and evaluation maps only on one factor of the product. [[constantterm26]](/references/#constantterm26) constructs `Curve` as a limit of `Code`. This is an object like the function field of a curve, with constants, a flow, places and a Riemann–Roch theorem. Two independent copies serve as the product $C\times C$.
+2. **That primes are closed orbits is proved as a theorem**: Closed orbits are defined as equivalence classes of those places of `Curve` that return periodically under the flow. It is proved that, for all but finitely many primes $p$, the element $\mathrm{cl}_p$ of the flow corresponding to $p$ is a power of the period of some closed orbit (`exists_orbit` in `Orbits/Theorems.lean`). A statement corresponding to "a prime is a closed orbit of length $\log p$" in Deninger's proposal becomes a step of the proof.
+3. **The use of number theory is confined to one place**: `CodesGiveWeil` is a general theorem stating that the bound for a sum over primes follows once there is a `Code` satisfying the congruence conditions. Number fields do not appear in its statement, and it applies to any system of "primes" that is equidistributed. Properties of number fields are used only at the stage where the `Code` is constructed.
+4. **The case of ζ is proved within the same framework**: [[EllipticRH26]](/references/#ellipticrh26) cites the Riemann hypothesis for Dedekind $\zeta$ functions from a separate proof [[ERH26]](/references/#erh26). [[constantterm26]](/references/#constantterm26) treats $\zeta$ and the $L$-functions of all Hecke characters of any number field by the same argument with `Curve`.
 
-閉軌道の考え方は、[[SynCohI26]](/references/#syncohi26) にも現れる。ただし、そこでは Artin $L$ 関数の Riemann 予想が証明の前提になっている。
+The idea of closed orbits also appears in [[SynCohI26]](/references/#syncohi26), but there the Riemann hypothesis for Artin $L$-functions is an input of the proof.
 
-### ζ の Riemann 予想より後での役割
+### Its role beyond the Riemann hypothesis for ζ
 
-ζ の Riemann 予想だけが目的なら、曲線にあたる対象を作る必要はない。部分 C は、対象を作らずに、ほぼ同じ行数（依存するファイルを含めて約 8 万 9 千行）で証明している。対象を作る利点は、後の段階で使えることにある。
+If the Riemann hypothesis for ζ were the only goal, there would be no need to construct an object playing the role of a curve. Part C proves it without one, in about the same number of lines (about 89,000, including the files it depends on). The advantage of constructing the object is that later stages can use it.
 
-- $\mathrm{GL}_n$ の全てのカスプ形式について、 $L$ 関数の Riemann 予想と Ramanujan 予想へ進む。Galois 表現をもたない Maass 形式も含む。
-- 曲線の「被覆」を考え、カスプ形式を、被覆に付随する群の表現とみなす。この群が、大域 Langlands 群の役割をする。
+- The proof goes on to the Riemann hypothesis for $L$-functions and the Ramanujan conjecture for all cusp forms on $\mathrm{GL}_n$, including Maass forms, which have no Galois representations.
+- It considers "covers" of the curve and regards cusp forms as representations of a group attached to the covers. This group plays the role of the global Langlands group.
 
-12 月 25 日までに公開された証明は、カスプ形式については正則代数的で polarizable なものなどに限られ、被覆にあたる理論もなかった。[[constantterm26]](/references/#constantterm26) 全体としての新規性は、こちらのほうが大きい（[constantterm/gln の証明戦略](/constantterm-gln/strategy/)）。
+For cusp forms, the proofs released by December 25 were limited to cases such as regular algebraic and polarizable ones, and they had no theory corresponding to covers. This is where the greater part of the novelty of [[constantterm26]](/references/#constantterm26) as a whole lies ([Proof strategy of constantterm/gln](/constantterm-gln/strategy/)).
 
+## Relation to the other proof
 
+Part C of [[constantterm26]](/references/#constantterm26) contains a separate proof of the Riemann hypothesis for Dedekind $\zeta$ functions (`NumberField.riemannHypothesis` in `GaussianModel/AbcAndZeta`). It uses [two estimates of a height](/background/proofs-of-rh-2026/#高さを-2-通りに評価する方法12-月alpöge-ら) and is of the same lineage as the December proof by Alpöge and others.
 
+Compared with the version rewritten by Sernau [[Sernau26b]](/references/#sernau26b), the name of the central theorem `exists_castelnuovoSeveri`, the stages of the proof and the division into files agree almost completely. Among declaration names of at least 10 characters, about half of those in `AbcAndZeta` of part C also occur in Sernau's version, against about 2% of those in `Foundations` of part B.
 
-## もう 1 つの証明との関係
+The proof by Alpöge and others and Sernau's version were both released before [[constantterm26]](/references/#constantterm26), so this agreement does not identify the author.
 
-[[constantterm26]](/references/#constantterm26) の部分 C には、Dedekind $\zeta$ 関数の Riemann 予想を示す別の証明がある（`GaussianModel/AbcAndZeta` の `NumberField.riemannHypothesis`）。これは[高さを 2 通りに評価する方法](/background/proofs-of-rh-2026/#高さを-2-通りに評価する方法12-月alpöge-ら)で、Alpöge らの 12 月の証明と同じ系統である。
+## Where positivity is used
 
-Sernau が書き直した版 [[Sernau26b]](/references/#sernau26b) と比べると、中心の定理 `exists_castelnuovoSeveri` の名前、証明の段階、ファイルの分け方がほぼ一致する。10 文字以上の宣言名のうち Sernau の版にもあるものは、部分 C の `AbcAndZeta` では約半数、部分 B の `Foundations` では約 2% である。
+[[constantterm26]](/references/#constantterm26) also contains a structure resembling Weil's proof. The `Energy` in `Zeros/Energy.lean` is a nonnegative quantity that satisfies a formula of the same form as $\mathrm{def}$. It also has the same form as the energy in [[EllipticRH26]](/references/#ellipticrh26).
 
-Alpöge らの証明と Sernau の版は、[[constantterm26]](/references/#constantterm26) より前に公開されていたので、この一致から著者は特定できない。
+It is not used, however, in the proof of the Riemann hypothesis for ζ. The theorem `exists_solved` in `Zeros/Primes.lean` has `Riemann` among its hypotheses. This is the condition that the explicit formula holds with only the zeros on the critical line, which presupposes the Riemann hypothesis for ζ. The structure therefore belongs to **a later stage**, after the Riemann hypothesis for ζ has been shown, and is used in the subsequent arguments about cusp forms and Galois representations.
 
+## Points that need particular care
 
-
-## 正値性が使われる場所
-
-[[constantterm26]](/references/#constantterm26) にも、Weil の証明に似た構造がある。`Zeros/Energy.lean` の `Energy` は 0 以上の量で、 $\mathrm{def}$ と同じ形の公式を満たす。[[EllipticRH26]](/references/#ellipticrh26) のエネルギーとも同じ形である。
-
-ただし、ζ の Riemann 予想の証明には使われない。`Zeros/Primes.lean` の `exists_solved` は、仮定に `Riemann` を置いている。これは、臨界線上の零点だけで明示公式が成り立つという、ζ の Riemann 予想を前提とする条件である。したがって、これは ζ の Riemann 予想が示された**後の段階**である。ここから先の、カスプ形式や Galois 表現についての議論に使われる。
-
-## 特に注意して読む箇所
-
-- **循環がないこと**: 段階 2 で使う素数の等分布が、ζ の Riemann 予想を暗に仮定していないか。読解の記録では、実部が 1 以上の範囲の性質だけを使うとされている。
-- **段階 1 の下界**: 数論と直接の関係がない、計算量下界の主張である。これがないと、段階 2 の族 $A$ が定数になる場合を除けない。
-- **段階 3 の Riemann–Roch の定理**: `Curve` の定義は、切断の理論を**データとして含む**。内容は、それを実際に構成する `RiemannRoch/` の側にある。
-
-
+- **Absence of circularity**: Does the equidistribution of primes used in stage 2 tacitly assume the Riemann hypothesis for ζ? According to our reading records, only properties in the region of real part at least 1 are used.
+- **The lower bound of stage 1**: This is a complexity lower bound with no direct relation to number theory. Without it, one cannot exclude the case in which the family $A$ of stage 2 is constant.
+- **The Riemann–Roch theorem of stage 3**: The definition of `Curve` **contains the theory of sections as data**. The substance is in `RiemannRoch/`, where that theory is actually constructed.

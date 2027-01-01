@@ -1,118 +1,116 @@
 ---
-title: "p 進係数の局所対応"
+title: "The local correspondence with p-adic coefficients"
 ---
 
-$K$ を $\mathbb Q_p$ の有限次拡大とし、 $J$ を $K$ 上の連結簡約群の $K$ 有理点のなす群とする。複素数を係数とする局所 Langlands 対応は、 $J$ の既約で滑らかな表現を、 $L$ 群に値をとる $K$ のパラメータによって、有限個ずつの組に分類する。 $\mathrm{GL}_n$ では、パラメータは $n$ 次元の Weil–Deligne 表現で、表現と一対一に対応する。論文 XXV は、係数を、 $p$ の冪を法とする環や $p$ 進体に替えた対応を扱う。係数の素数が $K$ の剰余標数 $p$ と一致する場合で、半単純でない表現や捩れが重要になる。XXV は、表現を 1 つずつ対応させる代わりに、 $J$ の表現の導来圏を、Galois 表現のモジュライ空間上の層の圏に埋め込む。
+Let $K$ be a finite extension of $\mathbb Q_p$ and let $J$ be the group of $K$-rational points of a connected reductive group over $K$. The local Langlands correspondence with complex coefficients sorts the irreducible smooth representations of $J$ into finite sets indexed by parameters of $K$ with values in the $L$-group. For $\mathrm{GL}_n$ the parameters are $n$-dimensional Weil–Deligne representations, and they correspond one-to-one to the representations. Paper XXV treats a correspondence in which the coefficients are rings where a power of $p$ is zero, or $p$-adic fields. The coefficient prime is then the residue characteristic $p$ of $K$, and representations that are not semisimple, as well as torsion, become important. Instead of matching representations one at a time, Paper XXV embeds the derived category of representations of $J$ into a category of sheaves on a moduli space of Galois representations.
 
-大域的な応用は、[局所対称空間](/integral-and-p-adic/locally-symmetric-spaces/)、[eigenvariety](/integral-and-p-adic/eigenvarieties/)、[志村多様体](/integral-and-p-adic/shimura-varieties/) で扱う。
+The global applications are covered in [Integral cohomology of locally symmetric spaces](/integral-and-p-adic/locally-symmetric-spaces/), [Completed cohomology and eigenvarieties](/integral-and-p-adic/eigenvarieties/) and [Cohomology of Shimura varieties](/integral-and-p-adic/shimura-varieties/).
 
-## 以前の結果との比較
+## Comparison with earlier results
 
-| 結果 | 群 | 対応の形 |
+| Result | Group | Form of the correspondence |
 |---|---|---|
-| Colmez、Dospinescu、Paškūnas [[CDP14]](/references/#cdp14) | $\mathrm{GL}_2(\mathbb Q_p)$ | 絶対既約で許容的なユニタリ Banach 表現（通常型を除く）と、絶対既約な 2 次元 Galois 表現の全単射 |
-| Paškūnas [[Paskunas13]](/references/#paskunas13) | $\mathrm{GL}_2(\mathbb Q_p)$、中心指標を固定、 $p\ge5$ | 表現の圏のブロックの中心を、Galois 表現の変形環として決定 |
-| Emerton、Gee、Hellmann [[EGH22]](/references/#egh22) | $\mathrm{GL}_n(K)$ | 滑らかな表現の導来圏から、Galois 表現のスタック上の連接層の導来圏への、充満忠実な関手を予想 |
-| Johansson、Newton、Wang-Erickson [[JNW26]](/references/#jnw26) | $\mathrm{GL}_2(\mathbb Q_p)$、中心指標を固定、 $p\ge5$ | 局所許容な表現の導来圏について、充満忠実な関手を構成 |
-| Dotto、Emerton、Gee [[DottoEmertonGee26]](/references/#dottoemertongee26) | $\mathrm{GL}_2(\mathbb Q_p)$、中心指標を固定、 $p\ge5$ | $p$ 冪で消える滑らかな表現の導来圏の全体に拡張 |
-| 論文 XXV | $p$ 進体上の連結簡約群。素数 $p$ と中心指標に制限を置かない | 滑らかな表現の導来圏を、準連接層の導来圏に充満忠実に埋め込む |
+| Colmez, Dospinescu, Paškūnas [[CDP14]](/references/#cdp14) | $\mathrm{GL}_2(\mathbb Q_p)$ | A bijection between absolutely irreducible admissible unitary Banach representations, excluding the ordinary ones, and absolutely irreducible two-dimensional Galois representations |
+| Paškūnas [[Paskunas13]](/references/#paskunas13) | $\mathrm{GL}_2(\mathbb Q_p)$ with fixed central character, $p\ge5$ | Identifies the centers of the blocks of the category of representations with deformation rings of Galois representations |
+| Emerton, Gee, Hellmann [[EGH22]](/references/#egh22) | $\mathrm{GL}_n(K)$ | Conjecture a fully faithful functor from the derived category of smooth representations to the derived category of coherent sheaves on a stack of Galois representations |
+| Johansson, Newton, Wang-Erickson [[JNW26]](/references/#jnw26) | $\mathrm{GL}_2(\mathbb Q_p)$ with fixed central character, $p\ge5$ | Construct a fully faithful functor on the derived category of locally admissible representations |
+| Dotto, Emerton, Gee [[DottoEmertonGee26]](/references/#dottoemertongee26) | $\mathrm{GL}_2(\mathbb Q_p)$ with fixed central character, $p\ge5$ | Extend it to the whole derived category of smooth $p$-power torsion representations |
+| Paper XXV | Connected reductive groups over $p$-adic fields, with no restriction on the prime $p$ or the central character | Embeds the derived category of smooth representations fully faithfully into the derived category of quasi-coherent sheaves |
 
-関手が**充満忠実**であるとは、2 つの対象の間の射の全体が、移した先でも変わらないことをいう。導来圏の間の関手の場合は、全ての次数の $\mathrm{Ext}$ 群も変わらない。表現の拡大の情報は、 $\mathrm{Ext}^1$ として、層の側に全て残る。予想の背景は [p 進局所 Langlands 対応](/history/local-fields/#p-進局所-langlands-対応) にある。
+A functor is **fully faithful** if it preserves the full set of morphisms between any two objects. A fully faithful functor between derived categories also preserves the $\mathrm{Ext}$ groups in all degrees. All information about extensions of representations therefore survives on the sheaf side as $\mathrm{Ext}^1$. For the background to the conjecture, see [The p-adic local Langlands correspondence](/history/local-fields/#p-進局所-langlands-対応).
 
-## 係数と圏
+## Coefficients and categories
 
-以下では、次の記号を使う。
+We use the following notation.
 
-| 記号 | 意味 |
+| Symbol | Meaning |
 |---|---|
-| $\mathcal O$、 $\varpi$、 $k$ | 係数とする $p$ 進体の整数環、その素元、剰余体 |
+| $\mathcal O$, $\varpi$, $k$ | The ring of integers of the $p$-adic field of coefficients, a uniformizer and the residue field |
 | $\mathcal O_s$ | $\mathcal O/\varpi^s$ |
-| $J$ の滑らかな表現 | 各ベクトルが、ある開部分群で固定される表現 |
-| $\mathcal X_K$ | $K$ の Galois 表現（一般の群では、双対群に値をとるパラメータ）のモジュライスタック |
-| $\varepsilon$ | $p$ 進円分指標 |
+| Smooth representation of $J$ | A representation in which every vector is fixed by some open subgroup |
+| $\mathcal X_K$ | The moduli stack of Galois representations of $K$ (for a general group, of parameters with values in the dual group) |
+| $\varepsilon$ | The $p$-adic cyclotomic character |
 
-スタック $\mathcal X_K$ は、Galois 表現の同型類の集合に、自己同型と無限小変形の情報を加えたものである。どちらも、Galois 表現の拡大を調べるのに必要になる。半単純化が等しい 2 つの Galois 表現も、同型でなければ、 $\mathcal X_K$ では区別される。 $\mathcal X_K$ 上の準連接層は、 $\mathcal X_K$ の各点にベクトル空間を対応させる。その次元は、点によって変わってもよい。
+The stack $\mathcal X_K$ adds to the set of isomorphism classes of Galois representations the information about their automorphisms and infinitesimal deformations. Both are needed to study extensions of Galois representations. Two Galois representations with the same semisimplification are distinguished in $\mathcal X_K$ if they are not isomorphic. A quasi-coherent sheaf on $\mathcal X_K$ assigns a vector space to each point of $\mathcal X_K$, and the dimension may vary from point to point.
 
-## 例: 1 次元の場合
+## Example: dimension one
 
-$J=K^\times$ とする。 $K^\times$ は、整数環の単数群 $\mathcal O_K^\times$ と、素元 $\pi$ が生成する無限巡回群の直積である。 $K^\times$ の指標は、 $\mathcal O_K^\times$ への制限と、 $\pi$ の値で決まる。
+Let $J=K^\times$. The group $K^\times$ is the direct product of the unit group $\mathcal O_K^\times$ of the ring of integers and the infinite cyclic group generated by a uniformizer $\pi$. A character of $K^\times$ is determined by its restriction to $\mathcal O_K^\times$ and its value at $\pi$.
 
-$\mathcal O_K^\times$ は、有限群 $C_0$ と、 $d=[K:\mathbb Q_p]$ 個の $\mathbb Z_p$ の直積である。各 $\mathbb Z_p$ の生成元の値を $1+T_i$、 $\pi$ の値を $Z$ と書くと、指標の空間の座標環は
+The group $\mathcal O_K^\times$ is the direct product of a finite group $C_0$ and $d=[K:\mathbb Q_p]$ copies of $\mathbb Z_p$. Write $1+T_i$ for the value at a generator of each $\mathbb Z_p$ and $Z$ for the value at $\pi$. The coordinate ring of the space of characters is then
 
 $$
 R_s=\mathcal O_s[C_0][[T_1,\ldots,T_d]][Z^{\pm1}]
 $$
 
-になる。滑らかな表現のベクトルは十分小さい開部分群で固定されるので、 $T_i$ はベクトルごとに冪零に作用する。この条件を課した $R_s$ 加群の導来圏が、 $K^\times$ の滑らかな表現の導来圏と同値になる [[TensorCurveXXV26, 定理 2.1]](/references/#tensorcurvexxv26)。 $Z$ には冪零の条件がない。
+Every vector of a smooth representation is fixed by a sufficiently small open subgroup, so the $T_i$ act nilpotently on each vector. The derived category of $R_s$-modules satisfying this condition is equivalent to the derived category of smooth representations of $K^\times$ [[TensorCurveXXV26, Theorem 2.1]](/references/#tensorcurvexxv26). No nilpotence condition is placed on $Z$.
 
-局所類体論により、 $K^\times$ の指標は 1 次元の Galois 表現に対応するので、 $R_s$ が定める空間は、1 次元の Galois 表現のモジュライ空間になる。開部分群 $U$ に対し、関数の空間 $\mathcal O_s[K^\times/U]$ は、 $U$ で自明な指標の全体がなす閉部分空間の構造層に移る。
+By local class field theory, characters of $K^\times$ correspond to one-dimensional Galois representations, so the space defined by $R_s$ is the moduli space of one-dimensional Galois representations. For an open subgroup $U$, the space of functions $\mathcal O_s[K^\times/U]$ goes to the structure sheaf of the closed subspace of characters that are trivial on $U$.
 
-## 滑らかな表現の導来圏の埋め込み
+## Embedding the derived category of smooth representations
 
-XXV は、 $J$ の滑らかで、各ベクトルが $p$ の冪で消える表現の導来圏から、 $\mathcal X_K$ 上の捻れた準連接層の導来圏への関手 $N$ を構成し、充満忠実であると主張する [[TensorCurveXXV26, 定理 1.1]](/references/#tensorcurvexxv26)。「捻れ」は、 $J$ が準分裂な群のどの内部形式かを、層の側で記録するデータである。
+Paper XXV considers the derived category of smooth representations of $J$ in which every vector is killed by a power of $p$. It constructs a functor $N$ from this category to the derived category of twisted quasi-coherent sheaves on $\mathcal X_K$ and claims that $N$ is fully faithful [[TensorCurveXXV26, Theorem 1.1]](/references/#tensorcurvexxv26). The twist records on the sheaf side which inner form of a quasi-split group $J$ is.
 
-係数の $p$ 冪を制限しない場合（ $s=\infty$ ）を述べる。十分小さい開部分群 $U$ についての表現 $k[J/U]$ は、次数 0 だけにある層に移る。 $N$ の像は、このような層から、余極限と錐をとる操作で生成される部分圏である。一般の表現は、 $k[J/U]$ の形の表現とその余極限を並べた複体で表されるので、次数 0 の表現が、次数 $-a$ から 0 までにわたる複体に移ることがある。 $a$ は随伴群の $K$ 上の階数で、 $\mathrm{GL}_n(K)$ では $a=n-1$ である。 $\mathrm{GL}_n(K)$ では、次数 $-a$ にコホモロジーをもつ例があるので、この対応は導来圏で述べる必要がある。
+We describe the case in which the power of $p$ killing the coefficients is not bounded ($s=\infty$). For a sufficiently small open subgroup $U$, the representation $k[J/U]$ goes to a sheaf concentrated in degree 0. The image of $N$ is the subcategory generated by such sheaves under colimits and cones. A general representation is represented by a complex whose terms are representations of the form $k[J/U]$ and their colimits, so a representation in degree 0 may go to a complex extending over degrees $-a$ to 0. Here $a$ is the rank over $K$ of the adjoint group, and $a=n-1$ for $\mathrm{GL}_n(K)$. For $\mathrm{GL}_n(K)$ there are examples with cohomology in degree $-a$, so the correspondence has to be stated in the derived category.
 
-## 整係数のパケット
+## Packets with integral coefficients
 
-### Galois 表現に対応する表現
+### The representation corresponding to a Galois representation
 
-$\mathcal X_K$ の点、つまり $\mathcal O$ を係数とする Galois 表現 $x$ を 1 つとる。 $N$ から、 $x$ に対応する $J$ の表現 $\Pi_x$ が、次のように得られる。
+Take a point of $\mathcal X_K$, that is, a Galois representation $x$ with coefficients in $\mathcal O$. The functor $N$ gives a representation $\Pi_x$ of $J$ corresponding to $x$, as follows.
 
-| 操作 | 結果 |
+| Operation | Result |
 |---|---|
-| $\mathcal O_s[J/U]$ を $N$ で移し、 $x$ でのファイバーをとる | $U$ と $s$ ごとの加群 |
-| $U$ を小さくし、 $s$ を大きくする逆極限をとる | $J$ が連続に作用する副有限な $\mathcal O$ 加群 $B_x$ |
-| $B_x$ 上の連続な線形汎関数をとる | **パケット** $\Pi_x=\mathrm{Hom}^{\mathrm{cts}}_{\mathcal O}(B_x,\mathcal O)$ |
+| Apply $N$ to $\mathcal O_s[J/U]$ and take the fiber at $x$ | A module for each $U$ and $s$ |
+| Take the inverse limit as $U$ shrinks and $s$ grows | A profinite $\mathcal O$-module $B_x$ with a continuous action of $J$ |
+| Take the continuous linear functionals on $B_x$ | The **packet** $\Pi_x=\mathrm{Hom}^{\mathrm{cts}}_{\mathcal O}(B_x,\mathcal O)$ |
 
-$J$ の作用は、剰余類の空間 $J/U$ の間の写像から生じる。複素係数のパケットは有限個の表現の集合だが、ここでは 1 つの表現を指す。 $x$ を $\varpi^s$ で還元した点のパケットは、値を $\mathcal O_s$ にした汎関数の空間になる。 $J=K^\times$ では、 $B_x$ は階数 1 の $\mathcal O$ 加群で、 $\Pi_x$ は、局所類体論で $x$ に対応する指標である。
+The action of $J$ comes from the maps between the coset spaces $J/U$. With complex coefficients a packet is a finite set of representations, but here the word refers to a single representation. The packet of the reduction of $x$ modulo $\varpi^s$ is the space of functionals with values in $\mathcal O_s$. When $J=K^\times$, the $\mathcal O$-module $B_x$ has rank 1 and $\Pi_x$ is the character corresponding to $x$ under local class field theory.
 
-### 還元で増える汎関数
+### Functionals that appear on reduction
 
-$\mathcal O_s$ に値をとる汎関数は、 $\mathcal O$ に値をとる汎関数の還元になるとは限らない。 $J$ の作用を忘れ、 $B=\mathcal O\oplus\mathcal O/\varpi$ とする。 $\mathcal O$ に値をとる汎関数は第 1 成分だけで決まり、階数 1 の $\mathcal O$ 加群をなす。 $k=\mathcal O/\varpi$ に値をとる汎関数の空間は 2 次元になる。増えた 1 次元は、捩れ部分 $\mathcal O/\varpi$ から来る。
+A functional with values in $\mathcal O_s$ need not be the reduction of a functional with values in $\mathcal O$. Forget the action of $J$ and let $B=\mathcal O\oplus\mathcal O/\varpi$. A functional with values in $\mathcal O$ is determined by the first component alone, and these functionals form an $\mathcal O$-module of rank 1. The space of functionals with values in $k=\mathcal O/\varpi$ has dimension 2. The additional dimension comes from the torsion part $\mathcal O/\varpi$.
 
-XXV の定理 1.2 は、一般の $B$ でも、捩れだけが原因であることを述べる。 $\mathcal O_s$ に値をとる汎関数が $\mathcal O_{s+r}$ に値をとる汎関数に持ち上がるのは、 $B$ の元のうち $\varpi^r$ で消えるものを全て 0 に移すとき、かつそのときに限る。
+Theorem 1.2 of Paper XXV states that torsion is the only cause for general $B$ as well. A functional with values in $\mathcal O_s$ lifts to one with values in $\mathcal O_{s+r}$ if and only if it sends every element of $B$ killed by $\varpi^r$ to 0.
 
-### パケットの層と環
+### The packet sheaf and its ring
 
-法 $p$ の半単純な Galois 表現を 1 つ固定し、還元の半単純化がそれに等しい Galois 表現の全体を考える。XXV は、この範囲のパケットを 1 つの連接層 $P$ にまとめ、 $P$ の自己準同型環 $\Lambda$ を調べる [[TensorCurveXXV26, 定理 1.3]](/references/#tensorcurvexxv26)。 $P$ の $x$ でのファイバーを $P_x$ と書くと、 $x$ によらない 1 つの加群 $P_0$ があり、
+Fix a semisimple Galois representation modulo $p$ and consider all Galois representations whose reduction has this semisimplification. Paper XXV assembles the packets in this range into a single coherent sheaf $P$ and studies its endomorphism ring $\Lambda$ [[TensorCurveXXV26, Theorem 1.3]](/references/#tensorcurvexxv26). Write $P_x$ for the fiber of $P$ at $x$. There is a module $P_0$, independent of $x$, such that
 
 $$
 B_x=P_0\mathbin{\widehat\otimes}_\Lambda P_x
 $$
 
-となる。 $P_0$ には、 $J$ と $\Lambda$ がどちらも右から、互いに可換に作用する。 $x$ による違いは $P_x$ に、 $J$ の作用は $P_0$ に分かれる。
+Both $J$ and $\Lambda$ act on $P_0$ from the right, and the two actions commute. The dependence on $x$ is carried by $P_x$ and the action of $J$ by $P_0$.
 
-| | $J=K^\times$ の場合 | 一般の場合 |
+| | The case $J=K^\times$ | General case |
 |---|---|---|
-| $P$ | 構造層 | 連接層。ファイバーの次元は点によって変わる |
-| $\Lambda$ | 固定した指標の近くでの、座標環 $R_s$ の完備化 | 非可換な環。中心は、Galois 表現の、共役で不変な関数の環 |
+| $P$ | The structure sheaf | A coherent sheaf whose fiber dimension varies from point to point |
+| $\Lambda$ | The completion of the coordinate ring $R_s$ near the fixed character | A noncommutative ring whose center is the ring of conjugation-invariant functions of Galois representations |
 
-パケットから、核、余核、有限個の直和をとって得られる表現の圏は、長さ有限の右 $\Lambda$ 加群の圏を、法 $p$ の半単純表現の全てにわたって合わせたものと同値になる。 $\mathrm{GL}_n(K)$ では、 $\Lambda$ の中心は、固定した半単純表現の擬表現（Galois 表現から、特性多項式の情報だけを残したもの）の普遍変形環である。Paškūnas が $\mathrm{GL}_2(\mathbb Q_p)$ のブロックで得た記述の、一般の階数での類似になっている。
+Consider the category of representations obtained from packets by taking kernels, cokernels and finite direct sums. It is equivalent to the category obtained by combining the categories of right $\Lambda$-modules of finite length over all semisimple representations modulo $p$. For $\mathrm{GL}_n(K)$ the center of $\Lambda$ is the universal deformation ring of the pseudorepresentation of the fixed semisimple representation. (A pseudorepresentation retains only the information in the characteristic polynomials of a Galois representation.) This is an analogue in general rank of Paškūnas's description of the blocks for $\mathrm{GL}_2(\mathbb Q_p)$.
 
-### 2 つの指標の直和での例
+### Example: a direct sum of two characters
 
-$B_x$ の捩れは、 $P_x$ の捩れから計算できる。 $\mathrm{GL}_n(K)$ では、 $P$ が $x$ の近くで局所自由になるのは、円分指標で捻った準同型 $x\to x(1)$ のうち、冪零なものが 0 だけのとき、かつそのときに限る [[TensorCurveXXV26, 定理 92.14]](/references/#tensorcurvexxv26)。
+The torsion of $B_x$ can be computed from the torsion of $P_x$. For $\mathrm{GL}_n(K)$, the sheaf $P$ is locally free near $x$ if and only if 0 is the only nilpotent homomorphism $x\to x(1)$ from $x$ to its twist by the cyclotomic character [[TensorCurveXXV26, Theorem 92.14]](/references/#tensorcurvexxv26).
 
-$K=\mathbb Q_p$、 $p\ge5$ とし、Galois 表現 $1\oplus\varepsilon^p$ を考える。 $p$ 進体の係数では、2 つの指標の比 $\varepsilon^p$ は $\varepsilon$ と異なるので、0 でない冪零な準同型はなく、 $P$ は局所自由である。 $\mathbb F_p^\times$ の元は $p$ 乗しても変わらないので、法 $p$ では比が $\varepsilon$ に等しくなり、0 でない冪零な準同型が現れる。このため、 $P$ のファイバーの次元は、法 $p$ の点で増える。増えた分が、 $P_x$ の $p$ で消える捩れになる [[TensorCurveXXV26, 例 92.18]](/references/#tensorcurvexxv26)。この例では、 $p$ 進体上のパケットを還元しても、法 $p$ の Galois 表現のパケットの全体は得られない。
+Let $K=\mathbb Q_p$ and $p\ge5$, and consider the Galois representation $1\oplus\varepsilon^p$. With coefficients in a $p$-adic field, the ratio $\varepsilon^p$ of the two characters differs from $\varepsilon$, so there is no nonzero nilpotent homomorphism and $P$ is locally free. Elements of $\mathbb F_p^\times$ are unchanged by raising to the $p$-th power, so modulo $p$ the ratio equals $\varepsilon$ and a nonzero nilpotent homomorphism appears. The dimension of the fiber of $P$ therefore increases at the point modulo $p$, and the increase gives torsion in $P_x$ killed by $p$ [[TensorCurveXXV26, Example 92.18]](/references/#tensorcurvexxv26). In this example, reducing the packet over the $p$-adic field does not give the whole packet of the Galois representation modulo $p$.
 
-## 証明の考え方
+## Idea of the proof
 
-$J$ の表現は、[Fargues–Fontaine 曲線](/history/local-fields/#局所-langlands-対応の幾何化fargues-と-scholze)上の束のモジュライ $\mathrm{Bun}$ の、1 つの部分に台をもつ層として表される。 $\mathrm{Bun}$ の全体で考えると Hecke 作用素があり、 $\mathcal X_K$ 上のベクトル束が、 $\mathrm{Bun}$ 上の層に作用する（spectral action）。XXV は、この作用を使って、 $\mathrm{Bun}$ 上のコンパクトな対象の圏と、 $\mathcal X_K$ 上のある連接複体の圏が同値になることを示す [[TensorCurveXXV26, 定理 36.7、37.2]](/references/#tensorcurvexxv26)。
+Representations of $J$ are realized as sheaves supported on one part of $\mathrm{Bun}$, the moduli of bundles on the [Fargues–Fontaine curve](/history/local-fields/#局所-langlands-対応の幾何化fargues-と-scholze). On the whole of $\mathrm{Bun}$ there are Hecke operators, and vector bundles on $\mathcal X_K$ act on sheaves on $\mathrm{Bun}$ (the spectral action). Using this action, Paper XXV shows that the category of compact objects on $\mathrm{Bun}$ is equivalent to a category of coherent complexes on $\mathcal X_K$ [[TensorCurveXXV26, Theorems 36.7 and 37.2]](/references/#tensorcurvexxv26).
 
-$k[J/U]$ の像が次数 0 だけにあることは、像の台の余次元の評価から従う [[TensorCurveXXV26, 定理 45.1]](/references/#tensorcurvexxv26)。この評価には、 $\mathcal X_K$ の法 $p$ の部分の次元の上限が必要で、総実体の Galois 表現と保型形式を使って示す [[TensorCurveXXV26, 定理 44.3]](/references/#tensorcurvexxv26)。
+That the image of $k[J/U]$ is concentrated in degree 0 follows from an estimate of the codimension of its support [[TensorCurveXXV26, Theorem 45.1]](/references/#tensorcurvexxv26). The estimate requires an upper bound for the dimension of the part of $\mathcal X_K$ modulo $p$, which is proved using Galois representations of totally real fields and automorphic forms [[TensorCurveXXV26, Theorem 44.3]](/references/#tensorcurvexxv26).
 
-$\ell\ne p$ の整係数の予想への [Li、Cho、Zhang の反例](/history/local-fields/#圏論的局所-langlands-予想の現状) は、層の側に、 $\mathrm{Ext}$ が無限に多くの次数で 0 にならない対象があることを使っていた。XXV の比較では、そのような対象は、コンパクトな対象の像に含まれない。
+The [counterexample of Li, Cho and Zhang](/history/local-fields/#圏論的局所-langlands-予想の現状) to the integral conjecture for $\ell\ne p$ relied on objects on the sheaf side for which $\mathrm{Ext}$ is nonzero in infinitely many degrees. In the comparison of Paper XXV, such objects are not in the image of the compact objects.
 
-## 局所解析的表現
+## Locally analytic representations
 
-係数を $p$ 進体にすると、滑らかな表現のほかに、 $J$ の作用が局所的に収束する冪級数で書ける**局所解析的表現**がある。対応する Galois 側の対象は、Robba 環と呼ばれる環上の加群で、 $(\varphi,\Gamma)$ 加群と呼ばれるものである。 $K$ の $p$ 進 Galois 表現は $(\varphi,\Gamma)$ 加群を定めるが、Galois 表現から来ない $(\varphi,\Gamma)$ 加群もある。
+When the coefficients are a $p$-adic field, there are, besides smooth representations, the **locally analytic representations**, in which the action of $J$ is given locally by convergent power series. The corresponding objects on the Galois side are modules over a ring called the Robba ring, known as $(\varphi,\Gamma)$-modules. A $p$-adic Galois representation of $K$ defines a $(\varphi,\Gamma)$-module, but some $(\varphi,\Gamma)$-modules do not come from Galois representations.
 
-この場合、充満忠実性はそのままでは成り立たない。0 でないのに、Galois 側で 0 に移る表現があるためである [[TensorCurveXXV26, 例 143.4]](/references/#tensorcurvexxv26)。XXV は、そのような表現の圏で割ると、関手が充満忠実になることを示す [[TensorCurveXXV26, 定理 1.4]](/references/#tensorcurvexxv26)。許容な局所解析的表現への射は、割る前と変わらない。この結果は、[eigenvariety](/integral-and-p-adic/eigenvarieties/) の局所的な計算に使われる。
+Full faithfulness does not hold as it stands in this setting, because some nonzero representations go to 0 on the Galois side [[TensorCurveXXV26, Example 143.4]](/references/#tensorcurvexxv26). Paper XXV shows that the functor becomes fully faithful after dividing by the category of such representations [[TensorCurveXXV26, Theorem 1.4]](/references/#tensorcurvexxv26). Morphisms to admissible locally analytic representations are the same as before passing to the quotient. This result is used in the local computations for [eigenvarieties](/integral-and-p-adic/eigenvarieties/).
 
-## 残る課題
+## Remaining problems
 
-- 次数の範囲 $[-a,0]$ の下端が実際に現れることは、 $\mathrm{GL}_n$ などの一部の群で示されている。一般の群では、追加の仮定を置く [[TensorCurveXXV26, 定理 45.1]](/references/#tensorcurvexxv26)。
-- 環 $\Lambda$ で記述できるのは、パケットから核、余核、直和で得られる表現に限る。 $J$ の滑らかな表現の全体は、導来圏の埋め込み $N$ だけで扱われる。
-
-
+- It has been shown for some groups, such as $\mathrm{GL}_n$, that the lower end of the range of degrees $[-a,0]$ is attained. For general groups an additional hypothesis is imposed [[TensorCurveXXV26, Theorem 45.1]](/references/#tensorcurvexxv26).
+- The ring $\Lambda$ describes only the representations obtained from packets by kernels, cokernels and direct sums. All smooth representations of $J$ are covered only by the embedding $N$ of derived categories.

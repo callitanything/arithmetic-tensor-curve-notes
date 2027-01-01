@@ -1,128 +1,126 @@
 ---
-title: "周期と超越数"
+title: "Periods and transcendental numbers"
 ---
 
-有理数を係数とする式の積分で書ける数を、Kontsevich と Zagier は**周期**と呼んだ。代数的数のほか、 $\pi$、 $\log2$、 $\zeta(3)$ も周期である。一方、自然対数の底 $e$ と Euler 定数 $\gamma$ は、周期でないと予想されている。
+Kontsevich and Zagier gave the name **periods** to the numbers that can be written as integrals of expressions with rational coefficients. Algebraic numbers are periods, and so are $\pi$, $\log2$ and $\zeta(3)$. The base $e$ of the natural logarithm and Euler's constant $\gamma$, on the other hand, are conjectured not to be periods.
 
-周期は、代数多様体のコホモロジーから現れる。 $\mathbb Q$ 上の代数多様体には、位相空間としての Betti コホモロジーと、微分形式による代数的 de Rham コホモロジーがあり、どちらも $\mathbb Q$ 上のベクトル空間である。2 つは $\mathbb C$ 上で同型になり、その同型を表す行列の成分が周期である。例えば $2\pi i$ は、 $\mathbb C$ から 0 を除いた空間の、原点を回る閉路に沿った $dx/x$ の積分として現れる。
+Periods arise from the cohomology of algebraic varieties. An algebraic variety over $\mathbb Q$ has a Betti cohomology, defined from its topological space, and an algebraic de Rham cohomology, defined by differential forms. Both are vector spaces over $\mathbb Q$. They become isomorphic over $\mathbb C$, and the entries of the matrix of this isomorphism are periods. For example, $2\pi i$ appears as the integral of $dx/x$ along a loop around the origin in $\mathbb C$ with 0 removed.
 
-[モチーフ](/background/motives-and-fontaine-mazur/#モチーフ)は、代数多様体のいろいろなコホモロジーに共通する元として構想された。1 つのモチーフは、 $\ell$ 進コホモロジーからは Galois 表現を、Betti と de Rham の比較からは周期を与える。Grothendieck の周期予想は、周期の間の代数的な関係が、全てモチーフから決まると述べる。この予想に従えば、 $\pi$ や $\zeta(3)$ のような数の超越性は、モチーフの対称性を表す群の大きさから分かる。
+[Motives](/background/motives-and-fontaine-mazur/#モチーフ) were conceived as the common source of the various cohomology theories of algebraic varieties. A single motive gives a Galois representation through $\ell$-adic cohomology and periods through the comparison of Betti and de Rham cohomology. Grothendieck's period conjecture states that all algebraic relations between periods are determined by motives. According to this conjecture, the transcendence of numbers such as $\pi$ and $\zeta(3)$ can be read off from the size of the group that describes the symmetries of a motive.
 
-| 時期 | 出来事 |
+| Date | Event |
 |---|---|
-| 1873 年 | Hermite が、 $e$ が超越数であることを証明 |
-| 1882 年 | Lindemann が、 $\pi$ が超越数であることを証明 |
-| 1966 年 | Grothendieck が、代数的 de Rham コホモロジーと Betti コホモロジーの比較定理の論文を出版。同じ年の Lang の本に、Schanuel 予想の記録がある |
-| 1978 年 | Apéry が、 $\zeta(3)$ が無理数であることを証明 |
-| 2001 年 | Kontsevich と Zagier が、周期についての予想をまとめる |
-| 2026 年 12 月 | OpenAI が、Schanuel 予想と、 $\gamma$ の超越性の証明を主張 |
+| 1873 | Hermite proves that $e$ is transcendental |
+| 1882 | Lindemann proves that $\pi$ is transcendental |
+| 1966 | Grothendieck publishes his paper on the comparison theorem between algebraic de Rham cohomology and Betti cohomology. Lang's book of the same year records Schanuel's conjecture |
+| 1978 | Apéry proves that $\zeta(3)$ is irrational |
+| 2001 | Kontsevich and Zagier give an account of the conjectures on periods |
+| December 2026 | OpenAI claims proofs of Schanuel's conjecture and of the transcendence of $\gamma$ |
 
-## 周期の定義と例
+## Definition and examples of periods
 
-Kontsevich と Zagier は、有理数係数の多項式の不等式で定まる領域の上で、有理数係数の有理関数を積分した値を、周期と呼んだ。積分は絶対収束するものとし、複素数では、実部と虚部がどちらもこの形になるものをいう [[KontsevichZagier01, §1.1]](/references/#kontsevichzagier01)。
+Kontsevich and Zagier defined a period as the value of an integral of a rational function with rational coefficients over a domain given by polynomial inequalities with rational coefficients. The integral must converge absolutely, and a complex number is a period if its real and imaginary parts are both of this form [[KontsevichZagier01, §1.1]](/references/#kontsevichzagier01).
 
-| 数 | 積分による表示 |
+| Number | Integral representation |
 |---|---|
 | $\pi$ | $\iint_{x^2+y^2\le1}dxdy$ |
 | $\log2$ | $\int_1^2\frac{dx}x$ |
 | $\zeta(3)$ | $\iiint_{0\lt x\lt y\lt z\lt1}\frac{dxdydz}{(1-x)yz}$ |
 
-代数的数は全て周期である。周期の和と積も周期になる。周期は、代数的数の次に来る数のクラスと考えられる。
+All algebraic numbers are periods, and sums and products of periods are periods. Periods can be regarded as the next class of numbers after the algebraic numbers.
 
 $$
-\text{整数}\ \subset\ \text{有理数}\ \subset\ \text{代数的数}\ \subset\ \text{周期}\ \subset\ \text{複素数}
+\text{integers}\ \subset\ \text{rational numbers}\ \subset\ \text{algebraic numbers}\ \subset\ \text{periods}\ \subset\ \text{complex numbers}
 $$
 
-周期の全体は可算集合なので、ほとんどの数は周期ではない。しかし、周期でない数の具体例を示すことは難しく、吉永正彦が 2008 年に初めて計算可能な例を与えた [[Yoshinaga08]](/references/#yoshinaga08)。
+The set of all periods is countable, so almost all numbers are not periods. It is nevertheless difficult to exhibit a specific number that is not a period. Masahiko Yoshinaga gave the first computable example in 2008 [[Yoshinaga08]](/references/#yoshinaga08).
 
-## 2025 年以前の主な結果
+## Main results before 2026
 
-| 数 | 分類 | 証明済みの性質 |
+| Number | Classification | Proved properties |
 |---|---|---|
-| $\pi$ | 周期 | 超越数（Lindemann、1882 年） |
-| $\zeta(3)$ | 周期 | 無理数（Apéry、1978 年） |
-| $e$ | 周期でないと予想されている | 超越数（Hermite、1873 年） |
-| $\gamma$ | 周期でないと予想されている | なし。無理数であることも未解決 [[Lagarias13]](/references/#lagarias13) |
+| $\pi$ | Period | Transcendental (Lindemann, 1882) |
+| $\zeta(3)$ | Period | Irrational (Apéry, 1978) |
+| $e$ | Conjectured not to be a period | Transcendental (Hermite, 1873) |
+| $\gamma$ | Conjectured not to be a period | None. Even irrationality is open [[Lagarias13]](/references/#lagarias13) |
 
-Euler 定数は、次の極限で定義される。
+Euler's constant is defined by the following limit.
 
 $$
 \gamma=\lim_{n\to\infty}\left(1+\frac12+\cdots+\frac1n-\log n\right)=0.5772\ldots
 $$
 
-$e$ と $\gamma$ が周期でないという予想は、[[KontsevichZagier01, §1.1]](/references/#kontsevichzagier01) にある。
+The conjecture that $e$ and $\gamma$ are not periods is in [[KontsevichZagier01, §1.1]](/references/#kontsevichzagier01).
 
-### Euler 定数についての命題の強さ
+### The strength of statements about Euler's constant
 
-上の包含関係に沿って、 $\gamma$ についての命題を弱い順に並べると、次のようになる。下の命題は、それより上の命題を全て含む。
+Following the inclusions above, statements about $\gamma$ can be arranged from weakest to strongest. Each statement in the table implies all those above it.
 
-| 命題 | 命題の否定 |
+| Statement | Negation |
 |---|---|
-| $\gamma$ は無理数である | $\gamma$ が整数の比で書ける |
-| $\gamma$ は超越数である | $\gamma$ が、有理数を係数とする代数方程式の根になる |
-| $\gamma$ は周期でない | $\gamma$ が、上の定義の積分で書ける |
-| $\gamma$ は、全ての周期が生成する体の上で超越的である | $\gamma$ が、周期を係数とする代数方程式の根になる |
+| $\gamma$ is irrational | $\gamma$ is a ratio of integers |
+| $\gamma$ is transcendental | $\gamma$ is a root of an algebraic equation with rational coefficients |
+| $\gamma$ is not a period | $\gamma$ can be written as an integral of the kind defined above |
+| $\gamma$ is transcendental over the field generated by all periods | $\gamma$ is a root of an algebraic equation whose coefficients are periods |
 
-4 番目が成り立てば、 $\gamma$ を、 $\pi$ と $\log2$ と $\zeta(3)$ の多項式や有理式で表すことも、それらの平方根を使って表すこともできない。
+If the fourth statement holds, $\gamma$ cannot be expressed as a polynomial or rational function of $\pi$, $\log2$ and $\zeta(3)$, nor by expressions involving their square roots.
 
-### $L$ 関数の係数としての $\gamma$
+### $\gamma$ as a coefficient of an $L$-function
 
-$\gamma$ は、 $\zeta$ 関数の係数としても現れる。 $\zeta(s)$ の $s=1$ での Laurent 展開は
+The constant $\gamma$ also appears as a coefficient of the $\zeta$ function. The Laurent expansion of $\zeta(s)$ at $s=1$ is
 
 $$
 \zeta(s)=\frac1{s-1}+\gamma+\cdots
 $$
 
-で、 $\gamma$ は主要項のすぐ次の係数である。 $L$ 関数の整数点での主要項は、BSD 予想や Beilinson 予想により、周期で書けると期待されてきた（[楕円曲線の有理点と L 関数の特殊値](/background/rational-points-and-l-functions/)）。その次の係数は、これらの予想の対象にならない。
+and $\gamma$ is the coefficient immediately after the leading term. By the BSD conjecture, the Beilinson conjecture and related conjectures, the leading terms of $L$-functions at integers have been expected to be expressible through periods ([Rational points on elliptic curves and special values of L-functions](/background/rational-points-and-l-functions/)). These conjectures do not cover the next coefficient.
 
-## 周期の間の関係についての予想
+## Conjectures on relations between periods
 
-周期の間の代数的な関係については、次の 2 つの予想がある。
+There are two conjectures on the algebraic relations between periods.
 
-1 つ目は Kontsevich–Zagier の予想である。同じ周期が、違う積分で書けることがある。Kontsevich と Zagier は、1 つの周期の 2 つの積分表示は、次の 3 つの規則だけで互いに移り合うと予想した [[KontsevichZagier01, 予想 1]](/references/#kontsevichzagier01)。
+The first is the conjecture of Kontsevich and Zagier. The same period can sometimes be written as different integrals. Kontsevich and Zagier conjectured that any two integral representations of a period can be transformed into each other using only the following three rules [[KontsevichZagier01, Conjecture 1]](/references/#kontsevichzagier01).
 
-1. 積分の、被積分関数と領域についての加法性
-2. 変数変換
-3. Stokes の公式
+1. Additivity of the integral in the integrand and in the domain
+2. Change of variables
+3. Stokes's formula
 
-2 つ目は、Betti コホモロジーと代数的 de Rham コホモロジーの比較 [[Grothendieck66]](/references/#grothendieck66) から得られる行列についての予想である。行列の成分が満たす代数的な関係は、モチーフから決まるものに限られ、1 つのモチーフの周期が生成する体の超越次数は、そのモチーフ的 Galois 群の次元に等しいと予想されている。これを **Grothendieck の周期予想**という。
+The second concerns the matrix obtained from the comparison of Betti cohomology with algebraic de Rham cohomology [[Grothendieck66]](/references/#grothendieck66). It is conjectured that the only algebraic relations satisfied by the entries of the matrix are those determined by the motive, and that the transcendence degree of the field generated by the periods of a motive equals the dimension of its motivic Galois group. This is called **Grothendieck's period conjecture**.
 
-### 周期と表現の拡大
+### Periods and extensions of representations
 
-$\mathbb C$ から 0 を除いた空間で、原点の周りの閉路と、1 から 3 への道を考える。それぞれについて、 $dx/x$ の積分と、両端の差 $[3]-[1]$ の係数（閉路では 0、道では 1）を並べると、行列
+In $\mathbb C$ with 0 removed, consider a loop around the origin and a path from 1 to 3. For each of them, record the integral of $dx/x$ and the coefficient of the difference $[3]-[1]$ of the endpoints, which is 0 for the loop and 1 for the path. The result is the matrix
 
 $$
 \begin{pmatrix}2\pi i&\log3\\0&1\end{pmatrix}
 $$
 
-が得られる [[TensorCurveXXIX26, §1]](/references/#tensorcurvexxix26)。右上の成分 $\log3$ は、 $3$ の冪根が定める $\mathbb Q_\ell$ の $\mathbb Q_\ell(1)$ による拡大（[素数の冪根の場合](/extensions-and-selmer-groups/higgs-bundles/#素数の冪根の場合)）の、複素数の側での現れである。3 を 5 に替えると、拡大も周期も変わるが、Frobenius の跡は変わらない。有理点の高さが、表現の拡大の周期として現れる（[3 段の拡大の周期](/heights-and-special-values/heights/#3-段の拡大の周期)）のも、同じ仕組みによる。
+[[TensorCurveXXIX26, §1]](/references/#tensorcurvexxix26). The $\ell$-power roots of $3$ define an extension of $\mathbb Q_\ell$ by $\mathbb Q_\ell(1)$ ([The case of roots of a prime](/extensions-and-selmer-groups/higgs-bundles/#素数の冪根の場合)), and the upper right entry $\log3$ is its counterpart over the complex numbers. Replacing 3 by 5 changes both the extension and the period but not the traces of Frobenius. The same mechanism makes heights of rational points appear as periods of extensions of representations ([Periods of three-step extensions](/heights-and-special-values/heights/#3-段の拡大の周期)).
 
-## Schanuel 予想
+## Schanuel's conjecture
 
-Stephen Schanuel は、指数関数の値について次のことを予想した（Lang の 1966 年の本に記録がある）。複素数 $z_1,\ldots,z_m$ が $\mathbb Q$ 上一次独立ならば、 $2m$ 個の数
+Stephen Schanuel made the following conjecture about values of the exponential function, recorded in Lang's 1966 book. If complex numbers $z_1,\ldots,z_m$ are linearly independent over $\mathbb Q$, then among the $2m$ numbers
 
 $$
 z_1,\ldots,z_m,\quad e^{z_1},\ldots,e^{z_m}
 $$
 
-のうち少なくとも $m$ 個は代数的に独立である。これを **Schanuel 予想**という。例えば $z_1=1$、 $z_2=\pi i$ とすると、指数関数の値は $e$ と $-1$ なので、 $e$ と $\pi$ が代数的に独立であることが従う。
+at least $m$ are algebraically independent. This is **Schanuel's conjecture**. For example, take $z_1=1$ and $z_2=\pi i$. The values of the exponential function are $e$ and $-1$, so the conjecture implies that $e$ and $\pi$ are algebraically independent.
 
-## OpenAI の原稿での周期と超越数
+## Periods and transcendental numbers in OpenAI's manuscripts
 
-OpenAI は、2026 年 12 月 12 日に、周期と超越数についての原稿を公開した。主なものは次の 3 つである。
+On December 12, 2026, OpenAI released manuscripts on periods and transcendental numbers, including the following three.
 
-| 原稿 | 主張 |
+| Manuscript | Claim |
 |---|---|
-| [[Schanuel26]](/references/#schanuel26) | Schanuel 予想の肯定的解決 |
-| [[PeriodMonodromy26]](/references/#periodmonodromy26) | 数体上の代数多様体の周期が生成する体の超越次数は、 $2$ 進 Galois 表現の像から定まる代数群の次元以上である |
-| [[OddZeta26]](/references/#oddzeta26) | $\pi,\zeta(3),\zeta(5),\ldots$ は代数的に独立である |
+| [[Schanuel26]](/references/#schanuel26) | An affirmative solution of Schanuel's conjecture |
+| [[PeriodMonodromy26]](/references/#periodmonodromy26) | The transcendence degree of the field generated by the periods of an algebraic variety over a number field is at least the dimension of the algebraic group determined by the image of the $2$-adic Galois representation |
+| [[OddZeta26]](/references/#oddzeta26) | $\pi,\zeta(3),\zeta(5),\ldots$ are algebraically independent |
 
-[[Schanuel26]](/references/#schanuel26) は、 $z$ を $1$ から $e^z$ への道に沿った $du/u$ の積分と見て、[[PeriodMonodromy26]](/references/#periodmonodromy26) の周期の評価を使う。 $e^z$ が代数的数ならば、この積分は周期である。一般には端点 $e^z$ が超越数になるので、端点を代数多様体の上で動かして評価する。
+[[Schanuel26]](/references/#schanuel26) regards $z$ as the integral of $du/u$ along a path from $1$ to $e^z$ and uses the estimate for periods in [[PeriodMonodromy26]](/references/#periodmonodromy26). If $e^z$ is algebraic, this integral is a period. In general the endpoint $e^z$ is transcendental, so the proof lets the endpoint vary on an algebraic variety and estimates the resulting integrals.
 
-12 月 31 日に公開された論文 XXIX は、数論的テンソル曲線を使って周期の概念を広げ、 $\gamma$ がその全ての周期の体の上で超越的であると主張する。内容は [数論的テンソル曲線の周期](/periods/periods-of-the-curve/) と [Euler 定数と L 関数の展開係数](/periods/euler-constant/) で説明する。
+Paper XXIX, released on December 31, uses the arithmetic tensor curve to extend the notion of period and claims that $\gamma$ is transcendental over the field of all these periods. Its content is explained in [Periods of the arithmetic tensor curve](/periods/periods-of-the-curve/) and [Euler's constant and expansion coefficients of L-functions](/periods/euler-constant/).
 
-## 保型形式の周期との違い
+## Difference from periods of automorphic forms
 
-[相対 Langlands 双対性](/history/relative-langlands/) で扱う保型形式の周期は、保型形式を部分群の上で積分した値で、ここで扱った周期とは定義が異なる。
-
-
+The periods of automorphic forms that appear in [Relative Langlands duality](/history/relative-langlands/) are integrals of automorphic forms over subgroups. Their definition differs from that of the periods discussed here.

@@ -1,94 +1,92 @@
 ---
-title: "相対 Langlands 双対性"
+title: "Relative Langlands duality"
 ---
 
-Langlands 対応は、群 $G$ の保型形式と、双対群 $\widehat G$ への Galois 表現を対応させる。相対 Langlands 双対性は、この対応に**群が作用する空間**を加える。 $G$ の作用する空間 $M$ は保型形式の**周期**を定め、 $\widehat G$ の作用する空間 $\widehat M$ は **L 関数**を定める。Ben-Zvi、Sakellaridis、Venkatesh は、 $M$ と $\widehat M$ が双対な組をなし、周期と $L$ 関数の関係がこの双対性から生じるという予想を 2024 年に提案した [[BZSV24]](/references/#bzsv24)。
+The Langlands correspondence matches automorphic forms on a group $G$ with Galois representations into the dual group $\widehat G$. Relative Langlands duality adds **spaces on which the groups act**. A space $M$ with an action of $G$ determines a **period** of automorphic forms, and a space $\widehat M$ with an action of $\widehat G$ determines an **L-function**. In 2024 Ben-Zvi, Sakellaridis and Venkatesh proposed the conjecture that $M$ and $\widehat M$ form dual pairs and that the relations between periods and $L$-functions arise from this duality [[BZSV24]](/references/#bzsv24).
 
-精密な予想が述べられているのは、関数体の不分岐な場合と、幾何学的 Langlands 対応の場合である。数体への拡張は未解決の問題である。
+Precise conjectures have been stated for the unramified case over function fields and for the geometric Langlands correspondence. The extension to number fields is an open problem.
 
-## 出発点: 周期と $L$ 関数の特殊値
+## Starting point: periods and special values of $L$-functions
 
-**周期**とは、保型形式を部分群などの上で積分した値である。重み 2 のカスプ形式 $f$ を虚軸に沿って積分すると、 $L$ 関数の中心での値が得られる。
+A **period** is the value obtained by integrating an automorphic form over a subgroup or a similar space. Integrating a cusp form $f$ of weight 2 along the imaginary axis gives the central value of its $L$-function.
 
 $$
 \int_0^\infty f(iy)dy=\frac{1}{2\pi}L(f,1)
 $$
 
-これは $\mathrm{PGL}_2$ の保型形式を、対角行列の部分群 $A$ 上で積分したものである（Hecke の積分）。同じ種類の関係は多く知られている。
+This is the integral of an automorphic form on $\mathrm{PGL}_2$ over the subgroup $A$ of diagonal matrices (Hecke's integral). Many relations of the same kind are known.
 
-| 周期 | 対応する $L$ 関数 |
+| Period | Corresponding $L$-function |
 |---|---|
-| $A\subset\mathrm{PGL}_2$ 上の積分（Hecke） | 標準 $L$ 関数の中心での値 |
-| $\mathrm{GL}_n$ の 2 つの形式とテータ級数の積の積分（Rankin–Selberg） | 対の $L$ 関数 |
-| $\mathrm{SO}_{2n}\subset\mathrm{SO}_{2n}\times\mathrm{SO}_{2n+1}$ 上の積分（Gan–Gross–Prasad） | 絶対値の 2 乗が、テンソル積の $L$ 関数の中心での値に関係する |
+| Integral over $A\subset\mathrm{PGL}_2$ (Hecke) | Central value of the standard $L$-function |
+| Integral of the product of two forms on $\mathrm{GL}_n$ and a theta series (Rankin–Selberg) | $L$-function of pairs |
+| Integral over $\mathrm{SO}_{2n}\subset\mathrm{SO}_{2n}\times\mathrm{SO}_{2n+1}$ (Gan–Gross–Prasad) | The square of its absolute value is related to the central value of the tensor product $L$-function |
 
-どの部分群がどの $L$ 関数を与えるかは、例ごとに調べられてきた。Sakellaridis と Venkatesh は、球多様体と呼ばれる種類の空間 $X=H\backslash G$ について、周期を統一的に扱う枠組みを作った [[SakellaridisVenkatesh17]](/references/#sakellaridisvenkatesh17)。相対 Langlands 双対性は、その対応の規則を与えようとするものである。
+Which subgroup gives which $L$-function has been worked out example by example. Sakellaridis and Venkatesh built a framework that treats periods uniformly for a class of spaces $X=H\backslash G$ called spherical varieties [[SakellaridisVenkatesh17]](/references/#sakellaridisvenkatesh17). Relative Langlands duality aims to give the rule behind this matching.
 
-### Gan–Gross–Prasad 予想
+### The Gan–Gross–Prasad conjecture
 
-代表的な例で、古典群の保型形式を小さい群に制限したときの周期が 0 でないことと、 $L$ 関数の中心での値が 0 でないことを結びつける [[GGP12]](/references/#ggp12)。ユニタリ群 $\mathrm{U}_n\times\mathrm{U}_{n+1}$ の場合は、残っていた endoscopic の場合を Beuzart-Plessis、Chaudouard、Zydor が 2022 年に証明した [[BPCZ22]](/references/#bpcz22)。
+This is a representative example. It links the nonvanishing of the period obtained by restricting automorphic forms on a classical group to a smaller group with the nonvanishing of the central value of an $L$-function [[GGP12]](/references/#ggp12). For the unitary groups $\mathrm{U}_n\times\mathrm{U}_{n+1}$, Beuzart-Plessis, Chaudouard and Zydor proved the remaining endoscopic case in 2022 [[BPCZ22]](/references/#bpcz22).
 
-## 双対性の主張
+## Statement of the duality
 
-記号を次のように定める。
+We use the following notation.
 
-- $M$: $G$ が作用するシンプレクティック多様体で、モーメント写像 $M\to\mathfrak g^\ast$ をもつもの（ハミルトン空間）。多くの例では、 $G$ の作用する多様体 $X$ の余接束 $T^\ast X$ である。
-- $\widehat M$: $\widehat G$ が作用する、同じ種類の空間。
+- $M$: A symplectic variety with an action of $G$ and a moment map $M\to\mathfrak g^\ast$ (a Hamiltonian space). In many examples it is the cotangent bundle $T^\ast X$ of a variety $X$ with an action of $G$.
+- $\widehat M$: A space of the same kind with an action of $\widehat G$.
 
-対象になるのは、hyperspherical という条件を満たす空間である。[[BZSV24]](/references/#bzsv24) の提案は次のようにまとめられる。
+The spaces considered are those satisfying a condition called hyperspherical. The proposal of [[BZSV24]](/references/#bzsv24) can be summarized as follows.
 
 ```mermaid
 flowchart LR
-  M["G の空間 M"] <-->|"双対"| D["双対群の空間 M^"]
-  M --> P["周期<br/>（保型側）"]
-  D --> L["L 関数<br/>（Galois 側）"]
-  P <-->|"Langlands 対応で一致"| L
+  M["Space M for G"] <-->|"dual"| D["Space M^ for<br/>the dual group"]
+  M --> P["Period<br/>(automorphic side)"]
+  D --> L["L-function<br/>(Galois side)"]
+  P <-->|"equal under the<br/>Langlands correspondence"| L
 ```
 
-双対性なので、 $M$ と $\widehat M$ の役割を交換できる。つまり、 $\widehat G$ の側で $\widehat M$ の周期を考えると、 $M$ の定める $L$ 関数になる。このため、別々に知られていた 2 つの定理が 1 つの組になる [[BZSV24, 序論]](/references/#bzsv24)。
+Because this is a duality, $M$ and $\widehat M$ can exchange roles: the period of $\widehat M$ on the $\widehat G$ side gives the $L$-function determined by $M$. Two theorems that were known separately thus become one pair [[BZSV24, introduction]](/references/#bzsv24).
 
-| $M$ が定める周期 | $\widehat M$ が定める周期 |
+| Period determined by $M$ | Period determined by $\widehat M$ |
 |---|---|
-| Godement–Jacquet の積分 | Rankin–Selberg の積分 |
-| Whittaker 周期 | 自明な周期（群全体上の積分） |
-| Gan–Gross–Prasad の周期 | 直交群とシンプレクティック群の間のテータ対応 |
+| Godement–Jacquet integral | Rankin–Selberg integral |
+| Whittaker period | Trivial period (integral over the whole group) |
+| Gan–Gross–Prasad period | Theta correspondence between orthogonal and symplectic groups |
 
-この組では、Langlands 対応と同じく、 $G$ と $\widehat G$ のどちらも保型側に置ける。
+In these pairs, as in the Langlands correspondence, either $G$ or $\widehat G$ can be placed on the automorphic side.
 
-## 位相的場の理論としての見方
+## The viewpoint of topological field theory
 
-[幾何学的 Langlands 予想](/history/geometric/) は、4 次元のゲージ理論の双対性として説明できる [[KapustinWitten07]](/references/#kapustinwitten07)。相対 Langlands 双対性は、その理論の**境界条件の双対性**にあたる。 $M$ が保型側の理論の境界条件を、 $\widehat M$ がスペクトル側の理論の境界条件を定める [[BZSV24, §1.2–1.3]](/references/#bzsv24)。
+The [geometric Langlands conjecture](/history/geometric/) can be explained as a duality of four-dimensional gauge theories [[KapustinWitten07]](/references/#kapustinwitten07). Relative Langlands duality corresponds to a **duality of boundary conditions** for these theories. The space $M$ determines a boundary condition for the theory on the automorphic side, and $\widehat M$ one for the theory on the spectral side [[BZSV24, §1.2–1.3]](/references/#bzsv24).
 
-| 体・曲線 | Langlands 対応 | 境界条件 $M$ から定まる対象 |
+| Field or curve | Langlands correspondence | Object determined by the boundary condition $M$ |
 |---|---|---|
-| 数体、または有限体上の曲線の関数体 | 保型形式のベクトル空間 | その空間上の周期の汎関数 |
-| 局所体 $F_v$ | $G(F_v)$ の表現の圏 | $X(F_v)$ 上の関数のなす表現 |
-| 代数閉体上の曲線 | $\mathrm{Bun}_G$ 上の層の圏 | その圏の対象（周期層） |
+| A number field, or the function field of a curve over a finite field | The vector space of automorphic forms | The period functional on this space |
+| A local field $F_v$ | The category of representations of $G(F_v)$ | The representation on functions on $X(F_v)$ |
+| A curve over an algebraically closed field | The category of sheaves on $\mathrm{Bun}_G$ | An object of this category (the period sheaf) |
 
-[3d Langlands](/history/three-manifolds/) も同じ 4 次元の理論から説明されるが、主張する内容が異なる。3 次元多様体には、 $G$ の側と $\widehat G$ の側で、それぞれベクトル空間が対応する。
+[3d Langlands](/history/three-manifolds/) is explained by the same four-dimensional theories but makes a different claim. To a 3-manifold correspond two vector spaces, one on the $G$ side and one on the $\widehat G$ side.
 
-- **3d Langlands** は、この 2 つのベクトル空間が同型だと主張する。
-- **相対 Langlands 双対性** は、ベクトル空間の元についての主張である。空間 $M$ を選ぶと $G$ の側の元が、双対な $\widehat M$ を選ぶと $\widehat G$ の側の元が決まり、この 2 つが対応すると主張する。
+- **3d Langlands** claims that these two vector spaces are isomorphic.
+- **Relative Langlands duality** is a claim about elements of the vector spaces. A choice of $M$ determines an element on the $G$ side, and the dual $\widehat M$ determines an element on the $\widehat G$ side. The claim is that these two elements correspond.
 
-3 次元多様体を大域体に置き換えると、 $G$ の側のベクトル空間は保型形式の空間になり、 $M$ の決める元が周期を表す。
+If the 3-manifold is replaced by a global field, the vector space on the $G$ side becomes the space of automorphic forms, and the element determined by $M$ represents the period.
 
-## 証明の状況
+## What has been proved
 
-| 場合 | 状況 |
+| Case | Status |
 |---|---|
-| 数値の等式（関数体や数体の個別の例） | 双対な組の多くで、周期と $L$ 関数の関係が以前から証明されている |
-| strongly tempered と呼ばれる種類の球多様体の一部 | Mao、Wan、Zhang が 2025 年に双対性についての結果を発表した [[MWZ25]](/references/#mwz25) |
-| $\mathrm{Sp}_{2n}\backslash\mathrm{GL}_{2n+1}$ | Lu、Wang、Xi が、数体と関数体での数値的な証拠と、幾何的な証拠を与えた [[LuWangXi25, 要旨]](/references/#luwangxi25) |
-| 幾何の場合の一般の予想 | 主に予想の段階 [[BZSV24, §1.1.5]](/references/#bzsv24) |
-| 数体の一般の場合 | 同じ精度の予想は、まだ述べられていない [[BZSV24, 注意 14.2.5]](/references/#bzsv24) |
+| Numerical identities (individual examples over function fields and number fields) | For many dual pairs, the relation between the period and the $L$-function had been proved earlier |
+| Some of the spherical varieties called strongly tempered | Mao, Wan and Zhang published results on the duality in 2025 [[MWZ25]](/references/#mwz25) |
+| $\mathrm{Sp}_{2n}\backslash\mathrm{GL}_{2n+1}$ | Lu, Wang and Xi gave numerical evidence over number fields and function fields, and geometric evidence [[LuWangXi25, abstract]](/references/#luwangxi25) |
+| General conjecture in the geometric case | Mostly conjectural [[BZSV24, §1.1.5]](/references/#bzsv24) |
+| General case over number fields | No conjecture of the same precision has been stated yet [[BZSV24, Remark 14.2.5]](/references/#bzsv24) |
 
-[[BZSV24, 注意 14.2.5]](/references/#bzsv24) は、数体の場合について次の 2 点を述べている。1 つ目が主な困難とされる。
+[[BZSV24, Remark 14.2.5]](/references/#bzsv24) makes the following two points about number fields and describes the first as the primary difficulty.
 
-- 分岐や無限素点があると、保型表現の中から、よい公式が成り立つ標準的なベクトルを 1 つ選べない。
-- $L$ 関数の側の式は、保型表現 $\pi$ に対応する**仮説上の**大域 Langlands パラメータの、固定点についての和として書かれる。
+- In the presence of ramification or archimedean places, one cannot single out a standard vector in an automorphic representation for which a good formula holds.
+- The formula on the $L$-function side is written as a sum over the fixed points of the **hypothetical** global Langlands parameter corresponding to an automorphic representation $\pi$.
 
-## OpenAI 連作との関係
+## Relation to the OpenAI series
 
-上の 2 つ目の点とは接点がある。OpenAI 連作は、 $\mathrm{GL}_n$ のユニタリなカスプ保型表現に、大域 Langlands 群 $Z_F$ の既約ユニタリ表現が対応すると主張する [[TensorCurveVIII26, 定理 1.1]](/references/#tensorcurveviii26)。この表現が大域 Langlands パラメータの役割をもつので、数体の場合の予想を述べるための材料の 1 つになりうると考えられる。
-
-
+The second point above has a connection with the OpenAI series, which claims that unitary cuspidal automorphic representations of $\mathrm{GL}_n$ correspond to irreducible unitary representations of the global Langlands group $Z_F$ [[TensorCurveVIII26, Theorem 1.1]](/references/#tensorcurveviii26). These representations play the role of global Langlands parameters, so in our view they could become one of the ingredients for stating the conjecture over number fields.

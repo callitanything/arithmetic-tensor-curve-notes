@@ -1,87 +1,87 @@
 ---
-title: "Higgs 束と表現の拡大"
+title: "Higgs bundles and extensions of representations"
 ---
 
-[Langlands 対応](/langlands-correspondence/galois-representations/) は、既約で幾何的な Galois 表現と、数論的テンソル曲線 $\mathcal C_F$ 上の既約で代数的な同変局所系を対応させる。この対応を直和で広げても、得られるのは半単純な Galois 表現だけである。[Selmer 群のノート](/extensions-and-selmer-groups/selmer-groups/) で扱った論文 XI と XII は、独立な表現の拡大の個数を求めるが、個々の拡大が $\mathcal C_F$ 上の何に対応するかは決めない。
+The [Langlands correspondence](/langlands-correspondence/galois-representations/) matches irreducible geometric Galois representations with irreducible algebraic equivariant local systems on the arithmetic tensor curve $\mathcal C_F$. Extending it by direct sums gives only the semisimple Galois representations. Papers XI and XII, discussed in [Selmer groups and orders of zeros](/extensions-and-selmer-groups/selmer-groups/), count independent extensions of representations but do not determine what an individual extension corresponds to on $\mathcal C_F$.
 
-論文 IX は、 $\mathcal C_F$ 上の **Higgs 束**を定義し、表現の拡大にあたる情報を、行列に値をとる 1 形式（Higgs 場）として記録する。論文 XIII は、幾何的な $\ell$ 進表現の全体が、半単純でないものも含めて、この Higgs 束に対応すると主張する。この対応により、表現の拡大は 1 形式の行列で表され、次のことが分かる。
+Paper IX defines **Higgs bundles** on $\mathcal C_F$ and records the information of an extension of representations as a matrix-valued one-form, the Higgs field. Paper XIII claims that all geometric $\ell$-adic representations, including those that are not semisimple, correspond to these Higgs bundles. The correspondence describes extensions of representations by matrices of one-forms and has the following consequences.
 
-- 重みが $-2$ 以下の係数による拡大は、素点での留数で決まる。
-- 拡大は、何段でも続けて作ることができる。
-- $L$ 関数と全ての素点での情報が同じ 2 つの Galois 表現も、Higgs 場で区別できる場合がある（[例](#higgs-場から分かる情報)）。
+- Extensions by coefficients of weight at most $-2$ are determined by residues at places.
+- Extensions can be iterated any number of times.
+- Higgs fields can sometimes distinguish two Galois representations that have the same $L$-function and the same data at every place ([example](#higgs-場から分かる情報)).
 
-| Galois 表現 $M$ | $\mathcal C_F$ 上の Higgs 束 |
+| Galois representation $M$ | Higgs bundle on $\mathcal C_F$ |
 |---|---|
-| $M$ の半単純化 | 束 $\mathcal V$ |
-| 拡大の情報（行列の対角線の外の成分） | Higgs 場 $\theta$ |
-| $M$ が半単純 | $\theta=0$ |
+| The semisimplification of $M$ | The bundle $\mathcal V$ |
+| The information of the extension (the off-diagonal entries of the matrices) | The Higgs field $\theta$ |
+| $M$ is semisimple | $\theta=0$ |
 
-記号と、重みの符号の規約は [記号と用語: 表現の拡大、高さ、幾何的起源](/extensions-and-selmer-groups/notation/) による。
+The symbols and the sign convention for weights are those of [Notation and terms: extensions of representations, heights and geometric origin](/extensions-and-selmer-groups/notation/).
 
-## 例: 留数が定める拡大
+## Example: extensions determined by residues
 
-### 複素平面の場合
+### The complex plane
 
-$\mathbb C$ から原点を除いた空間の上で、多価関数 $\log z$ を考える。原点の周りを 1 周すると、 $\log z$ は $\log z+2\pi i$ になる。したがって、 $\log z$ と定数関数 1 が張る 2 次元の空間に、1 周することは行列
+Consider the multivalued function $\log z$ on $\mathbb C$ with the origin removed. After one turn around the origin, $\log z$ becomes $\log z+2\pi i$. On the two-dimensional space spanned by $\log z$ and the constant function 1, one turn therefore acts by the matrix
 
 $$
 \begin{pmatrix}1&2\pi i\\0&1\end{pmatrix}
 $$
 
-で作用する。これは、自明な 1 次元表現の、自明な 1 次元表現による、分裂しない拡大である。
+This is a nonsplit extension of the trivial one-dimensional representation by the trivial one-dimensional representation.
 
-この拡大は、1 形式 $\omega=dz/z$ から決まる。 $\omega$ の留数は、 $z=0$ で $1$、 $z=\infty$ で $-1$ である。2 つの留数の和が 0 になるのは、Riemann 球面上の有理型 1 形式に対する留数定理による。
+The extension is determined by the one-form $\omega=dz/z$. The residue of $\omega$ is $1$ at $z=0$ and $-1$ at $z=\infty$. The two residues add up to 0 by the residue theorem for meromorphic one-forms on the Riemann sphere.
 
-### 素数の冪根の場合
+### Roots of a prime
 
-$F=\mathbb Q$ とし、 $\ell$ と異なる素数 $p$ をとる。 $p$ の $\ell^m$ 乗根 $p^{1/\ell^m}$ に $G_{\mathbb Q}$ を作用させると、1 の冪根がかかる。全ての $m$ についてまとめると、 $\mathbb Q_\ell$ の $\mathbb Q_\ell(1)$ による拡大
+Let $F=\mathbb Q$ and let $p$ be a prime different from $\ell$. The group $G_{\mathbb Q}$ acts on an $\ell^m$-th root $p^{1/\ell^m}$ of $p$ by multiplying it by roots of unity. Taking all $m$ together gives an extension of $\mathbb Q_\ell$ by $\mathbb Q_\ell(1)$:
 
 $$
 g\mapsto\begin{pmatrix}\chi_\ell(g)&c(g)\\0&1\end{pmatrix}
 $$
 
-が得られる。 $\chi_\ell$ は円分指標である。 $p$ の惰性群は $p^{1/\ell^m}$ を動かすので、この拡大は分裂しない。
+Here $\chi_\ell$ is the cyclotomic character. The inertia group at $p$ moves $p^{1/\ell^m}$, so the extension does not split.
 
-$\mathcal C_{\mathbb Q}$ の側で、 $\mathbb Q_\ell(1)$ と $\mathbb Q_\ell$ に対応する $Z_{\mathbb Q}$ の表現を比べる。 $x\in\mathbb R$ は、前者に $e^x$ 倍で、後者に 1 倍で作用する。2 つの作用が異なるので、 $Z_{\mathbb Q}$ の表現としての拡大は必ず分裂し、右上の成分 $c$ にあたる情報は残らない。
+On the side of $\mathcal C_{\mathbb Q}$, compare the representations of $Z_{\mathbb Q}$ corresponding to $\mathbb Q_\ell(1)$ and $\mathbb Q_\ell$. An element $x\in\mathbb R$ acts on the first as multiplication by $e^x$ and on the second as the identity. Since the two actions differ, every extension as representations of $Z_{\mathbb Q}$ splits, and nothing remains of the upper right entry $c$.
 
-論文 IX は、 $\mathcal C_{\mathbb Q}$ 上の 1 形式 $\omega$ を、表現とは別のデータとして加える。 $p$ の閉軌道と、無限素点の固定点に印を付け、そこでの留数で $\omega$ を指定する。 $p$ の冪根の拡大に対応する $\omega$ の留数は、 $p$ で $1$、 $\infty$ で $-1$ である [[TensorCurveIX26, 例 8.4]](/references/#tensorcurveix26)。
+Paper IX adds a one-form $\omega$ on $\mathcal C_{\mathbb Q}$ as data separate from the representation. It marks the closed orbit of $p$ and the fixed point of the archimedean place, and specifies $\omega$ by its residues there. The form $\omega$ corresponding to the extension given by the roots of $p$ has residue $1$ at $p$ and $-1$ at $\infty$ [[TensorCurveIX26, Example 8.4]](/references/#tensorcurveix26).
 
-| | 複素平面 | 素数の冪根 |
+| | Complex plane | Roots of a prime |
 |---|---|---|
-| 留数が 1 の場所 | $z=0$ | 素数 $p$ |
-| 留数が $-1$ の場所 | $z=\infty$ | 無限素点 |
-| 留数が表す作用 | 原点の周りを 1 周する作用 | $p$ の惰性群の作用 |
+| Where the residue is 1 | $z=0$ | The prime $p$ |
+| Where the residue is $-1$ | $z=\infty$ | The archimedean place |
+| Action represented by the residue | One turn around the origin | The inertia group at $p$ |
 
-## 流れで動かない 1 形式
+## Stationary one-forms
 
-$U$ を、Frobenius 重みが $w$ だけの半単純な幾何的 $\ell$ 進表現とする。自明な表現の $U$ による拡大にあたるのは、 $R_F(U)$ を係数とする、流れで動かない閉じた 1 形式 $\omega$ である。有限個の有限素点の集合 $S$ を選び、 $S$ の閉軌道と、全ての無限素点の固定点に留数をもつことを許す。このような $\omega$ の空間は、重みによって次のように決まる [[TensorCurveIX26, 定理 1.1]](/references/#tensorcurveix26)。
+Let $U$ be a semisimple geometric $\ell$-adic representation whose only Frobenius weight is $w$. The counterpart of an extension of the trivial representation by $U$ is a closed one-form $\omega$ with coefficients in $R_F(U)$ that is stationary, that is, fixed by the flow. Choose a finite set $S$ of finite places, and allow residues along the closed orbits of $S$ and at the fixed points of all archimedean places. The space of such $\omega$ depends on the weight as follows [[TensorCurveIX26, Theorem 1.1]](/references/#tensorcurveix26).
 
-| 重み $w$ | $\omega$ の空間 | 例 |
+| Weight $w$ | Space of $\omega$ | Example |
 |---|---|---|
-| $w\ge0$ | 0 だけ | $U=\mathbb Q_\ell$ |
-| $w=-1$ | 流れで動かない調和 1 形式の空間 $H^1_F(R_F(U))_0$。 $S$ によらない | $U=V_\ell A$ |
-| $w\le-2$ | 留数の組の空間（ $w\le-3$ では、留数の定義を一般化する）。有限素点での留数は自由に選べる | $U=\mathbb Q_\ell(1)$ |
+| $w\ge0$ | Only 0 | $U=\mathbb Q_\ell$ |
+| $w=-1$ | The space $H^1_F(R_F(U))_0$ of stationary harmonic one-forms. It does not depend on $S$ | $U=V_\ell A$ |
+| $w\le-2$ | A space of tuples of residues (for $w\le-3$ the definition of residue is generalized). The residues at finite places can be chosen freely | $U=\mathbb Q_\ell(1)$ |
 
-$U=\mathbb Q_\ell(1)$ のときは、留数 $r_v$ に、留数定理にあたる条件
+For $U=\mathbb Q_\ell(1)$ the residues $r_v$ satisfy a condition that plays the role of the residue theorem:
 
 $$
 \sum_vd_vr_v=0
 $$
 
-が付く。 $v$ は $S$ の素点と無限素点をわたり、 $d_v$ は局所体 $F_v$ の、 $\mathbb Q_p$ または $\mathbb R$ 上の次数である。条件は 1 つなので、空間の次元は、 $S$ の素点と無限素点の個数の和から 1 を引いた数になる。この数は、Dirichlet の単数定理が与える、 $S$ 単数群の階数に等しい。Kummer 理論では、 $S$ 単数から $\mathbb Q_\ell(1)$ による拡大が得られるので、次元の計算はこれと整合する。
+Here $v$ runs over the places in $S$ and the archimedean places, and $d_v$ is the degree of the local field $F_v$ over $\mathbb Q_p$ or $\mathbb R$. This is a single condition, so the dimension of the space is the number of places in $S$ plus the number of archimedean places, minus 1. By Dirichlet's unit theorem this number is the rank of the group of $S$-units. In Kummer theory $S$-units give extensions by $\mathbb Q_\ell(1)$, and the dimension count is consistent with this.
 
-## Higgs 束の定義
+## Definition of Higgs bundles
 
-コンパクト Riemann 面 $X$ 上の Higgs 束は、正則ベクトル束 $\mathcal E$ と、正則 1 形式を成分とする行列 $\theta:\mathcal E\to\mathcal E\otimes\Omega^1_X$ の組である。Hitchin、Donaldson、Corlette、Simpson による非可換 Hodge 対応は、 $X$ の基本群の表現と、安定性などの条件を満たす Higgs 束を対応させる。
+A Higgs bundle on a compact Riemann surface $X$ is a pair consisting of a holomorphic vector bundle $\mathcal E$ and a matrix $\theta:\mathcal E\to\mathcal E\otimes\Omega^1_X$ whose entries are holomorphic one-forms. The nonabelian Hodge correspondence of Hitchin, Donaldson, Corlette and Simpson matches representations of the fundamental group of $X$ with Higgs bundles satisfying stability and other conditions.
 
-$\mathcal C_F$ 上の Higgs 束は、次の 2 つからなる [[TensorCurveIX26, §13.6]](/references/#tensorcurveix26)。
+A Higgs bundle on $\mathcal C_F$ consists of the following two pieces of data [[TensorCurveIX26, §13.6]](/references/#tensorcurveix26).
 
-- **束** $\mathcal V$: 大域 Langlands 群 $Z_F$ の有限次元表現のうち、幾何的な Galois 表現に対応する既約表現の直和から作る、 $\mathcal C_F$ 上の同変局所系
-- **Higgs 場** $\theta:\mathcal V\to\mathcal V\otimes\Xi_S$: 1 形式を成分とする行列。 $\mathcal V$ の既約成分 $V_i$ から $V_j$ への成分は、 $\mathrm{Hom}(V_i,V_j)$ を係数とする、前節の流れで動かない 1 形式である。このような 1 形式を、全ての既約な係数について集めた層を $\Xi_S$ と書く
+- **The bundle** $\mathcal V$: the equivariant local system on $\mathcal C_F$ formed from a direct sum of irreducible finite-dimensional representations of the global Langlands group $Z_F$ that correspond to geometric Galois representations.
+- **The Higgs field** $\theta:\mathcal V\to\mathcal V\otimes\Xi_S$: a matrix whose entries are one-forms. Its component from an irreducible summand $V_i$ of $\mathcal V$ to $V_j$ is a stationary one-form, as in the previous section, with coefficients in $\mathrm{Hom}(V_i,V_j)$. We write $\Xi_S$ for the sheaf that collects these one-forms for all irreducible coefficients.
 
-重み $a$ の部分から重み $b$ の部分への $\theta$ の成分は、重み $b-a$ の係数をもつ。重みが 0 以上の係数には 0 でない $\omega$ がないので、 $\theta$ は重みを必ず下げる。重みは有限個しかないので、 $\theta$ は冪零である。
+The component of $\theta$ from the part of weight $a$ to the part of weight $b$ has coefficients of weight $b-a$. Coefficients of weight at least 0 have no nonzero $\omega$, so $\theta$ strictly lowers weights. Only finitely many weights occur, so $\theta$ is nilpotent.
 
-楕円曲線 $E$ の有理点 $P$ が定める拡大では、束は $R_F(V_\ell E)$ と自明な係数の直和で、Higgs 場の 0 でない成分は 1 つだけである。
+For the extension defined by a rational point $P$ on an elliptic curve $E$, the bundle is the direct sum of $R_F(V_\ell E)$ and the trivial coefficient, and the Higgs field has only one nonzero component.
 
 $$
 \begin{pmatrix}g|_{V_\ell E}&c_P(g)\\0&1\end{pmatrix}
@@ -89,89 +89,87 @@ $$
 \theta=\begin{pmatrix}0&\omega_P\\0&0\end{pmatrix}
 $$
 
-$V_\ell E$ の重みは $-1$ なので、 $\omega_P$ は調和 1 形式である。
+Since $V_\ell E$ has weight $-1$, the form $\omega_P$ is a harmonic one-form.
 
-Riemann 面の場合とは、 $\theta=0$ の意味が異なる。Riemann 面では、基本群の既約な表現でも、ユニタリでなければ $\theta\ne0$ になる。 $\mathcal C_F$ では、 $\theta=0$ は半単純であることと同値で [[TensorCurveIX26, 定理 13.7]](/references/#tensorcurveix26)、 $\theta$ は拡大だけを記録する。
+The condition $\theta=0$ does not mean the same as on a Riemann surface. There, even an irreducible representation of the fundamental group has $\theta\ne0$ unless it is unitary. On $\mathcal C_F$, $\theta=0$ is equivalent to semisimplicity [[TensorCurveIX26, Theorem 13.7]](/references/#tensorcurveix26), and $\theta$ records only extensions.
 
-### 幾何学的 Langlands 対応での Higgs 束
+### Higgs bundles in the geometric Langlands correspondence
 
-Higgs 束は、Hitchin が 1987 年に、Riemann 面上のゲージ理論の方程式から導入した。以後、[幾何学的 Langlands 対応](/history/geometric/) とその周辺で、中心的な対象の 1 つになっている。
+Hitchin introduced Higgs bundles in 1987, starting from the equations of gauge theory on a Riemann surface. They have since become one of the central objects in the [geometric Langlands correspondence](/history/geometric/) and related areas.
 
-| 研究 | Higgs 束の役割 |
+| Work | Role of Higgs bundles |
 |---|---|
-| Beilinson と Drinfeld（1990 年代） | $G$ 束の Higgs 場から作る Hitchin のハミルトニアンを量子化し、Hecke 固有層を構成する |
-| Kapustin と Witten（2006 年）[[KapustinWitten07]](/references/#kapustinwitten07) | $G$ と $\widehat G$ の Higgs 束のモジュライ空間の間のミラー対称性として、幾何学的 Langlands 対応を説明する。同じゲージ理論を [3 次元多様体](/history/three-manifolds/) で考えると、Higgs 場は、平坦な $\widehat G_{\mathbb C}$ 接続の虚部として現れる |
-| Ngô（2008 年発表）[[Ngo10]](/references/#ngo10) | 有限体上の曲線の Higgs 束のモジュライ空間を使い、基本補題を証明する |
+| Beilinson and Drinfeld (1990s) | Quantize Hitchin's Hamiltonians, which are built from Higgs fields on $G$-bundles, to construct Hecke eigensheaves |
+| Kapustin and Witten (2006) [[KapustinWitten07]](/references/#kapustinwitten07) | Explain the geometric Langlands correspondence as mirror symmetry between the moduli spaces of Higgs bundles for $G$ and $\widehat G$. When the same gauge theory is considered on a [3-manifold](/history/three-manifolds/), the Higgs field appears as the imaginary part of a flat $\widehat G_{\mathbb C}$-connection |
+| Ngô (announced in 2008) [[Ngo10]](/references/#ngo10) | Proves the fundamental lemma using moduli spaces of Higgs bundles on curves over finite fields |
 
-論文 IX の Higgs 束は、名前と形を、非可換 Hodge 対応から受け継いでいる。幾何学的 Langlands 対応とは、使い方が異なる。
+The Higgs bundles of Paper IX take their name and form from the nonabelian Hodge correspondence. They are used differently from those in the geometric Langlands correspondence.
 
-| | 幾何学的 Langlands 対応 | $\mathcal C_F$ |
+| | Geometric Langlands correspondence | $\mathcal C_F$ |
 |---|---|---|
-| 考える対象 | Higgs 束のモジュライ空間 | 個々の Higgs 束と、その圏 |
-| $\theta$ の固有値 | Hitchin 写像で、モジュライ空間の座標になる | $\theta$ が冪零なので、全て 0 |
-| $\theta$ が表す情報 | $\mathrm{Bun}_G$ の余接方向 | 表現の拡大 |
+| Object of study | The moduli space of Higgs bundles | Individual Higgs bundles and the category they form |
+| Eigenvalues of $\theta$ | Give coordinates on the moduli space through the Hitchin map | All 0, since $\theta$ is nilpotent |
+| Information carried by $\theta$ | Cotangent directions of $\mathrm{Bun}_G$ | Extensions of representations |
 
-## 逐次拡大と平坦な接続
+## Iterated extensions and flat connections
 
-### カップ積による障害
+### The cup product as an obstruction
 
-3 つの係数を $V_0$、 $V_1$、 $V_2$ とし、 $V_0$ の $V_1$ による拡大 $\omega_1$ と、 $V_1$ の $V_2$ による拡大 $\omega_2$ を考える。この 2 つを続けて、1 つの 3 段の拡大にできるかを問う。
+Take three coefficients $V_0$, $V_1$ and $V_2$, an extension $\omega_1$ of $V_0$ by $V_1$, and an extension $\omega_2$ of $V_1$ by $V_2$. The question is whether the two can be combined into a single three-step extension.
 
-1 形式の行列 $\alpha$ から接続 $d+\alpha$ を作ると、平坦である条件は $d\alpha+\alpha^2=0$ である。 $\alpha$ の成分に $\omega_1$ と $\omega_2$ だけを置くと、 $\alpha^2$ にカップ積 $\omega_2\smile\omega_1$ が現れる。この積を打ち消すには、 $d\beta=-\omega_2\smile\omega_1$ を満たす 1 形式 $\beta$ を、 $\alpha$ の残りの成分に置く。コンパクト Riemann 面では、積が $H^2$ で 0 でなければ、そのような $\beta$ はない。点を 1 つ以上除くと、 $H^2=0$ になるので、 $\beta$ は必ずある。
+A matrix $\alpha$ of one-forms gives a connection $d+\alpha$, which is flat when $d\alpha+\alpha^2=0$. If the only nonzero entries of $\alpha$ are $\omega_1$ and $\omega_2$, then the cup product $\omega_2\smile\omega_1$ appears in $\alpha^2$. To cancel it, one puts in the remaining entry of $\alpha$ a one-form $\beta$ with $d\beta=-\omega_2\smile\omega_1$. On a compact Riemann surface no such $\beta$ exists if the product is nonzero in $H^2$. After one or more points are removed, $H^2=0$ and $\beta$ always exists.
 
-$\mathcal C_F$ でも、調和 1 形式どうしのカップ積は 0 になるとは限らない。論文 IX は、 $\mathbb Q(i)$ 上の楕円曲線 $y^2=x^3-25x$ から、積が 0 でない 2 つの調和 1 形式の例を作る [[TensorCurveIX26, 例 11.5]](/references/#tensorcurveix26)。
+On $\mathcal C_F$ too, the cup product of two harmonic one-forms need not vanish. From the elliptic curve $y^2=x^3-25x$ over $\mathbb Q(i)$, Paper IX constructs an example of two harmonic one-forms whose product is nonzero [[TensorCurveIX26, Example 11.5]](/references/#tensorcurveix26).
 
-### 無限素点での補正
+### Correction at the archimedean places
 
-$\mathcal C_F$ では、無限素点の固定点での留数が、Riemann 面から除いた点の役割をする。2 次の形式 $\eta$ に対し、無限素点に定数の留数を置いて、 $dh(\eta)=\eta$ を満たす 1 形式 $h(\eta)$ を作ることができる。Higgs 場 $\theta$ を表す閉じた 1 形式の行列を $a$ とすると、
+On $\mathcal C_F$, residues at the fixed points of the archimedean places play the role of the points removed from a Riemann surface. For a form $\eta$ of degree 2, one can place constant residues at the archimedean places to construct a one-form $h(\eta)$ with $dh(\eta)=\eta$. Let $a$ be the matrix of closed one-forms representing the Higgs field $\theta$. Then
 
 $$
 d+a-h(a^2)
 $$
 
-は平坦な接続になる。補正は 1 回で終わり、有限素点での留数は変わらない。
+is a flat connection. A single correction suffices, and the residues at finite places do not change.
 
-この接続を、有限素点と無限素点で留数をもつことから、**対数的接続**という。Higgs 束に対数的接続を対応させる関手は、テンソル積を保つ圏同値である [[TensorCurveIX26, 定理 1.2、定理 13.7]](/references/#tensorcurveix26)。どの Higgs 場からも平坦な接続が得られるので、拡大を何段続けても障害は生じない。
+Because this connection has residues at finite and archimedean places, it is called a **logarithmic connection**. The functor that sends a Higgs bundle to its logarithmic connection is an equivalence of categories preserving tensor products [[TensorCurveIX26, Theorem 1.2 and Theorem 13.7]](/references/#tensorcurveix26). Every Higgs field gives a flat connection, so extensions can be iterated any number of times without obstruction.
 
-論文 IX は、1 形式とカップ積を、 $\mathcal C_F$ の調和形式と、印を付けた軌道のデータから作った複体で計算する。この複体が、 $\mathcal C_F$ から軌道を除いた空間の層コホモロジーを与えることは、主張していない。
+Paper IX computes one-forms and cup products in a complex built from the harmonic forms on $\mathcal C_F$ and data on the marked orbits. It does not claim that this complex gives the sheaf cohomology of the space obtained by removing the orbits from $\mathcal C_F$.
 
-## Galois 表現との対応
+## Correspondence with Galois representations
 
-論文 XIII の主定理は、次の圏同値である [[TensorCurveXIII26, 定理 1.2、系 83.3]](/references/#tensorcurvexiii26)。ここでは、埋め込み $\overline{\mathbb Q}_\ell\hookrightarrow\mathbb C$ を 1 つ選び、幾何的な $\ell$ 進表現の圏の係数を $\mathbb C$ に広げる。
+The main theorem of Paper XIII is the following equivalence of categories [[TensorCurveXIII26, Theorem 1.2 and Corollary 83.3]](/references/#tensorcurvexiii26). Here one chooses an embedding $\overline{\mathbb Q}_\ell\hookrightarrow\mathbb C$ and extends the coefficients of the category of geometric $\ell$-adic representations to $\mathbb C$.
 
 ```mermaid
 flowchart LR
-  G["幾何的な ℓ 進表現<br/>（係数を複素数に広げる）"] <-->|"XIII"| C["数論的テンソル曲線上の<br/>対数的接続"]
-  C <-->|"IX"| H["数論的テンソル曲線上の<br/>Higgs 束"]
+  G["Geometric ℓ-adic representations<br/>(coefficients extended to<br/>the complex numbers)"] <-->|"XIII"| C["Logarithmic connections on<br/>the arithmetic tensor curve"]
+  C <-->|"IX"| H["Higgs bundles on<br/>the arithmetic tensor curve"]
 ```
 
-圏同値は、テンソル積、重み、体の拡大による制限と誘導を保つ。有限素点 $v$ では、 $M$ の局所モノドロミーが、 $\mathcal V$ のモノドロミーと、 $\theta$ の $v$ での留数が定める作用の和になる。
+The equivalence preserves tensor products, weights, and restriction and induction for extensions of fields. At a finite place $v$, the local monodromy of $M$ is the sum of the monodromy of $\mathcal V$ and the action determined by the residue of $\theta$ at $v$.
 
-### 証明の方法
+### Method of proof
 
-| 段階 | 内容 |
+| Step | Content |
 |---|---|
-| 1. 重み | 幾何的な Galois 表現が、2 つの既約な表現の分裂しない拡大であるとき、部分表現の重みは、商の重みより必ず小さい（定理 2.5）。 $\theta$ が重みを下げることに対応する |
-| 2. 1 段の拡大 | 重み $-2$ 以下の係数では、有限素点での留数が一致するように、Galois 表現の側と $\mathcal C_F$ の側の拡大の空間を対応させる。重み $-1$ の係数では、論文 XI と XII により2 つの空間の次元が等しいので、線形同型を 1 つ選ぶ |
-| 3. 逐次拡大 | Galois 表現の側でも、拡大を続けることに障害がない（系 5.2）。そのため、1 段の拡大の対応を、圏同値に延長できる。延長は一意ではない |
+| 1. Weights | If a geometric Galois representation is a nonsplit extension of two irreducible representations, the weight of the subrepresentation is always smaller than that of the quotient (Theorem 2.5). This corresponds to the fact that $\theta$ lowers weights |
+| 2. One-step extensions | For coefficients of weight at most $-2$, the spaces of extensions on the Galois side and on the $\mathcal C_F$ side are matched so that the residues at finite places agree. For coefficients of weight $-1$, the two spaces have the same dimension by Papers XI and XII, and one chooses a linear isomorphism |
+| 3. Iterated extensions | On the Galois side too, there is no obstruction to iterating extensions (Corollary 5.2). The correspondence for one-step extensions can therefore be extended to an equivalence of categories, though not uniquely |
 
-段階 1 から、重みの等しい既約な Galois 表現どうしの拡大は、拡大も幾何的であれば、必ず分裂することも分かる。段階 3 の系 5.2 は、幾何的な Galois 表現の圏のコホモロジー次元が 1 であるという、Fontaine の予想にあたる。
+Step 1 also shows that an extension between irreducible Galois representations of equal weight splits whenever the extension is itself geometric. Corollary 5.2 in step 3 amounts to Fontaine's conjecture that the category of geometric Galois representations has cohomological dimension 1.
 
-### 選択の自由度
+### Freedom of choice
 
-この圏同値は標準的ではない。とくに重み $-1$ では、次元だけを根拠に線形同型を選んでいる。全ての調和 1 形式を 2 倍するように選び直しても、有限素点での局所的な作用は変わらない [[TensorCurveXIII26, §1.5]](/references/#tensorcurvexiii26)。このため、有理点 $P$ に対応する $\omega_P$ の長さは、圏同値だけからは決まらない。論文 XIV は、Néron–Tate の高さを使って、この長さを決める（[有理点の高さと調和形式](/heights-and-special-values/heights/)）。さらに、1 段の拡大の対応と、有限素点での局所的な作用を全て固定しても、3 段以上の拡大の対応には選択の余地が残る [[TensorCurveXIII26, 定理 85.2]](/references/#tensorcurvexiii26)。
+This equivalence is not canonical. In weight $-1$ in particular, the linear isomorphism is chosen on the basis of dimensions alone. Even if it is changed so that all harmonic one-forms are multiplied by 2, the local actions at finite places stay the same [[TensorCurveXIII26, §1.5]](/references/#tensorcurvexiii26). The equivalence alone therefore does not determine the length of the form $\omega_P$ corresponding to a rational point $P$. Paper XIV fixes this length by means of the Néron–Tate height ([Heights of rational points and harmonic forms](/heights-and-special-values/heights/)). Even when the correspondence for one-step extensions and all local actions at finite places are fixed, choices remain for extensions with three or more steps [[TensorCurveXIII26, Theorem 85.2]](/references/#tensorcurvexiii26).
 
-## Higgs 場から分かる情報
+## What the Higgs field detects
 
-素点ごとの情報だけでは、拡大を区別できない場合がある。 $F=\mathbb Q$ とし、 $\mathbb Q_\ell^2$ の $\mathbb Q_\ell(1)$ による 2 つの拡大 $M_1$ と $M_2$ を、2 つの数の冪根から作る。素数 $p$ での留数は、2 つの数が $p$ で割り切れる回数を並べた行ベクトルである。
+Data at individual places do not always distinguish extensions. Let $F=\mathbb Q$, and construct two extensions $M_1$ and $M_2$ of $\mathbb Q_\ell^2$ by $\mathbb Q_\ell(1)$, each from the roots of two numbers. The residue at a prime $p$ is the row vector listing how many times $p$ divides each of the two numbers.
 
-| | 冪根をとる 2 つの数 | 3 での留数 | 5 での留数 | $\dim M^{G_{\mathbb Q}}$ | $\dim H^1_f(\mathbb Q,M)$ |
+| | The two numbers whose roots are taken | Residue at 3 | Residue at 5 | $\dim M^{G_{\mathbb Q}}$ | $\dim H^1_f(\mathbb Q,M)$ |
 |---|---|---|---|---|---|
-| $M_1$ | $15$ と $1$ | $(1,0)$ | $(1,0)$ | 1 | 1 |
-| $M_2$ | $3$ と $5$ | $(1,0)$ | $(0,1)$ | 0 | 0 |
+| $M_1$ | $15$ and $1$ | $(1,0)$ | $(1,0)$ | 1 | 1 |
+| $M_2$ | $3$ and $5$ | $(1,0)$ | $(0,1)$ | 0 | 0 |
 
-3 でも 5 でも、留数は 0 でない 1 つの行ベクトルである。基底を素点ごとに取り替えれば、 $(0,1)$ は $(1,0)$ に移るので、どの素点でも、 $M_1$ と $M_2$ が定める Weil–Deligne 表現は同型になる。 $L$ 関数も一致し、 $L(M^!,s)$ の $s=0$ での位数は、どちらも 0 である。位数の公式（[一般の重みの場合](/extensions-and-selmer-groups/selmer-groups/#一般の重みの場合)）が与えるのは 2 つの次元の差だけなので、 $1-1$ と $0-0$ は区別できない。
+At 3 and at 5 alike, the residue is a single nonzero row vector. A change of basis made separately at each place takes $(0,1)$ to $(1,0)$, so at every place the Weil–Deligne representations defined by $M_1$ and $M_2$ are isomorphic. Their $L$-functions also agree, and the order of $L(M^!,s)$ at $s=0$ is 0 in both cases. The formula for the order ([General weights](/extensions-and-selmer-groups/selmer-groups/#一般の重みの場合)) gives only the difference of the two dimensions, so it cannot distinguish $1-1$ from $0-0$.
 
-Higgs 場は、全ての素点での留数を、1 つの束 $\mathcal V$ に作用する行列として記録する。同じ基底で 3 と 5 の留数を比べられるので、2 つの行ベクトルが平行かどうかが分かる。 $M_1$ では平行で、 $M_2$ では平行でない。2 つの次元は、どちらも、3 と 5 での留数を縦に並べた行列の階数を 2 から引いた数になる [[TensorCurveXIII26, 命題 8.1]](/references/#tensorcurvexiii26)。
-
-
+The Higgs field records the residues at all places as matrices acting on a single bundle $\mathcal V$. The residues at 3 and 5 can then be compared in the same basis, which shows whether the two row vectors are parallel. They are parallel for $M_1$ and not for $M_2$. Each of the two dimensions equals 2 minus the rank of the matrix whose rows are the residues at 3 and 5 [[TensorCurveXIII26, Proposition 8.1]](/references/#tensorcurvexiii26).

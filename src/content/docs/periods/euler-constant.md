@@ -1,98 +1,96 @@
 ---
-title: "Euler 定数と L 関数の展開係数"
+title: "Euler's constant and expansion coefficients of L-functions"
 ---
 
-$L$ 関数の整数点での主要項は、多くの場合に周期で表せると予想されてきた。論文 XXIX は、主要項の次に来る係数を調べ、それらが周期の体にどれだけ新しい数を付け加えるかを決める。 $\zeta$ 関数の $s=1$ での展開に現れる Euler 定数 $\gamma$ は、その最も簡単な例である。
+In many cases the leading terms of $L$-functions at integers have been expected to be expressible in terms of periods. Paper XXIX studies the coefficients that come after the leading term and determines how many new numbers they add to the field of periods. Euler's constant $\gamma$, which appears in the expansion of the $\zeta$ function at $s=1$, is the simplest example.
 
-## 主張と以前の結果
+## The claim and earlier results
 
-$M$ を、圏 $\mathcal M(\mathbb Q)$ の全ての対象の周期が、 $\overline{\mathbb Q}$ 上で生成する体とする（[数論的テンソル曲線の周期](/periods/periods-of-the-curve/)）。論文 XXIX の系 131.2 から、次が従う [[TensorCurveXXIX26]](/references/#tensorcurvexxix26)。
+Let $M$ be the field generated over $\overline{\mathbb Q}$ by the periods of all objects of the category $\mathcal M(\mathbb Q)$ ([Periods of the arithmetic tensor curve](/periods/periods-of-the-curve/)). Corollary 131.2 of Paper XXIX implies the following [[TensorCurveXXIX26]](/references/#tensorcurvexxix26).
 
 $$
-\gamma\ \text{と}\ \log(2\pi)\ \text{は、}M\ \text{上代数的に独立である。}
+\gamma\ \text{and}\ \log(2\pi)\ \text{are algebraically independent over }M\ \text{}
 $$
 
-$M$ は Kontsevich–Zagier の周期を全て含むので、 $\gamma$ は周期でない。特に、 $\gamma$ は超越数である。 $\log2$ は $M$ に入るので、 $\log(2\pi)$ を $\log\pi$ に替えても同じことがいえる。
+Since $M$ contains all Kontsevich–Zagier periods, $\gamma$ is not a period. In particular, $\gamma$ is transcendental. Since $\log2$ belongs to $M$, the same holds with $\log\pi$ in place of $\log(2\pi)$.
 
-| 時期・著者 | $\gamma$ についての結果と予想 |
+| Date, authors | Results and conjectures on $\gamma$ |
 |---|---|
-| Kontsevich と Zagier（2001 年） | 周期でないと予想した [[KontsevichZagier01, §1.1]](/references/#kontsevichzagier01) |
-| Belkale と Brosnan | 指数周期（指数関数を掛けた積分で書ける数）であることを示した |
-| Fresán と Jossen | 指数周期についての予想を仮定して、周期の体の上で超越的であることを導いた |
-| 論文 XXIX（2026 年） | 予想を仮定せずに、 $M$ 上で超越的であると主張する |
+| Kontsevich and Zagier (2001) | Conjectured that it is not a period [[KontsevichZagier01, §1.1]](/references/#kontsevichzagier01) |
+| Belkale and Brosnan | Showed that it is an exponential period (a number that can be written as an integral involving an exponential function) |
+| Fresán and Jossen | Assuming a conjecture on exponential periods, deduced that it is transcendental over the field of periods |
+| Paper XXIX (2026) | Claims, without assuming a conjecture, that it is transcendental over $M$ |
 
-Belkale と Brosnan、Fresán と Jossen の結果は、論文 XXIX の序論による。2025 年以前は、 $\gamma$ が無理数であることも証明されていなかった [[Lagarias13]](/references/#lagarias13)。
+The results of Belkale and Brosnan and of Fresán and Jossen are as described in the introduction of Paper XXIX. Before 2026 it had not even been proved that $\gamma$ is irrational [[Lagarias13]](/references/#lagarias13).
 
-## 展開係数の定義
+## Definition of the expansion coefficients
 
-圏 $\mathcal M(\mathbb Q)$ の係数を $\overline{\mathbb Q}$ に広げ、1 つの重みだけをもつ既約な対象 $U$ を考える。 $L(U,z)$ は、有限素点だけの Euler 積で定め、幾何的 Frobenius を使う。 $L(U,z)$ を $z=0$ で展開し、主要項 $az^m$ で割って対数をとる。
+Extend the coefficients of the category $\mathcal M(\mathbb Q)$ to $\overline{\mathbb Q}$, and let $U$ be an irreducible object, which has a single weight. Define $L(U,z)$ by the Euler product over finite places only, using the geometric Frobenius. Expand $L(U,z)$ at $z=0$, divide by the leading term $az^m$ and take the logarithm.
 
 $$
 \log\frac{L(U,z)}{az^m}=J_{U,1}z+J_{U,2}z^2+\cdots
 $$
 
-$J_{U,d}$ が、ここで調べる係数である。1 次の係数 $J_{U,1}$ は、 $L(U,0)\ne0$ なら $L'(U,0)/L(U,0)$ に等しい。
+The coefficients studied here are the $J_{U,d}$. If $L(U,0)\ne0$, the first coefficient $J_{U,1}$ equals $L'(U,0)/L(U,0)$.
 
 | $U$ | $L(U,z)$ | $J_{U,1}$ |
 |---|---|---|
 | $\mathbb Q$ | $\zeta(z)$ | $\log(2\pi)$ |
 | $\mathbb Q(1)$ | $\zeta(1+z)$ | $\gamma$ |
-| 楕円曲線 $E$ の $H_1$ | $L(E,1+z)$ | $\gamma+\log(2\pi)-\frac12\log N$ （ $N$ は $E$ の導手） |
+| $H_1$ of an elliptic curve $E$ | $L(E,1+z)$ | $\gamma+\log(2\pi)-\frac12\log N$ ($N$ is the conductor of $E$) |
 
-Euler 因子を有限個除いても、 $J_{U,d}$ は $M$ の元だけ変わる。例えば $\zeta$ から素数 3 の因子を除くと、1 次の係数は $\gamma$ から $\gamma+\frac12\log3$ に変わる。 $\log3$ は周期である。
+Removing finitely many Euler factors changes $J_{U,d}$ only by an element of $M$. For example, removing the factor at the prime 3 from $\zeta$ changes the first coefficient from $\gamma$ to $\gamma+\frac12\log3$, and $\log3$ is a period.
 
-## 関数等式から生じる関係
+## Relations from the functional equation
 
-係数の間には、関数等式から生じる関係がある。 $L(U,z)$ の関数等式は、 $U$ を $U^!=U^\vee(1)$ に、 $z$ を $-z$ に移す。導手の冪とガンマ因子を掛けて完備化した関数についても、主要項で割って対数をとり、 $z^d$ の係数を $\widehat J_{U,d}$ と書く。関数等式から
+The functional equation gives relations between the coefficients. For $L(U,z)$ it takes $U$ to $U^!=U^\vee(1)$ and $z$ to $-z$. Complete the function by multiplying it by a power of the conductor and gamma factors, again divide by the leading term and take the logarithm, and write $\widehat J_{U,d}$ for the coefficient of $z^d$. The functional equation gives
 
 $$
 \widehat J_{U^!,d}=(-1)^d\widehat J_{U,d}
 $$
 
-である。完備化で掛けた因子の展開係数を計算すると、 $d\ge2$ では、 $\zeta(d)$ の有理数倍などの $M$ の元だけが加わる。 $d=1$ では、次の関係が得られる [[TensorCurveXXIX26, 補題 131.3]](/references/#tensorcurvexxix26)。
+Computing the expansion coefficients of the factors used in the completion shows that for $d\ge2$ they add only elements of $M$, such as rational multiples of $\zeta(d)$. For $d=1$ one obtains the following relation [[TensorCurveXXIX26, Lemma 131.3]](/references/#tensorcurvexxix26).
 
 $$
-J_{U,1}=\widehat J_{U,1}+\frac{\dim U}2\left(\gamma+\log(2\pi)\right)+(M\ \text{の元})
+J_{U,1}=\widehat J_{U,1}+\frac{\dim U}2\left(\gamma+\log(2\pi)\right)+(\text{element of }M\ )
 $$
 
-$U$ と $U^!$ の式を足すと、 $\widehat J$ の項が打ち消し合い、 $J_{U,1}+J_{U^!,1}$ は $\dim U\cdot(\gamma+\log(2\pi))$ と $M$ の元の和になる。 $\mathbb Q$ と $\mathbb Q(1)$ の場合は、表の $\log(2\pi)$ と $\gamma$ の和である。
+When the equations for $U$ and $U^!$ are added, the $\widehat J$ terms cancel, and $J_{U,1}+J_{U^!,1}$ is the sum of $\dim U\cdot(\gamma+\log(2\pi))$ and an element of $M$. For $\mathbb Q$ and $\mathbb Q(1)$ it is the sum of the entries $\log(2\pi)$ and $\gamma$ in the table.
 
-楕円曲線の $H_1$ では、 $U$ と $U^!$ が同型なので、関数等式から $\widehat J_{U,1}=-\widehat J_{U,1}$、つまり $\widehat J_{U,1}=0$ である。このため、表の値は関数等式だけから決まる。 $y^2=x^3-x$ では $N=32$ なので
+For $H_1$ of an elliptic curve, $U$ and $U^!$ are isomorphic, so the functional equation gives $\widehat J_{U,1}=-\widehat J_{U,1}$, that is, $\widehat J_{U,1}=0$. The value in the table is therefore determined by the functional equation alone. For $y^2=x^3-x$ we have $N=32$, and
 
 $$
 \frac{L'(E,1)}{L(E,1)}=\gamma+\log(2\pi)-\frac12\log32=0.68222\ldots
 $$
 
-となる。 $L(E,1)$ は周期の有理数倍である。論文 XXIX によれば、1 階微分 $L'(E,1)$ は $M$ 上で超越的になる。
+Here $L(E,1)$ is a rational multiple of a period. According to Paper XXIX, the first derivative $L'(E,1)$ is transcendental over $M$.
 
-## 主定理
+## The main theorem
 
-系 131.2 は、関数等式から生じる関係のほかに、係数の間の代数的な関係がないことを述べる。各 $d$ について、 $U\not\simeq U^!$ である組 $\lbrace U,U^!\rbrace$ からは一方だけをとる。 $U\simeq U^!$ である $U$ は、 $d$ が偶数のときだけとる。このようにとった全ての $J_{U,d}$ と、 $\gamma+\log(2\pi)$ を合わせた数は、 $M$ 上代数的に独立である。
+Corollary 131.2 states that there are no algebraic relations between the coefficients beyond those arising from the functional equation. For each $d$, take only one member of each pair $\lbrace U,U^!\rbrace$ with $U\not\simeq U^!$. Take the $U$ with $U\simeq U^!$ only when $d$ is even. All the $J_{U,d}$ chosen in this way, together with $\gamma+\log(2\pi)$, are algebraically independent over $M$.
 
-組 $\lbrace\mathbb Q,\mathbb Q(1)\rbrace$ から $\mathbb Q(1)$ をとると、 $\gamma$ と $\gamma+\log(2\pi)$ の独立性が得られる。これは初めの主張と同じである。高次の係数も含めると、 $\log(z\zeta(1+z))$ の 1 次以上の展開係数の全体が、 $M$ 上代数的に独立になる。
+Taking $\mathbb Q(1)$ from the pair $\lbrace\mathbb Q,\mathbb Q(1)\rbrace$ gives the independence of $\gamma$ and $\gamma+\log(2\pi)$, which is the same as the claim at the beginning. With the higher coefficients included, all the expansion coefficients of $\log(z\zeta(1+z))$ of degree 1 and higher are algebraically independent over $M$.
 
-## 証明の考え方
+## Idea of the proof
 
-論文は、 $E:y^2=x^3-x$ の場合で方法を説明している。 $R=L'(E,1)/L(E,1)$ が $M$ 上代数的であると仮定すると、有限個の対象の周期を成分とする比較行列 $P_\infty$ と、多項式 $C_j$ によって
+The paper explains the method in the case $E:y^2=x^3-x$. Suppose that $R=L'(E,1)/L(E,1)$ is algebraic over $M$. Then, with a comparison matrix $P_\infty$ whose entries are periods of finitely many objects and with polynomials $C_j$, one can write
 
 $$
 \sum_{j=0}^nC_j(P_\infty)R^j=0,\qquad C_n(P_\infty)\ne0
 $$
 
-と書ける。左辺の最高次の項 $C_n(P_\infty)R^n$ だけを取り出せれば、 $C_n(P_\infty)\ne0$ と矛盾する。しかし、左辺は 1 つの複素数なので、和が 0 であっても各項が 0 とは限らない。
+If the highest term $C_n(P_\infty)R^n$ could be isolated, this would contradict $C_n(P_\infty)\ne0$. But the left-hand side is a single complex number, and the vanishing of the sum does not imply that each term vanishes.
 
-### 最高次の項を分離する方法
+### Isolating the highest term
 
-左辺の各項を、 $\mathcal C_F$ 上の道に置いた点の関数で表す。 $R$ の因子 1 個が 2 個の点を使うように表せるので、 $2n$ 個の点を使うのは、最高次の項だけである。点の個数が違う項は、差をとる操作で分けられる。例えば、2 変数の関数 $f(x_1)+g(x_2)+h(x_1,x_2)$ で、 $x_1$ の 2 つの値での差をとり、さらに $x_2$ の 2 つの値での差をとると、 $f$ と $g$ は消え、 $h$ から来る項だけが残る。
+Each term on the left-hand side is expressed as a function of points placed on paths on $\mathcal C_F$. One can arrange that each factor $R$ uses two points, so only the highest term uses $2n$ points. Terms with different numbers of points can be separated by taking differences. For example, take a function $f(x_1)+g(x_2)+h(x_1,x_2)$ of two variables, form the difference between two values of $x_1$, and then the difference between two values of $x_2$. Then $f$ and $g$ disappear and only the term coming from $h$ remains.
 
-### 1 つの数値の等式から恒等式を導く
+### From one numerical equality to an identity
 
-左辺が 0 であることは、実際の比較行列 $P_\infty$ の 1 点での等式にすぎず、点を動かして差をとった量が 0 であることは、すぐには分からない。論文 XXIX は、点の関数が満たす方程式を、整数を成分とする行列で表し、大きな素数を法とした階数を、標数 0 での階数と比べる。整数行列の階数は、素数を法として増えることはない。最高次の項が恒等的に 0 でなければ、この事実と矛盾する [[TensorCurveXXIX26, 定理 144.1]](/references/#tensorcurvexxix26)。一方、最高次の項は、 $C_n(P_\infty)$ の 0 でない定数倍になるので、 $C_n(P_\infty)\ne0$ に反する。
+The vanishing of the left-hand side is an equality at a single point, the actual comparison matrix $P_\infty$. It does not immediately imply that the quantities obtained by moving the points and taking differences are 0. Paper XXIX expresses the equations satisfied by the functions of points as matrices with integer entries and compares their ranks modulo large primes with their ranks in characteristic 0. The rank of an integer matrix never increases on reduction modulo a prime. If the highest term were not identically 0, this fact would be contradicted [[TensorCurveXXIX26, Theorem 144.1]](/references/#tensorcurvexxix26). On the other hand, the highest term is a nonzero constant multiple of $C_n(P_\infty)$, which contradicts $C_n(P_\infty)\ne0$.
 
-$E$ を使った計算で分かるのは、和 $\gamma+\log(2\pi)$ の超越性である。 $\gamma$ と $\log(2\pi)$ を分けるには、 $U$ と $U^!$ が同型でない $\mathbb Q(1)$ を使う。
+The computation with $E$ shows only the transcendence of the sum $\gamma+\log(2\pi)$. To separate $\gamma$ from $\log(2\pi)$, one uses $\mathbb Q(1)$, for which $U$ and $U^!$ are not isomorphic.
 
-## 残る課題
+## Remaining problems
 
-主張は、主要項で割った後の係数についてのもので、主要項そのものは別に扱う（[L 関数の主要項と行列式](/heights-and-special-values/special-values/)）。また、 $\gamma$ が指数周期の体の中でどのような関係を満たすかは、この定理の対象ではない。
-
-
+The claim concerns the coefficients after division by the leading term. The leading term itself is treated separately ([Leading terms of L-functions and determinants](/heights-and-special-values/special-values/)). The theorem also does not address what relations $\gamma$ satisfies within the field of exponential periods.

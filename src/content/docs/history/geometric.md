@@ -1,136 +1,130 @@
 ---
-title: "幾何学的 Langlands 予想の歴史"
+title: "History of the geometric Langlands conjecture"
 ---
 
-幾何学的 Langlands 対応は、関数体の Langlands 対応の保型形式を層に置き換え、任意の体上の曲線で考えるものである。2024 年に、Gaitsgory と Raskin を中心とする 9 人のグループが、標数 0 の体上の不分岐な場合の圏同値を証明したと発表した。
+The geometric Langlands correspondence replaces the automorphic forms in the Langlands correspondence for function fields by sheaves, and considers curves over arbitrary fields. In 2024 a group of nine people led by Gaitsgory and Raskin announced a proof of the equivalence of categories in the unramified case over fields of characteristic 0.
 
-$\mathrm{Bun}_G$、Hecke modification、Hecke 固有層は [束のモジュライと Hecke modification](/background/bundles-and-hecke/) で説明する。概説には [[BenZvi26]](/references/#benzvi26) がある。
+For $\mathrm{Bun}_G$, Hecke modifications and Hecke eigensheaves see [Moduli of bundles and Hecke modifications](/background/bundles-and-hecke/). [[BenZvi26]](/references/#benzvi26) is a survey.
 
+## Construction of Hecke eigensheaves (1983–2004)
 
+In 1983 Drinfeld started from an irreducible two-dimensional $\ell$-adic local system $\sigma$ on a curve over a finite field and constructed a sheaf on the moduli of rank 2 bundles [[Drinfeld83]](/references/#drinfeld83). Its trace of Frobenius is the automorphic form corresponding to $\sigma$. This was the beginning of the method of constructing a sheaf instead of a function and deducing automorphy from properties of the sheaf.
 
-## Hecke 固有層の構成（1983–2004 年）
+In rank 1 there is Deligne's geometric class field theory. Laumon used the $\ell$-adic Fourier transform to propose a candidate for the construction in general rank. Frenkel, Gaitsgory and Vilonen reduced the conditions for the construction to work to a vanishing statement [[FGV02]](/references/#fgv02), which Gaitsgory proved [[Gaitsgory04]](/references/#gaitsgory04). This gave Hecke eigensheaves for irreducible local systems for $\mathrm{GL}_n$.
 
-Drinfeld は 1983 年に、有限体上の曲線の 2 次元既約 $\ell$ 進局所系 $\sigma$ から、階数 2 の束のモジュライ上の層を構成した [[Drinfeld83]](/references/#drinfeld83)。Frobenius の跡をとると、 $\sigma$ に対応する保型形式になる。関数を直接作る代わりに層を作り、層の性質から保型性を示すという方法は、ここで始まった。
+## Extension to curves over the complex numbers (Beilinson and Drinfeld)
 
-階数 1 の場合は、Deligne による幾何的類体論がある。Laumon は、 $\ell$ 進 Fourier 変換を使い、一般の階数の構成の候補を示した。Frenkel、Gaitsgory、Vilonen は、構成が成り立つための条件をある消滅の主張に帰着し [[FGV02]](/references/#fgv02)、Gaitsgory がそれを証明した [[Gaitsgory04]](/references/#gaitsgory04)。これで、 $\mathrm{GL}_n$ の既約な局所系に対する Hecke 固有層が得られた。
+In the 1990s Beilinson and Drinfeld carried out the construction for an arbitrary semisimple group $G$, using curves over the complex numbers and $D$-modules (in the unpublished manuscript "Quantization of Hitchin's integrable system and Hecke eigensheaves").
 
-## 複素数体上の曲線への拡張（Beilinson と Drinfeld）
+- Quantizing Hitchin's Hamiltonians gives a family of commuting global differential operators on $\mathrm{Bun}_G$.
+- Their simultaneous eigenvalue problems are indexed by special $\widehat G$-connections called **opers**.
+- The $D$-module determined by each oper is a Hecke eigensheaf.
 
-1990 年代に、Beilinson と Drinfeld は、複素数体上の曲線と $D$ 加群を使って、任意の半単純群 $G$ について構成を行った（未出版の原稿 "Quantization of Hitchin's integrable system and Hecke eigensheaves"）。
+The key input is a theorem of Feigin and Frenkel describing the center of an affine Lie algebra at the critical level. This work linked the geometric Langlands correspondence with representation theory and conformal field theory [[Frenkel05]](/references/#frenkel05).
 
-- Hitchin のハミルトニアンを量子化すると、 $\mathrm{Bun}_G$ 上に、互いに可換な大域的な微分作用素の族が得られる。
-- その同時固有値の問題は、**oper** という特別な $\widehat G$ 接続で添字づけられる。
-- oper ごとに定まる $D$ 加群が、Hecke 固有層になる。
+The origin of the dual group also became clear in this period. The geometric Satake correspondence [[Ginzburg95]](/references/#ginzburg95), [[MirkovicVilonen07]](/references/#mirkovicvilonen07) recovers the category of representations of $\widehat G$ as a category of sheaves on the affine Grassmannian.
 
-鍵になるのは、臨界レベルのアフィン Lie 環の中心を記述する Feigin と Frenkel の定理である。この仕事で、幾何学的 Langlands 対応は表現論、共形場理論と結びついた [[Frenkel05]](/references/#frenkel05)。
+## Formulation as an equivalence of categories
 
-双対群の由来も、この時期に明確になった。幾何的 Satake 対応 [[Ginzburg95]](/references/#ginzburg95)、[[MirkovicVilonen07]](/references/#mirkovicvilonen07) は、 $\widehat G$ の表現の圏を、アフィン Grassmannian 上の層の圏として復元する。
-
-## 圏同値としての定式化
-
-個々の固有層の構成から進んで、Beilinson と Drinfeld は、圏同値を期待した。
+Going beyond the construction of individual eigensheaves, Beilinson and Drinfeld hoped for an equivalence of categories.
 
 $$
 D\text{-}\mathrm{mod}(\mathrm{Bun}_G)\overset{?}{\simeq}\mathrm{QCoh}(\mathrm{LocSys}_{\widehat G})
 $$
 
-可換群では、Laumon と Rothstein による Fourier–Mukai 型の同値がこれにあたる。
+For commutative groups this is the equivalence of Fourier–Mukai type due to Laumon and Rothstein.
 
-非可換群では、この形のままでは成り立たない。Arinkin と Gaitsgory は、自明な局所系のような特異点の寄与を補うために、右辺を、冪零な特異台をもつ ind 連接層の圏へ広げ、予想を修正した [[ArinkinGaitsgory15]](/references/#arinkingaitsgory15)。
+For noncommutative groups it does not hold in this form. To account for the contribution of singular points such as the trivial local system, Arinkin and Gaitsgory enlarged the right-hand side to the category of ind-coherent sheaves with nilpotent singular support and corrected the conjecture [[ArinkinGaitsgory15]](/references/#arinkingaitsgory15).
 
 $$
 D\text{-}\mathrm{mod}(\mathrm{Bun}_G)\simeq\mathrm{IndCoh}_{\mathrm{Nilp}}(\mathrm{LocSys}_{\widehat G})
 \qquad\text{(1)}
 $$
 
-広げた部分は、保型側の Eisenstein 級数の寄与と対応し、Arthur パラメータの $\mathrm{SL}_2$ 因子の幾何的な現れと解釈される。
+The added part corresponds to the contribution of Eisenstein series on the automorphic side. It is interpreted as the geometric manifestation of the $\mathrm{SL}_2$ factor of Arthur parameters.
 
-## ゲージ理論との関係と、予想の変種
+## Gauge theory and variants of the conjecture
 
-Kapustin と Witten は 2006 年に、この双対性を 4 次元の $N=4$ 超対称ゲージ理論の電磁双対性（S 双対性）から導いた [[KapustinWitten07]](/references/#kapustinwitten07)。 $G$ と $\widehat G$ の入れ替えは、ゲージ群の入れ替えとして現れる。
+In 2006 Kapustin and Witten derived this duality from the electric–magnetic duality (S-duality) of four-dimensional $N=4$ supersymmetric gauge theory [[KapustinWitten07]](/references/#kapustinwitten07). The exchange of $G$ and $\widehat G$ appears as the exchange of gauge groups.
 
-層の種類を変えたり、両辺を変形したりすると、別の形の予想が得られる。
+Changing the kind of sheaf, or deforming both sides, gives other forms of the conjecture.
 
-| 形 | 保型側（ $G$ ） | 双対側（ $\widehat G$ ） |
+| Form | Automorphic side ($G$) | Dual side ($\widehat G$) |
 |---|---|---|
-| de Rham | $D$ 加群 | 平坦接続のモジュライ上の層 |
-| Betti [[BenZviNadler16]](/references/#benzvinadler16) | 冪零な特異台をもつ層。構成可能とは限らない | $\pi_1$ の表現のモジュライ（指標スタック）上の層 |
-| 制限型（restricted variation）[[AGKRRV20]](/references/#agkrrv20) | 冪零な特異台をもつ $\ell$ 進層など | restricted variation をもつ局所系のモジュライ上の層 |
-| 量子（quantum）[[Stoyanovsky06]](/references/#stoyanovsky06)、[[Gaitsgory16]](/references/#gaitsgory16) | $\mathrm{Bun}_G$ 上の、レベル $c$ の twisted $D$ 加群 | $\mathrm{Bun}_{\widehat G}$ 上の、レベル $-1/(rc)$ の twisted $D$ 加群 |
+| de Rham | $D$-modules | Sheaves on the moduli of flat connections |
+| Betti [[BenZviNadler16]](/references/#benzvinadler16) | Sheaves with nilpotent singular support, not necessarily constructible | Sheaves on the moduli of representations of $\pi_1$ (the character stack) |
+| Restricted variation [[AGKRRV20]](/references/#agkrrv20) | $\ell$-adic sheaves and others, with nilpotent singular support | Sheaves on the moduli of local systems with restricted variation |
+| Quantum [[Stoyanovsky06]](/references/#stoyanovsky06), [[Gaitsgory16]](/references/#gaitsgory16) | Twisted $D$-modules of level $c$ on $\mathrm{Bun}_G$ | Twisted $D$-modules of level $-1/(rc)$ on $\mathrm{Bun}_{\widehat G}$ |
 
-制限型は正標数でも意味をもち、Frobenius の跡をとると、関数体の保型形式に戻る [[AGKRRV21]](/references/#agkrrv21)。
+The restricted form makes sense in positive characteristic as well, and taking the trace of Frobenius leads back to automorphic forms over function fields [[AGKRRV21]](/references/#agkrrv21).
 
-### 量子幾何学的 Langlands 予想
+### The quantum geometric Langlands conjecture
 
-量子版は、de Rham の形の両辺を、パラメータ $c$（**レベル**）で同時に変形する。構想は Drinfeld による。 $G$ が単純群のとき、期待される圏同値は次の形である [[Zhao17, §1.2]](/references/#zhao17)。
+The quantum version deforms both sides of the de Rham form simultaneously by a parameter $c$, the **level**. The idea is due to Drinfeld. For a simple group $G$ the expected equivalence has the following form [[Zhao17, §1.2]](/references/#zhao17).
 
 $$
 D\text{-}\mathrm{mod}_c(\mathrm{Bun}_G)\simeq D\text{-}\mathrm{mod}_{-1/(rc)}(\mathrm{Bun}_{\widehat G})
 \qquad\text{(2)}
 $$
 
-twisted $D$ 加群は、 $\mathrm{Bun}_G$ 上の行列式直線束の「 $c$ に応じた冪」でひねった微分作用素の環の加群である。 $c=0$ が臨界レベルになるように番号をずらしてある。 $r$ は、Dynkin 図形の辺の重複度の最大値（1、2、3 のいずれか）である。
+A twisted $D$-module is a module over the ring of differential operators twisted by the "power determined by $c$" of the determinant line bundle on $\mathrm{Bun}_G$. The numbering is shifted so that $c=0$ is the critical level. The number $r$ is the largest multiplicity of an edge in the Dynkin diagram (1, 2 or 3).
 
-- **両辺が対称になる**: 式 (1) の右辺は局所系のモジュライ上の層だが、式 (2) では両辺とも束のモジュライ上の twisted $D$ 加群になる。
-- **もとの予想は極限にあたる**: $c\to0$ とすると、双対側のレベルは $\infty$ に向かい、twisted $D$ 加群が $\mathrm{LocSys}_{\widehat G}$ 上の層に退化する。式 (1) の右辺を正確に得るには、圏の調整（renormalization）が要る [[Zhao17, §1.2.2]](/references/#zhao17)。
-- **Satake 対応の役割が変わる**: 量子版では、幾何的 Satake 対応に代わって、Gaitsgory と Lurie が予想した fundamental local equivalence が局所的な基礎になる。Campbell、Dhillon、Raskin が、一部の例外を除いて証明した [[CDR21, 要旨]](/references/#cdr21)。
+- **The two sides become symmetric**: The right-hand side of (1) consists of sheaves on the moduli of local systems, whereas both sides of (2) consist of twisted $D$-modules on moduli of bundles.
+- **The original conjecture is a limit**: As $c\to0$, the level on the dual side tends to $\infty$, and twisted $D$-modules degenerate to sheaves on $\mathrm{LocSys}_{\widehat G}$. Obtaining the right-hand side of (1) exactly requires an adjustment of the categories (renormalization) [[Zhao17, §1.2.2]](/references/#zhao17).
+- **The role of the Satake correspondence changes**: In the quantum version the local foundation is no longer the geometric Satake correspondence but the fundamental local equivalence conjectured by Gaitsgory and Lurie. Campbell, Dhillon and Raskin proved it with some exceptions [[CDR21, abstract]](/references/#cdr21).
 
-2026 年 10 月には、OpenAI が、連結な単純複素代数群 $G$ と有理数でない全ての $c\in\mathbb C$ について、式 (2) の証明を主張する原稿を公開した [[OpenAICatalogue26, family 069]](/references/#openaicatalogue26)。査読は経ていない。有理数の $c$ は対象に入っていない。
+In October 2026 OpenAI released a manuscript that claims a proof of (2) for connected simple complex algebraic groups $G$ and all irrational $c\in\mathbb C$ [[OpenAICatalogue26, family 069]](/references/#openaicatalogue26). It has not been peer reviewed. Rational $c$ are not covered.
 
+## The proof of the unramified case in 2024
 
+Five papers [[GLC24a]](/references/#glc24a), [[GLC24b]](/references/#glc24b), [[GLC24c]](/references/#glc24c), [[GLC24d]](/references/#glc24d), [[GLC24e]](/references/#glc24e) appeared between May and September 2024. They prove (1) for smooth projective curves over fields of characteristic 0 and connected reductive groups $G$.
 
-## 2024 年の不分岐な場合の証明
+- The functor is constructed by the condition that Whittaker coefficients on the automorphic side correspond to global sections on the spectral side (Paper I).
+- Methods of conformal field theory (localization of Kac–Moody algebras at the critical level) give control of the functor (Paper II).
+- Compatibility with parabolic induction reduces the problem to the cuspidal part, which remains after the Eisenstein part is removed (Paper III).
+- The equivalence is proved on the cuspidal part (Papers IV and V).
 
-2024 年 5 月から 9 月にかけて、5 編の論文 [[GLC24a]](/references/#glc24a)、[[GLC24b]](/references/#glc24b)、[[GLC24c]](/references/#glc24c)、[[GLC24d]](/references/#glc24d)、[[GLC24e]](/references/#glc24e) が公開された。標数 0 の体上の、滑らかで射影的な曲線と連結簡約群 $G$ について、式 (1) を証明する内容である。
+The case proved is the unramified one. The ramified case and the local geometric Langlands correspondence remain. In 2025 Gaitsgory and Raskin carried the result over to positive characteristic [[GaitsgoryRaskin25]](/references/#gaitsgoryraskin25). The equivalence of restricted type is known for all $G$ in characteristic 0. In positive characteristic it was proved for $\mathrm{GL}_n$ when the characteristic is greater than $n$, and for general $G$ in a form in which the right-hand side is limited to some of its connected components [[Gaitsgory25, §1.4]](/references/#gaitsgory25), [[GaitsgoryRaskin25, §0.1]](/references/#gaitsgoryraskin25).
 
-- 関手は、保型側の Whittaker 係数を、スペクトル側の大域切断に対応させる条件で構成される（論文 I）。
-- 共形場理論の方法（臨界レベルの Kac–Moody 代数の局所化）で、関手を制御する（論文 II）。
-- 放物型誘導と両立することから、Eisenstein 級数の部分を除いたカスプ的な部分に問題を帰着する（論文 III）。
-- カスプ的な部分で同値を示す（論文 IV、V）。
+Ben-Zvi, Sakellaridis and Venkatesh formulated the relation between special values of $L$-functions and periods in terms of dual pairs of Hamiltonian spaces ([Relative Langlands duality](/history/relative-langlands/)) [[BZSV24]](/references/#bzsv24).
 
-証明されたのは不分岐な場合である。分岐を許す場合と、局所幾何学的 Langlands 対応は残る。2025 年には、Gaitsgory と Raskin が正標数の場合への移行を行った [[GaitsgoryRaskin25]](/references/#gaitsgoryraskin25)。制限型の圏同値は、標数 0 では全ての $G$ で示されている。正標数では、 $\mathrm{GL}_n$ の場合が、標数が $n$ より大きいときに示され、一般の $G$ の場合が、右辺をいくつかの連結成分に限った形で示された [[Gaitsgory25, §1.4]](/references/#gaitsgory25)、[[GaitsgoryRaskin25, §0.1]](/references/#gaitsgoryraskin25)。
+## Influence on the Langlands correspondence in number theory
 
-Ben-Zvi、Sakellaridis、Venkatesh は、 $L$ 関数の特殊値と周期の関係を、双対なハミルトン空間の組として定式化した（[相対 Langlands 双対性](/history/relative-langlands/)）[[BZSV24]](/references/#bzsv24)。
+- Over function fields it led to a theorem describing the space of automorphic forms as global sections of a sheaf on the moduli of local systems (see "Function fields: from the equivalence of categories to automorphic forms" below).
+- Over $p$-adic fields it was the model for the formulation of Fargues and Scholze ([History of the local Langlands conjecture](/history/local-fields/)).
+- Over number fields there is still no precise conjecture in the form of an equivalence of categories (see "Number fields: the objects needed to state an equivalence are missing" below).
 
-## 数論の Langlands 対応への影響
+### Function fields: from the equivalence of categories to automorphic forms
 
-- 関数体では、保型形式の空間を局所系のモジュライ上の層の大域切断として記述する定理につながった（下の「関数体: 圏同値から保型形式へ」）。
-- $p$ 進体では、Fargues と Scholze の定式化の手本になった（[局所体](/history/local-fields/)）。
-- 数体では、圏同値の形の正確な予想はまだない（下の「数体: 圏同値を述べるための対象がない」）。
+Let $X$ be a curve over $\mathbb F_q$. The equivalence of categories is a statement at the geometric level, after base change of $X$ to $\overline{\mathbb F}_q$. Taking the trace of Frobenius on it gives the statement about automorphic forms over $\mathbb F_q$, which is an isomorphism of vector spaces [[Gaitsgory25, §1]](/references/#gaitsgory25).
 
-### 関数体: 圏同値から保型形式へ
-
-$X$ を $\mathbb F_q$ 上の曲線とする。圏同値は、 $X$ を $\overline{\mathbb F}_q$ 上へ底変換した幾何的な段階で成り立つ主張である。 $\mathbb F_q$ 上の保型形式についての主張は、その圏同値の Frobenius の跡をとって得られる、ベクトル空間の同型になる [[Gaitsgory25, §1]](/references/#gaitsgory25)。
-
-| 段階 | 主張 | 不分岐な場合の状況 |
+| Step | Statement | Status in the unramified case |
 |---|---|---|
-| 1. $\overline{\mathbb F}_q$ 上 | 圏同値 $\mathrm{Shv}_{\mathrm{Nilp}}(\mathrm{Bun}_G)\simeq\mathrm{IndCoh}_{\mathrm{Nilp}}(\mathrm{LocSys}^{\mathrm{restr}}_{\widehat G})$ | 標数が小さくない場合に、 $\mathrm{GL}_n$ では証明済み。一般の $G$ では、右辺をいくつかの連結成分に限った形で証明済み（Gaitsgory と Raskin、2025 年）[[GaitsgoryRaskin25]](/references/#gaitsgoryraskin25) |
-| 2. Frobenius の跡 | 段階 1 の左辺の圏の跡は、不分岐な保型形式の空間と同型である | 証明済み（Arinkin ほか、2021 年）[[AGKRRV21]](/references/#agkrrv21) |
-| 3. $\mathbb F_q$ 上 | 不分岐な保型形式の空間は、 $\Gamma(\mathrm{LocSys}^{\mathrm{arithm}}_{\widehat G},\omega)$ と同型である | $\mathrm{GL}_n$ では証明済み。一般の $G$ では連結成分の制限が付く。標数の条件は段階 1 と同じ |
+| 1. Over $\overline{\mathbb F}_q$ | Equivalence of categories $\mathrm{Shv}_{\mathrm{Nilp}}(\mathrm{Bun}_G)\simeq\mathrm{IndCoh}_{\mathrm{Nilp}}(\mathrm{LocSys}^{\mathrm{restr}}_{\widehat G})$ | When the characteristic is not small, proved for $\mathrm{GL}_n$. For general $G$, proved in a form in which the right-hand side is limited to some of its connected components (Gaitsgory and Raskin, 2025) [[GaitsgoryRaskin25]](/references/#gaitsgoryraskin25) |
+| 2. Trace of Frobenius | The trace of the category on the left-hand side of step 1 is isomorphic to the space of unramified automorphic forms | Proved (Arinkin et al., 2021) [[AGKRRV21]](/references/#agkrrv21) |
+| 3. Over $\mathbb F_q$ | The space of unramified automorphic forms is isomorphic to $\Gamma(\mathrm{LocSys}^{\mathrm{arithm}}_{\widehat G},\omega)$ | Proved for $\mathrm{GL}_n$. For general $G$ there is a restriction on connected components. The conditions on the characteristic are those of step 1 |
 
-$\mathrm{LocSys}^{\mathrm{arithm}}_{\widehat G}$ は、 $\mathrm{LocSys}^{\mathrm{restr}}_{\widehat G}$ の Frobenius 固定点のスタックで、 $\omega$ はその双対化層である。その点は、Weil 構造をもつ $\widehat G$ 局所系にあたる。段階 3 の「保型形式」は、 $\mathrm{Bun}_G(\mathbb F_q)$ 上の有限な台をもつ関数を指す。
+Here $\mathrm{LocSys}^{\mathrm{arithm}}_{\widehat G}$ is the stack of Frobenius fixed points of $\mathrm{LocSys}^{\mathrm{restr}}_{\widehat G}$, and $\omega$ is its dualizing sheaf. Its points are the $\widehat G$-local systems with a Weil structure. In step 3, "automorphic forms" means functions with finite support on $\mathrm{Bun}_G(\mathbb F_q)$.
 
-分岐を許す場合は予想の段階にある。Gaitsgory は、局所理論を 2-圏の間の同値として予想し、それを使って大域の予想を述べている [[Gaitsgory25, §2–§3]](/references/#gaitsgory25)。
+The ramified case is conjectural. Gaitsgory conjectures a local theory in the form of an equivalence between 2-categories and uses it to state the global conjecture [[Gaitsgory25, §2–§3]](/references/#gaitsgory25).
 
-### 数体: 圏同値を述べるための対象がない
+### Number fields: the objects needed to state an equivalence are missing
 
-数体では、次の対象が欠けている。
+The following objects are missing over number fields.
 
-- **保型側**: $\mathrm{Bun}_G$ にあたる幾何的な対象が構成されていない。
-- **Frobenius**: 関数体の段階 1 と 2 は、曲線の $\overline{\mathbb F}_q$ への底変換と、そこに作用する Frobenius を使う。数体には、これにあたる大域的な操作がない。
+- **Automorphic side**: No geometric object playing the role of $\mathrm{Bun}_G$ has been constructed.
+- **Frobenius**: Steps 1 and 2 over function fields use the base change of the curve to $\overline{\mathbb F}_q$ and the Frobenius acting on it. Number fields have no corresponding global operation.
 
-文献での扱いは次のとおりである。
+The literature treats the question as follows.
 
-- Zhu は、大域 Langlands パラメータのスタックが数体ではまだないことなどを理由に、関数体の予想にあたるものの正確な定式化を見送った。期待するのは、Shimura 多様体のコホモロジーを、パラメータのスタック上の連接層で表す公式である [[Zhu20, §4.7]](/references/#zhu20)。
-- Emerton、Gee、Hellmann は、 $p$ 進係数の Langlands 対応について、大域の場合も含めて圏同値を望むのは妥当に見えるが、正確な予想は文献にないと述べた [[EGH22, 注意 1.4.6]](/references/#egh22)。大域 Galois 表現のモジュライスタックは定義している [[EGH22, §9.1]](/references/#egh22)。
-- Scholze は、 $\mathrm{Spec}(\mathbb Z)$ 上の shtuka の理論を目標に掲げ、現時点では構成できないと明記した。同じ節の脚注は、[[constantterm26]](/references/#constantterm26) に定義の提案が現れたことに触れ、講義の内容との関係は分からないとしている [[Scholze26, §1.5]](/references/#scholze26)。
+- Zhu refrains from giving a precise formulation of the analogue of the conjecture for function fields, for reasons that include the absence so far of a stack of global Langlands parameters over number fields. What Zhu expects is a formula expressing the cohomology of Shimura varieties through coherent sheaves on the stack of parameters [[Zhu20, §4.7]](/references/#zhu20).
+- Emerton, Gee and Hellmann say that it seems reasonable to hope for an equivalence of categories in the Langlands correspondence with $p$-adic coefficients, including the global case, but that the literature contains no precise conjecture [[EGH22, Remark 1.4.6]](/references/#egh22). They do define moduli stacks of global Galois representations [[EGH22, §9.1]](/references/#egh22).
+- Scholze sets a theory of shtukas over $\mathrm{Spec}(\mathbb Z)$ as a goal and states explicitly that it cannot be constructed at present. A footnote in the same section notes that a proposed definition has appeared in [[constantterm26]](/references/#constantterm26) and says that its relation to the contents of the lectures is not clear [[Scholze26, §1.5]](/references/#scholze26).
 
-このため、数体では、コホモロジーの公式や、個々の表現の対応の形で主張が述べられる。2026 年 12 月末に公開された OpenAI 連作と [[constantterm26]](/references/#constantterm26) の主張も、個々の表現の対応であり、式 (1) のような圏同値ではない。OpenAI 連作は、数論的テンソル曲線 $\mathcal C_F$ を構成するが、その上の $G$ 束のモジュライは、確認した範囲では定義していない。
+For this reason, statements over number fields take the form of formulas for cohomology or of correspondences between individual representations. The claims of the OpenAI series and of [[constantterm26]](/references/#constantterm26), released at the end of December 2026, also concern a correspondence between individual representations and not an equivalence of categories like (1). The OpenAI series constructs the arithmetic tensor curve $\mathcal C_F$, but as far as we have checked it does not define the moduli of $G$-bundles on it.
 
-数体の類似とされる 3 次元多様体でも、Langlands 双対性の予想は、圏同値ではなくベクトル空間の同型になる（[3 次元多様体の Langlands 双対性](/history/three-manifolds/)）。
+For 3-manifolds, which are regarded as analogues of number fields, the conjectured Langlands duality is likewise an isomorphism of vector spaces and not an equivalence of categories ([Langlands duality for 3-manifolds](/history/three-manifolds/)).
 
+### Manuscripts released by OpenAI in 2026
 
-
-### OpenAI が 2026 年に公開した原稿
-
-2026 年 9 月から 10 月に、OpenAI が公開した原稿には、正標数の制限型の同値の証明を主張するもの [[OpenAICatalogue26, family 014]](/references/#openaicatalogue26) と、上で述べた量子版の証明を主張するもの [[OpenAICatalogue26, family 069]](/references/#openaicatalogue26) が含まれる。どちらも査読を経ていない。
+The manuscripts that OpenAI released in September and October 2026 include one that claims a proof of the equivalence of restricted type in positive characteristic [[OpenAICatalogue26, family 014]](/references/#openaicatalogue26) and one that claims a proof of the quantum version described above [[OpenAICatalogue26, family 069]](/references/#openaicatalogue26). Neither has been peer reviewed.

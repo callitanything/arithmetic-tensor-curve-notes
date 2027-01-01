@@ -1,161 +1,159 @@
 ---
-title: "関手性と保型表現の重複度"
+title: "Functoriality and multiplicities of automorphic representations"
 ---
 
-$L$ 準同型 $f:{}^LG\to{}^LH$ に沿って、 $G$ の保型表現を $H$ の保型表現に移せると予想するのが、[関手性予想](/background/automorphic-and-galois/#langlands-双対群と関手性)である。 $\mathrm{GL}_n$ では、1 つの局所パラメータに 1 つの局所表現が対応するので、移した先の局所表現はパラメータだけで決まる。一般の簡約群では、1 つの局所パラメータに複数の局所表現が対応することがある。このため、次の 3 つを別々の問題として扱う。
+The [functoriality conjecture](/background/automorphic-and-galois/#langlands-双対群と関手性) predicts that automorphic representations of $G$ can be transferred to automorphic representations of $H$ along an $L$-homomorphism $f:{}^LG\to{}^LH$. For $\mathrm{GL}_n$, each local parameter corresponds to one local representation, so the parameters alone determine the local components of the transfer. For a general reductive group, several local representations can correspond to one local parameter. The following three problems are therefore treated separately.
 
-| 問題 | 内容 | 論文 |
+| Problem | Content | Paper |
 |---|---|---|
-| 関手性 | 指定した局所パラメータを全ての素点でもつ保型表現が、 $H$ に存在するか | XXII |
-| 重複度 | 局所表現を全ての素点で 1 つずつ指定したとき、そのテンソル積は、離散スペクトルに何回現れるか | XXII |
-| カスプ性 | 移した先を、カスプ保型表現にとれるか。その重複度はどうなるか | XXIII |
+| Functoriality | Does $H$ have an automorphic representation with the prescribed local parameters at all places? | XXII |
+| Multiplicity | If one local representation is prescribed at every place, how many times does their tensor product occur in the discrete spectrum? | XXII |
+| Cuspidality | Can the transfer be taken to be cuspidal? What is its multiplicity? | XXIII |
 
-2025 年以前の主な結果は次のとおりである。
+The main results before 2026 are as follows.
 
-| 結果 | 対象 |
+| Result | Scope |
 |---|---|
-| Labesse と Langlands（1979 年） | $\mathrm{SL}_2$ の重複度 |
-| Arthur と Clozel（1989 年）[[ArthurClozel89]](/references/#arthurclozel89) | $\mathrm{GL}_n$ の、素数次巡回拡大についての底変換 |
-| Kim（2003 年） | $\mathrm{GL}_4$ から $\mathrm{GL}_6$ への、外積 $\wedge^2$ による移送 |
-| Arthur（2013 年）[[Arthur13]](/references/#arthur13) | 準分裂な特殊直交群とシンプレクティック群の、離散スペクトルの重複度。偶数次の直交群では、外部自己同型の違いを除く |
-| Mok（2015 年） | 準分裂なユニタリ群の、離散スペクトルの重複度 |
+| Labesse and Langlands (1979) | Multiplicities for $\mathrm{SL}_2$ |
+| Arthur and Clozel (1989) [[ArthurClozel89]](/references/#arthurclozel89) | Base change for $\mathrm{GL}_n$ along cyclic extensions of prime degree |
+| Kim (2003) | Transfer from $\mathrm{GL}_4$ to $\mathrm{GL}_6$ by the exterior square $\wedge^2$ |
+| Arthur (2013) [[Arthur13]](/references/#arthur13) | Multiplicities in the discrete spectrum of quasi-split special orthogonal and symplectic groups. For even orthogonal groups, up to outer automorphism |
+| Mok (2015) | Multiplicities in the discrete spectrum of quasi-split unitary groups |
 
-論文 XXII は、任意の連結簡約群 $G$ から、双対群の単純因子が A〜D 型または $G_2$ 型の準分裂群 $H$ への関手性を主張する。重複度については、全ての連結簡約群についての公式を主張する。
+Paper XXII claims functoriality from an arbitrary connected reductive group $G$ to quasi-split groups $H$ whose dual group has simple factors of types A–D or $G_2$. For multiplicities, it claims a formula for all connected reductive groups.
 
-## 例: $\mathrm{SL}_2$ の $L$ パケット
+## Example: $L$-packets of $\mathrm{SL}_2$
 
-局所パラメータが等しい既約表現の集合を、 $L$ パケットという。 $\mathrm{GL}_2(F_v)$ の既約表現を $\mathrm{SL}_2(F_v)$ に制限すると、いくつかの既約表現の直和に分かれることがある。このとき、分かれた成分が 1 つの $L$ パケットをなす。
+A set of irreducible representations with the same local parameter is called an $L$-packet. The restriction of an irreducible representation of $\mathrm{GL}_2(F_v)$ to $\mathrm{SL}_2(F_v)$ may decompose into a direct sum of several irreducible representations. These constituents then form one $L$-packet.
 
-$F^{\prime}/F$ を 2 次拡大、 $\theta$ を $F^{\prime}$ の Hecke 指標とし、 $\theta$ から保型誘導で得られる $\mathrm{GL}_2(\mathbb A_F)$ のカスプ保型表現を考える。 $F^{\prime}/F$ の非自明な自己同型を $\theta$ に合成した指標を $\theta^{\prime}$ と書き、 $\theta/\theta^{\prime}$ の位数は 2 より大きいとする。対応するパラメータは、 $\mathrm{SL}_2$ の双対群 $\mathrm{PGL}_2(\mathbb C)$ の中で、位数 2 の中心化群をもつ。各素点の $L$ パケットの元 $\pi_v$ には、この中心化群の作用による符号 $\varepsilon_v(\pi_v)=\pm1$ が付き、ほとんど全ての素点では $+1$ である。Labesse と Langlands の結果によれば、 $\pi=\bigotimes_v\pi_v$ の重複度は
+Let $F^{\prime}/F$ be a quadratic extension and $\theta$ a Hecke character of $F^{\prime}$, and consider the cuspidal automorphic representation of $\mathrm{GL}_2(\mathbb A_F)$ obtained from $\theta$ by automorphic induction. Write $\theta^{\prime}$ for the composite of $\theta$ with the nontrivial automorphism of $F^{\prime}/F$, and suppose that $\theta/\theta^{\prime}$ has order greater than 2. The centralizer of the corresponding parameter in $\mathrm{PGL}_2(\mathbb C)$, the dual group of $\mathrm{SL}_2$, has order 2. Its action attaches a sign $\varepsilon_v(\pi_v)=\pm1$ to each element $\pi_v$ of the $L$-packet at each place, and the sign is $+1$ at almost all places. By the result of Labesse and Langlands, the multiplicity of $\pi=\bigotimes_v\pi_v$ is
 
 $$
 m(\pi)=\frac12\Bigl(1+\prod_v\varepsilon_v(\pi_v)\Bigr)
 $$
 
-であり、符号の積が 1 なら 1、 $-1$ なら 0 である。1 つの素点で、 $\pi_v$ を $L$ パケットの中の符号が逆の元に取り替えると、局所パラメータは全ての素点で変わらないのに、重複度は 1 と 0 の間で入れ替わる。関手性は局所パラメータだけを指定するので、 $L$ パケットのどの元が現れるかは、重複度の公式で決める必要がある。
+It is 1 if the product of the signs is 1, and 0 if the product is $-1$. Replacing $\pi_v$ at one place by an element of the $L$-packet with the opposite sign leaves the local parameters unchanged at all places, but switches the multiplicity between 1 and 0. Functoriality prescribes only the local parameters, so a multiplicity formula is needed to decide which elements of the $L$-packets occur.
 
-## 局所パラメータを丸ごと保つ移送
+## Transfer preserving entire local parameters
 
-関手性を、ほとんど全ての素点での Satake パラメータの一致だけで定めると、残りの素点での局所表現については何も述べないことになる。論文 XXII は、全ての素点で、局所パラメータの準同型そのものが共役になることを求める。これを **strict transfer** という。
+If functoriality is defined only by agreement of Satake parameters at almost all places, it says nothing about the local representations at the remaining places. Paper XXII requires that at every place the homomorphisms defining the local parameters themselves be conjugate. This is called **strict transfer**.
 
-Frobenius の固有値だけを比べる場合との違いは、 $\mathrm{PGL}_2(F_v)$ の自明な表現と Steinberg 表現に現れる。有限素点の局所パラメータは、[局所 Langlands 群](/arithmetic-tensor-curve/local-langlands-groups/) $W_{F_v}\times\mathrm{SU}(2)$ からの準同型である。以下では、 $\mathrm{SU}(2)$ をその複素化 $\mathrm{SL}_2(\mathbb C)$ に替えて書く。この因子はモノドロミーを表す。 $b(w)=\mathrm{diag}(\lvert w\rvert^{1/2},\lvert w\rvert^{-1/2})$ とおく。
+The trivial representation and the Steinberg representation of $\mathrm{PGL}_2(F_v)$ show how this differs from comparing only Frobenius eigenvalues. A local parameter at a finite place is a homomorphism from the [local Langlands group](/arithmetic-tensor-curve/local-langlands-groups/) $W_{F_v}\times\mathrm{SU}(2)$. Below we replace $\mathrm{SU}(2)$ by its complexification $\mathrm{SL}_2(\mathbb C)$. This factor describes monodromy. Put $b(w)=\mathrm{diag}(\lvert w\rvert^{1/2},\lvert w\rvert^{-1/2})$.
 
-| 表現 | $(w,x)\in W_{F_v}\times\mathrm{SL}_2(\mathbb C)$ の像 | $x=b(w)$ を代入した像 | 緩増加性 |
+| Representation | Image of $(w,x)\in W_{F_v}\times\mathrm{SL}_2(\mathbb C)$ | Image after substituting $x=b(w)$ | Temperedness |
 |---|---|---|---|
-| 自明な表現 | $b(w)$ | $b(w)$ | 緩増加でない |
-| Steinberg 表現 | $x$ | $b(w)$ | 緩増加 |
+| Trivial representation | $b(w)$ | $b(w)$ | Not tempered |
+| Steinberg representation | $x$ | $b(w)$ | Tempered |
 
-Frobenius の固有値を比べることは、 $x=b(w)$ を代入した像を比べることにあたり、2 つの表現を区別できない。
+Comparing Frobenius eigenvalues amounts to comparing the images after substituting $x=b(w)$, which does not distinguish the two representations.
 
-### 主張
+### The claim
 
-$F^{\prime}/F$ を数体の有限次拡大、 $G$ を $F$ 上の連結簡約群、 $H$ を、双対群の単純因子が A〜D 型または $G_2$ 型の、 $F^{\prime}$ 上の準分裂群とする。 $f$ を、 $F^{\prime}$ 上の $L$ 群の間の $L$ 準同型とする（半単純性を保つことと、ほとんど全ての素点で不分岐であることを仮定する）。このとき、 $G(\mathbb A_F)$ の既約な保型表現 $\pi$ ごとに、 $H(\mathbb A_{F^{\prime}})$ の既約な保型表現 $\sigma$ があり、 $F^{\prime}$ の全ての素点 $v^{\prime}$ で、 $\sigma_{v^{\prime}}$ の局所パラメータは、その下の素点 $v$ での $\pi_v$ の局所パラメータを $F^{\prime}_{v^{\prime}}$ に制限して、 $f$ と合成したものに共役である [[TensorCurveXXII26, 定理 1.1]](/references/#tensorcurvexxii26)。
+Let $F^{\prime}/F$ be a finite extension of number fields, $G$ a connected reductive group over $F$, and $H$ a quasi-split group over $F^{\prime}$ whose dual group has simple factors of types A–D or $G_2$. Let $f$ be an $L$-homomorphism between the $L$-groups over $F^{\prime}$, assumed to preserve semisimplicity and to be unramified at almost all places. Then for every irreducible automorphic representation $\pi$ of $G(\mathbb A_F)$ there is an irreducible automorphic representation $\sigma$ of $H(\mathbb A_{F^{\prime}})$ with the following property. At every place $v^{\prime}$ of $F^{\prime}$, with $v$ the place below it, the local parameter of $\sigma_{v^{\prime}}$ is conjugate to the composite of $f$ with the restriction to $F^{\prime}_{v^{\prime}}$ of the local parameter of $\pi_v$ [[TensorCurveXXII26, Theorem 1.1]](/references/#tensorcurvexxii26).
 
-- $F^{\prime}=F$ の場合が通常の関手性である。 $H$ を、 $G$ を $F^{\prime}$ 上で考えた群の準分裂な内部形式とし、 $f$ を $L$ 群の恒等写像とした場合が底変換である。 $G$ が $F^{\prime}$ 上で準分裂なら、 $H$ は $G$ を $F^{\prime}$ 上で考えた群そのものである。
-- 拡大 $F^{\prime}/F$ は、Galois 拡大でなくてよい。 $G$ は準分裂でなくてよい。
-- ここでの保型表現は、保型形式の空間の既約な部分商を指す。 $\sigma$ が離散スペクトルに属することや、 $L$ パケットの中の特定の元であることは、主張に含まれない。
+- The case $F^{\prime}=F$ is functoriality in the usual sense. Base change is the case where $H$ is the quasi-split inner form of $G$ regarded as a group over $F^{\prime}$ and $f$ is the identity map of $L$-groups. If $G$ is quasi-split over $F^{\prime}$, then $H$ is $G$ itself regarded over $F^{\prime}$.
+- The extension $F^{\prime}/F$ need not be Galois, and $G$ need not be quasi-split.
+- An automorphic representation here means an irreducible subquotient of the space of automorphic forms. The theorem does not claim that $\sigma$ belongs to the discrete spectrum or that it is a particular element of an $L$-packet.
 
-### 関手性の証明
+### Proof of functoriality
 
-$\mathrm{GL}_n$ の場合は、カスプ保型表現と、[数論的テンソル曲線](/arithmetic-tensor-curve/curve/)の大域 Langlands 群 $Z_F$ の既約表現が一対一に対応する。このため、 $Z_F$ の表現に $f$ を合成し、対応する保型表現をとればよい（[関手性](/langlands-correspondence/cusp-forms/#関手性)）。一般の群でも、 $Z_F$ から $L$ 群への準同型を介して移す。
+For $\mathrm{GL}_n$, cuspidal automorphic representations correspond one-to-one to irreducible representations of the global Langlands group $Z_F$ of the [arithmetic tensor curve](/arithmetic-tensor-curve/curve/). It is then enough to compose a representation of $Z_F$ with $f$ and take the corresponding automorphic representation ([functoriality](/langlands-correspondence/cusp-forms/#関手性)). For general groups too, the transfer goes through homomorphisms from $Z_F$ to $L$-groups.
 
-1. **保型表現から準同型へ**: $\pi$ から、準同型 $a:Z_F\to{}^LG$ を作る。 $\pi$ が緩増加とは限らないので、素点によっては、 $a$ が定める局所パラメータのモノドロミーは、 $\pi_v$ のものより小さい。
-2. **合成**: $a$ を $Z_{F^{\prime}}$ に制限して $f$ と合成する。手順 1 の関係は、合成しても保たれる。
-3. **準同型から保型表現へ**: 合成した準同型から、全ての素点で指定した局所パラメータをもつ $H$ の保型表現を得る。
+1. **From automorphic representations to homomorphisms**: Construct a homomorphism $a:Z_F\to{}^LG$ from $\pi$. Since $\pi$ need not be tempered, at some places the local parameter defined by $a$ may have smaller monodromy than that of $\pi_v$.
+2. **Composition**: Restrict $a$ to $Z_{F^{\prime}}$ and compose with $f$. The relation in step 1 is preserved under composition.
+3. **From homomorphisms to automorphic representations**: From the composite, obtain an automorphic representation of $H$ with the prescribed local parameters at all places.
 
-手順 1 と 3 では、全ての素点で同時に、局所パラメータを準同型として合わせる必要がある。線形表現に移して比べるだけでは足りない（[例](#例-局所的には区別できない-2-つの準同型)）。
+In steps 1 and 3, the local parameters have to be matched as homomorphisms at all places simultaneously. Passing to linear representations and comparing those is not enough ([example](#例-局所的には区別できない-2-つの準同型)).
 
-双対群の単純因子を A〜D 型と $G_2$ 型に限るのは、手順 3 のためである。手順 3 では、次節の重複度の公式で、指定した局所パラメータの保型表現の重複度が正であることを確かめる。 $F_4$、 $E_6$、 $E_7$、 $E_8$ 型では、公式に現れる重みの値が一般には分かっていない（[F4 型と E 型の群](/reductive-groups/exceptional-groups/)）。
+The restriction of the simple factors of the dual group to types A–D and $G_2$ comes from step 3. This step uses the multiplicity formula of the next section to verify that an automorphic representation with the prescribed local parameters has positive multiplicity. For types $F_4$, $E_6$, $E_7$ and $E_8$, the values of the weights in the formula are not known in general ([groups of types F4 and E](/reductive-groups/exceptional-groups/)).
 
-## 重複度の公式
+## The multiplicity formula
 
-### Arthur パラメータ
+### Arthur parameters
 
-緩増加でない表現も扱うため、 $Z_F$ に $\mathrm{SL}_2(\mathbb C)$ を加える。**Arthur パラメータ**とは、 $Z_F$ から ${}^LG$ への有界な準同型 $r$ と、 $r$ と可換な $j:\mathrm{SL}_2(\mathbb C)\to\widehat G$ の組 $\psi=(r,j)$ である。 $r$ が有界であるとは、 $\widehat G$ の成分が相対コンパクトな集合に収まることをいう。この $\mathrm{SL}_2(\mathbb C)$ は全ての素点に共通で、有限素点ごとのモノドロミーを表す $\mathrm{SL}_2(\mathbb C)$ とは別の因子である。
+To include representations that are not tempered, one adds $\mathrm{SL}_2(\mathbb C)$ to $Z_F$. An **Arthur parameter** is a pair $\psi=(r,j)$ of a bounded homomorphism $r$ from $Z_F$ to ${}^LG$ and a homomorphism $j:\mathrm{SL}_2(\mathbb C)\to\widehat G$ that commutes with $r$. Here $r$ is bounded if its $\widehat G$-components lie in a relatively compact set. This $\mathrm{SL}_2(\mathbb C)$ is common to all places. It is a different factor from the $\mathrm{SL}_2(\mathbb C)$ that describes the monodromy at each finite place.
 
-$\widehat G$ の導来群の Lie 環に、 $r$ と $j$ の両方で固定される 0 でない元がないとき、 $\psi$ は **elliptic** であるという。有限素点 $v$ で $\psi$ が定める Satake パラメータは、 $r$ による Frobenius の像に、 $j(\mathrm{diag}(q_v^{1/2},q_v^{-1/2}))$ をかけたものである。重複度の公式では、ほとんど全ての素点でこれが $\pi$ の Satake パラメータに一致する、elliptic な $\psi$ について和をとる。
+The parameter $\psi$ is called **elliptic** if the Lie algebra of the derived group of $\widehat G$ has no nonzero element fixed by both $r$ and $j$. The Satake parameter defined by $\psi$ at a finite place $v$ is the image of Frobenius under $r$ multiplied by $j(\mathrm{diag}(q_v^{1/2},q_v^{-1/2}))$. The multiplicity formula is a sum over elliptic $\psi$ for which this agrees with the Satake parameter of $\pi$ at almost all places.
 
-### 公式
+### The formula
 
-論文 XXII は、 $G(\mathbb A_F)$ の既約表現 $\pi=\bigotimes_v\pi_v$ が離散スペクトルに現れる重複度を、次の式で表す [[TensorCurveXXII26, 定理 1.2]](/references/#tensorcurvexxii26)。
+Paper XXII expresses the multiplicity of an irreducible representation $\pi=\bigotimes_v\pi_v$ of $G(\mathbb A_F)$ in the discrete spectrum as follows [[TensorCurveXXII26, Theorem 1.2]](/references/#tensorcurvexxii26).
 
 $$
 m_{\mathrm{disc}}(\pi)=\sum_{[\psi]}\frac1{\lvert S_\psi\rvert}\sum_{s\in S_\psi}\epsilon_\psi(s)w(\psi,s)\mathrm{tr}(s\mid M_\psi(\pi))
 $$
 
-| 記号 | 意味 |
+| Symbol | Meaning |
 |---|---|
-| $[\psi]$ | 上の条件を満たす Arthur パラメータの類。 $\widehat G$ による共役と、全ての素点で自明になる中心の捻りで同一視すると、有限個しかない |
-| $S_\psi$ | $\psi$ の中心化群から作る有限群。原稿では $S^+(p)$ と書く |
-| $M_\psi(\pi)$ | 各素点で $\pi_v$ に付く $S_\psi$ の表現を、全ての素点でテンソル積したもの。付く表現が 0 の素点が 1 つでもあれば 0 |
-| $\epsilon_\psi$ | $S_\psi$ の、値が $\pm1$ の指標。Arthur が、 $L$ 関数の関数等式の符号から定めた |
-| $w(\psi,s)$ | 0 以上の実数の重み。 $\widehat G$ の導来群の Lie 環の元のうち、 $j$ の像と $s$ の両方で固定されるもの全体は、部分 Lie 環をなす。その単純因子のうち、 $F_4$、 $E_6$、 $E_7$、 $E_8$ 型のものに $r$ が定める作用から決まる（[重みの定義](/reductive-groups/exceptional-groups/#重みの定義)） |
+| $[\psi]$ | A class of Arthur parameters satisfying the condition above. Parameters are identified under conjugation by $\widehat G$ and under central twists that become trivial at all places, and there are only finitely many classes |
+| $S_\psi$ | A finite group built from the centralizer of $\psi$. The paper writes $S^+(p)$ |
+| $M_\psi(\pi)$ | The tensor product over all places of the representations of $S_\psi$ attached to $\pi_v$. It is 0 if the attached representation is 0 at even one place |
+| $\epsilon_\psi$ | A character of $S_\psi$ with values $\pm1$, defined by Arthur from the signs in functional equations of $L$-functions |
+| $w(\psi,s)$ | A nonnegative real weight. The elements of the Lie algebra of the derived group of $\widehat G$ fixed by both the image of $j$ and $s$ form a Lie subalgebra. The weight is determined by the action that $r$ defines on its simple factors of types $F_4$, $E_6$, $E_7$ and $E_8$ ([definition of the weight](/reductive-groups/exceptional-groups/#重みの定義)) |
 
-双対群の単純因子が A〜D 型と $G_2$ 型だけなら、重みは全て 1 である。このとき、 $[\psi]$ からの寄与は、 $M_\psi(\pi)$ の中で $S_\psi$ が $\epsilon_\psi$ 倍で作用する部分の次元になる [[TensorCurveXXII26, 系 1.3]](/references/#tensorcurvexxii26)。 $\mathrm{SL}_2$ の例では、 $\epsilon_\psi$ が自明で、 $S_\psi$ の元は 1 または $\prod_v\varepsilon_v(\pi_v)$ で作用する。その平均が、前に示した $m(\pi)$ の式である。
+If the dual group has only simple factors of types A–D and $G_2$, all the weights are 1. The contribution of $[\psi]$ is then the dimension of the part of $M_\psi(\pi)$ on which $S_\psi$ acts as multiplication by $\epsilon_\psi$ [[TensorCurveXXII26, Corollary 1.3]](/references/#tensorcurvexxii26). In the example of $\mathrm{SL}_2$, $\epsilon_\psi$ is trivial and the elements of $S_\psi$ act by 1 or by $\prod_v\varepsilon_v(\pi_v)$. Their average is the formula for $m(\pi)$ given above.
 
-### 例: Saito–Kurokawa 型の符号
+### Example: signs of Saito–Kurokawa type
 
-$\phi$ を、レベル 1、重み $2k-2$ の楕円カスプ固有形式とし、 $\rho_\phi$ を対応する $Z_{\mathbb Q}$ の 2 次元表現とする。 $\mathrm{PGSp}_4$ の双対群 $\mathrm{Sp}_4(\mathbb C)$ への Arthur パラメータとして
+Let $\phi$ be an elliptic cuspidal eigenform of level 1 and weight $2k-2$, and let $\rho_\phi$ be the corresponding two-dimensional representation of $Z_{\mathbb Q}$. As an Arthur parameter into $\mathrm{Sp}_4(\mathbb C)$, the dual group of $\mathrm{PGSp}_4$, take
 
 $$
 \psi=\rho_\phi\oplus\mathrm{Std}
 $$
 
-をとる。 $\mathrm{Std}$ は、Arthur の $\mathrm{SL}_2(\mathbb C)$ の標準表現である。Satake パラメータは、[Saito–Kurokawa 型の保型表現](/reductive-groups/temperedness/#saitokurokawa-型の保型表現)のものになる。 $S_\psi$ は、2 つの直和因子に $\pm1$ 倍で作用する元からなる。全体を $-1$ 倍する元は自明に作用するので、 $\mathrm{Std}$ だけを $-1$ 倍する元 $s$ についての条件が残る。
+where $\mathrm{Std}$ is the standard representation of Arthur's $\mathrm{SL}_2(\mathbb C)$. The Satake parameters are those of the [automorphic representations of Saito–Kurokawa type](/reductive-groups/temperedness/#saitokurokawa-型の保型表現). The group $S_\psi$ consists of the elements acting by $\pm1$ on the two direct summands. The element acting by $-1$ on the whole space acts trivially, so what remains is the condition for the element $s$ that acts by $-1$ on $\mathrm{Std}$ only.
 
-- $\epsilon_\psi(s)$ は、 $\phi$ の $L$ 関数の関数等式の符号 $(-1)^{k-1}$ である。
-- レベル 1 の表現では、有限素点で $s$ は自明に作用する。無限素点では、 $s$ が $+1$ 倍で作用する表現と、 $-1$ 倍で作用する表現が 1 つずつあり、重み $k$ の正則 Siegel 形式は後者に対応する。
+- $\epsilon_\psi(s)$ is the sign $(-1)^{k-1}$ in the functional equation of the $L$-function of $\phi$.
+- For representations of level 1, $s$ acts trivially at the finite places. At the archimedean place there is one representation on which $s$ acts by $+1$ and one on which it acts by $-1$. Holomorphic Siegel forms of weight $k$ correspond to the latter.
 
-したがって、正則 Siegel 形式が現れるのは、 $(-1)^{k-1}=-1$、つまり $k$ が偶数のときである。これは、レベル 1 の Saito–Kurokawa リフトが、偶数の重み $k$ について存在するという古典的な事実と一致する。
+Holomorphic Siegel forms therefore occur when $(-1)^{k-1}=-1$, that is, when $k$ is even. This agrees with the classical fact that Saito–Kurokawa lifts of level 1 exist for even weights $k$.
 
-### 例: 局所的には区別できない 2 つの準同型
+### Example: two homomorphisms that cannot be distinguished locally
 
-$\mathrm{SO}_8$ では、全ての素点で局所パラメータが一致するのに、大域的には共役でない 2 つの準同型がある [[TensorCurveXXII26, 例 3.6]](/references/#tensorcurvexxii26)。平行移動と四元数群 $Q_8$ が生成する有限群 $B=\mathbb F_3^2\rtimes Q_8$ は、 $\mathbb F_3^2$ の 9 個の点に作用する。9 次元の置換表現から自明な表現を除いた 8 次元の直交表現を $A$ とし、 $A$ を行列式 $-1$ の直交行列で共役したものを $A^{\prime}$ とする。 $A$ と $A^{\prime}$ は、 $\mathrm{SO}_8$ の中では共役でないが、 $B$ のどの巡回部分群に制限しても共役になる。
+For $\mathrm{SO}_8$ there are two homomorphisms whose local parameters agree at all places but which are not conjugate globally [[TensorCurveXXII26, Example 3.6]](/references/#tensorcurvexxii26). The finite group $B=\mathbb F_3^2\rtimes Q_8$, generated by the translations and the quaternion group $Q_8$, acts on the 9 points of $\mathbb F_3^2$. Let $A$ be the eight-dimensional orthogonal representation obtained by removing the trivial representation from the nine-dimensional permutation representation, and let $A^{\prime}$ be its conjugate by an orthogonal matrix of determinant $-1$. Then $A$ and $A^{\prime}$ are not conjugate in $\mathrm{SO}_8$, but their restrictions to every cyclic subgroup of $B$ are conjugate.
 
-Galois 群が $B$ で、全ての素点の分解群が巡回群であるような拡大を作り、 $Z_F\to B$ と合成すると、2 つのパラメータの局所パラメータは全ての素点で一致する。各素点の $L$ パケットから適切に表現を選ぶと、2 つのパラメータがそれぞれ 1 を寄与し、離散スペクトルに 2 回現れる保型表現が得られる。
+Construct an extension with Galois group $B$ whose decomposition groups are cyclic at all places, and compose with $Z_F\to B$. The local parameters of the two resulting parameters agree at every place. With a suitable choice of representations from the $L$-packets at each place, each of the two parameters contributes 1, and one obtains an automorphic representation that occurs twice in the discrete spectrum.
 
-### 重複度の公式の証明
+### Proof of the multiplicity formula
 
-証明は**跡公式**による。跡公式は、 $G(\mathbb A_F)$ 上の試験関数が保型形式の空間に定める作用素の跡を、保型表現についての和と、 $G(F)$ の共役類についての和の 2 通りに書く等式である。これを $Z_F$ のパラメータと比べると、重複度とパラメータを結ぶ等式が得られる。論文 XXII は、重複度が負にならないことを使って、等式に残る符号を決める [[TensorCurveXXII26, §1.3]](/references/#tensorcurvexxii26)。
+The proof uses the **trace formula**. This is an identity that expresses the trace of the operator defined by a test function on $G(\mathbb A_F)$ on the space of automorphic forms in two ways, as a sum over automorphic representations and as a sum over conjugacy classes of $G(F)$. Comparing it with the parameters of $Z_F$ gives identities relating multiplicities to parameters. Paper XXII determines the signs left open in these identities by using the fact that multiplicities are not negative [[TensorCurveXXII26, §1.3]](/references/#tensorcurvexxii26).
 
-## カスプ性: 論文 XXIII
+## Cuspidality: Paper XXIII
 
-### カスプ性が失われる例
+### An example where cuspidality is lost
 
-楕円曲線 $E:y^2=x^3-x$ に対応する $\mathrm{GL}_2(\mathbb A_{\mathbb Q})$ のカスプ保型表現を、 $\mathbb Q(i)$ に底変換する。 $E$ は $\mathbb Q(i)$ 上で虚数乗法をもつので、対応する $Z_{\mathbb Q}$ の 2 次元既約表現は、 $Z_{\mathbb Q(i)}$ に制限すると 1 次元表現 2 つの直和になる（[虚数乗法をもつ楕円曲線](/geometric-origin/irreducible-representations/#例-虚数乗法をもつ楕円曲線)）。したがって、底変換はカスプ保型表現にならない。
+Take the cuspidal automorphic representation of $\mathrm{GL}_2(\mathbb A_{\mathbb Q})$ corresponding to the elliptic curve $E:y^2=x^3-x$, and base change it to $\mathbb Q(i)$. Since $E$ has complex multiplication over $\mathbb Q(i)$, the corresponding two-dimensional irreducible representation of $Z_{\mathbb Q}$ becomes a direct sum of two one-dimensional representations when restricted to $Z_{\mathbb Q(i)}$ ([an elliptic curve with complex multiplication](/geometric-origin/irreducible-representations/#例-虚数乗法をもつ楕円曲線)). The base change is therefore not cuspidal.
 
-$\mathrm{GL}_n$ のカスプ保型表現を素数 $\ell$ 次の巡回拡大に底変換するとき、カスプ性が失われるのは、 $Z_F$ の既約表現が制限で可約になる場合である。このとき、 $n$ は $\ell$ で割り切れる。
+When a cuspidal automorphic representation of $\mathrm{GL}_n$ is base changed to a cyclic extension of prime degree $\ell$, cuspidality is lost exactly when the irreducible representation of $Z_F$ becomes reducible on restriction. In that case $n$ is divisible by $\ell$.
 
-### カスプ性が常に保たれる条件
+### Conditions under which cuspidality is always preserved
 
-素数次の巡回拡大への $\mathrm{GL}_n$ の底変換については、どのカスプ保型表現がカスプ性を失うかを、Arthur と Clozel が決めていた [[ArthurClozel89]](/references/#arthurclozel89)。一般の群では、論文 XXII で移した先がカスプ保型表現になるとは限らない。論文 XXIII は、全てのカスプ保型表現でカスプ性が保たれる $L$ 準同型を、体の拡大と群の形についての条件だけで分類する。 $f:{}^LG\to{}^LH$ を、 $F$ 上の連結簡約群の間の $L$ 準同型とし、 $H$ の単純因子は A〜D 型とする。論文 XXII とは違い、 $H$ は準分裂でなくてよい。次の性質を考える。
+For base change of $\mathrm{GL}_n$ to cyclic extensions of prime degree, Arthur and Clozel determined which cuspidal automorphic representations lose cuspidality [[ArthurClozel89]](/references/#arthurclozel89). For general groups, the transfer given by Paper XXII need not be cuspidal. Paper XXIII classifies the $L$-homomorphisms that preserve cuspidality for all cuspidal automorphic representations, using only conditions on the field extensions and on the shape of the groups. Let $f:{}^LG\to{}^LH$ be an $L$-homomorphism between connected reductive groups over $F$, and suppose that the simple factors of $H$ are of types A–D. Unlike in Paper XXII, $H$ need not be quasi-split. Consider the following property.
 
-> $F$ の全ての有限次拡大 $F^{\prime}$ で、 $G(\mathbb A_{F^{\prime}})$ の全てのカスプ保型表現に対して、strict transfer の意味で対応する $H(\mathbb A_{F^{\prime}})$ のカスプ保型表現がある。
+> For every finite extension $F^{\prime}$ of $F$ and every cuspidal automorphic representation of $G(\mathbb A_{F^{\prime}})$, there is a cuspidal automorphic representation of $H(\mathbb A_{F^{\prime}})$ that corresponds to it in the sense of strict transfer.
 
-底変換は、 $H$ を、 $K$ 上で考えた $G$ の Weil 制限 $\mathrm{Res}_{K/F}G_K$ とし、 $f$ を $\widehat G$ の対角埋め込みとした場合にあたる。必要十分条件は 5 つある [[TensorCurveXXIII26, 定理 1.1]](/references/#tensorcurvexxiii26)。中心になるのは、次の 2 つである。
+Base change is the case where $H$ is the Weil restriction $\mathrm{Res}_{K/F}G_K$ of $G$ regarded over $K$, and $f$ is the diagonal embedding of $\widehat G$. There are five conditions that together are necessary and sufficient [[TensorCurveXXIII26, Theorem 1.1]](/references/#tensorcurvexxiii26). The two central ones are the following.
 
-- **全射性**: $f(\widehat G)$ が、 $\widehat H$ を中心で割った群の各単純因子に全射する。
-- **拡大次数**: 対応する $G$ と $H$ の単純因子が定義される体を $k\subseteq k^{\prime}$ とすると、 $k^{\prime}/k$ の Galois 閉包の次数が、因子の型で決まる整数と互いに素である。Galois 群が Dynkin 図形に自明に作用する $A_{n-1}$ 型では、この整数は $n$ である。
+- **Surjectivity**: $f(\widehat G)$ maps onto each simple factor of the quotient of $\widehat H$ by its center.
+- **Degree of extensions**: Let $k\subseteq k^{\prime}$ be the fields over which corresponding simple factors of $G$ and $H$ are defined. Then the degree of the Galois closure of $k^{\prime}/k$ is relatively prime to an integer determined by the type of the factor. For type $A_{n-1}$ with trivial action of the Galois group on the Dynkin diagram, this integer is $n$.
 
-残りの 3 つは、 $f$ による Weil 群の像が有界であること、対応する因子が全ての素点で同じ型の放物型部分群をもつこと、一部の $D_n$ 型での、内部形式が異なる素点の個数の偶奇である。
+The remaining three are that the image of the Weil group under $f$ is bounded, that corresponding factors have parabolic subgroups of the same types at all places, and, for some cases of type $D_n$, a parity condition on the number of places where the inner forms differ.
 
-例えば、 $\mathrm{GL}_n$ の $\mathbb Q$ から $K=\mathbb Q(\sqrt[3]2)$ への底変換では、Galois 閉包の次数が 6 なので、条件は $\gcd(n,6)=1$ になる。拡大の次数は 3 だが、 $n=2$ は条件を満たさない。上の性質は $F^{\prime}=K$ の場合も含み、 $K\otimes_{\mathbb Q}K\simeq K\times K(\sqrt{-3})$ から、2 次拡大 $K(\sqrt{-3})/K$ への底変換が現れるためである。
+For example, for base change of $\mathrm{GL}_n$ from $\mathbb Q$ to $K=\mathbb Q(\sqrt[3]2)$, the Galois closure has degree 6, so the condition is $\gcd(n,6)=1$. Although the extension has degree 3, $n=2$ does not satisfy the condition. The property above includes the case $F^{\prime}=K$, and since $K\otimes_{\mathbb Q}K\simeq K\times K(\sqrt{-3})$, base change along the quadratic extension $K(\sqrt{-3})/K$ appears.
 
-### 重複度の比較
+### Comparison of multiplicities
 
-$G$ の単純因子を A〜D 型とする。有限次拡大 $K/F$ の Galois 閉包の次数が、群の型で決まる素数（2、 $A_{n-1}$ 型では $n$ の素因数など）のどれでも割り切れないとする。論文 XXIII は、 $F$ 上の表現 $\pi$ と $K$ 上の表現 $\Pi$ の組ごとに 0 以上の整数 $d(\pi,\Pi)$ を定め、次の不等式を示す [[TensorCurveXXIII26, 定理 1.2]](/references/#tensorcurvexxiii26)。
+Suppose that the simple factors of $G$ are of types A–D. Let $K/F$ be a finite extension, and suppose that the degree of its Galois closure is not divisible by any of the primes determined by the type of the group (2 and, for type $A_{n-1}$, the prime factors of $n$, among others). Paper XXIII defines a nonnegative integer $d(\pi,\Pi)$ for each pair of a representation $\pi$ over $F$ and a representation $\Pi$ over $K$, and shows the following inequality [[TensorCurveXXIII26, Theorem 1.2]](/references/#tensorcurvexxiii26).
 
 $$
 m(\Pi)\ge\sum_\pi d(\pi,\Pi)m(\pi)
 $$
 
-和は、 $G$ の中心の連結成分が、指定した同じ指標で作用する $\pi$ についてとる。 $d(\pi,\Pi)$ が正になるのは、 $\Pi$ の局所パラメータが、全ての素点で $\pi$ のものの制限になる場合に限られる。どの $\pi$ に対しても、 $d(\pi,\Pi)$ が正になる $\Pi$ がある。したがって、 $\pi$ が現れれば、そのような $\Pi$ も現れる。 $m$ は、カスプ形式の空間での重複度でも、離散スペクトルでの重複度でもよい。
+The sum runs over the $\pi$ on which the identity component of the center of $G$ acts by one and the same prescribed character. The integer $d(\pi,\Pi)$ can be positive only if the local parameter of $\Pi$ is the restriction of that of $\pi$ at every place. For every $\pi$ there is a $\Pi$ with $d(\pi,\Pi)$ positive. Hence if $\pi$ occurs, so does such a $\Pi$. Here $m$ can be either the multiplicity in the space of cusp forms or the multiplicity in the discrete spectrum.
 
-## 示されていない部分
+## What is not shown
 
-- 双対群が $F_4$、 $E_6$、 $E_7$、 $E_8$ 型の因子をもつ群への関手性は、一般には示されていない。移した先が離散スペクトルに属するかどうかは、定理 1.1 の主張に含まれない。
-- 重複度の公式は、これらの型の群でも成り立つと主張されるが、重み $w(\psi,s)$ が常に 1 であるかは分かっていない。
+- Functoriality to groups whose dual group has factors of type $F_4$, $E_6$, $E_7$ or $E_8$ is not shown in general. Theorem 1.1 does not claim that the transfer belongs to the discrete spectrum.
+- The multiplicity formula is claimed for groups of these types as well, but it is not known whether the weight $w(\psi,s)$ is always 1.
 
-この 2 つの問題は [F4 型と E 型の群の関手性と重み](/reductive-groups/exceptional-groups/)で扱う。
-
-
+These two problems are the subject of [Functoriality and weights for groups of types F4 and E](/reductive-groups/exceptional-groups/).

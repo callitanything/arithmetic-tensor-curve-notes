@@ -1,138 +1,136 @@
 ---
-title: "一般の簡約群の緩増加性"
+title: "Temperedness for general reductive groups"
 ---
 
-$\mathrm{GL}_n$ のユニタリなカスプ保型表現については、論文 VII が、全ての素点で緩増加であること（Ramanujan 予想）を主張する（[カスプ保型表現との対応](/langlands-correspondence/cusp-forms/#ramanujan-予想と-grand-riemann-予想)）。一般の連結簡約群 $G$ では、同じ主張は成り立たない。Howe と Piatetski-Shapiro は 1979 年に、カスプ保型表現でも緩増加でない例を示した。
+For unitary cuspidal automorphic representations of $\mathrm{GL}_n$, Paper VII claims temperedness at every place, which is the Ramanujan conjecture ([Cusp forms and the Langlands correspondence](/langlands-correspondence/cusp-forms/#ramanujan-予想と-grand-riemann-予想)). The same statement fails for a general connected reductive group $G$. In 1979 Howe and Piatetski-Shapiro gave examples of cuspidal automorphic representations that are not tempered.
 
-論文 XXI は、 $G(\mathbb A_F)$ の保型表現がいつ緩増加になるかを、1 つの素点での情報から判定する。主張は次の 2 つである。
+Paper XXI gives criteria, based on information at a single place, for an automorphic representation of $G(\mathbb A_F)$ to be tempered. It makes two claims.
 
-- **球素点での判定**: 保型形式の $L^2$ 空間に弱く含まれる、既約ユニタリな保型表現を考える。球素点（ $\pi_v$ が 1 つの Satake パラメータで決まる有限素点）では、緩増加かどうかは、Satake パラメータの随伴表現での固有値に、剰余体の位数 $q_v$ が現れるかどうかで決まる。1 つの球素点で緩増加なら、全ての球素点で緩増加である。
-- **全ての素点での緩増加性**: 離散スペクトルに属する保型表現と、そこからユニタリな放物型誘導で得られる保型表現は、 $G$ が準分裂である 1 つの素点で Whittaker 模型をもてば、分岐する素点と無限素点も含めて、全ての素点で緩増加である。
+- **Criterion at spherical places**: Consider irreducible unitary automorphic representations weakly contained in the $L^2$ space of automorphic forms. At a spherical place (a finite place where $\pi_v$ is determined by a single Satake parameter), temperedness depends on whether the order $q_v$ of the residue field occurs among the eigenvalues of the Satake parameter in the adjoint representation. If the representation is tempered at one spherical place, it is tempered at all spherical places.
+- **Temperedness at all places**: Consider automorphic representations in the discrete spectrum and those obtained from them by unitary parabolic induction. If such a representation has a Whittaker model at one place where $G$ is quasi-split, it is tempered at every place, including the ramified and archimedean places.
 
-| 主張 | 以前の結果 | 論文 XXI の対象 |
+| Claim | Earlier results | Scope of Paper XXI |
 |---|---|---|
-| 1 つの球素点で緩増加なら、全ての球素点で緩増加 | 離散スペクトルについて Clozel が予測した（結論は全ての素点）。2 次の正則 Siegel カスプ形式（スカラー重み、レベル 1）では、Weissauer の定理などから従う | 保型形式の $L^2$ 空間に弱く含まれる、既約ユニタリ保型表現 |
-| 無限個の素点で緩増加なら、全ての素点で緩増加 | 準分裂群のカスプ保型表現について、Shahidi が 2011 年に予想した | 離散スペクトルと、そこからのユニタリな放物型誘導 |
-| 準分裂な 1 つの素点で Whittaker 模型をもてば、全ての素点で緩増加 | シンプレクティック群と分裂する奇数次直交群の有限素点について、 $\mathrm{GL}_n$ の Ramanujan 予想を仮定した結果がある（Hazeltine、Liu、Lo） | 同上 |
+| Tempered at one spherical place implies tempered at all spherical places | Predicted by Clozel for the discrete spectrum, with the conclusion at all places. For holomorphic Siegel cusp forms of degree 2 (scalar weight, level 1) it follows from a theorem of Weissauer and other results | Irreducible unitary automorphic representations weakly contained in the $L^2$ space of automorphic forms |
+| Tempered at infinitely many places implies tempered at all places | Conjectured by Shahidi in 2011 for cuspidal automorphic representations of quasi-split groups | The discrete spectrum and unitary parabolic induction from it |
+| A Whittaker model at one quasi-split place implies tempered at all places | For finite places of symplectic groups and split odd orthogonal groups there is a result assuming the Ramanujan conjecture for $\mathrm{GL}_n$ (Hazeltine, Liu and Lo) | Same as above |
 
-群 $G$ と数体 $F$ には制限がない。以前の結果は、論文 XXI の序論による。関数体では、 $\mathrm{GL}_n$ の場合を L. Lafforgue が証明している [[LafforgueL02]](/references/#lafforguel02)。
+There is no restriction on the group $G$ or the number field $F$. The earlier results are as described in the introduction of Paper XXI. Over function fields, L. Lafforgue proved the case of $\mathrm{GL}_n$ [[LafforgueL02]](/references/#lafforguel02).
 
-## 緩増加性と Satake パラメータ
+## Temperedness and Satake parameters
 
-$\pi$ を $G(\mathbb A_F)$ の既約ユニタリ保型表現、 $\pi_v$ を素点 $v$ での成分とする。 $\pi_v$ が**緩増加**であるとは、 $\pi_v$ が $L^2(G(F_v))$ に弱く含まれること、つまり $\pi_v$ の行列係数が、 $L^2(G(F_v))$ の行列係数で近似できることをいう。
+Let $\pi$ be an irreducible unitary automorphic representation of $G(\mathbb A_F)$, and let $\pi_v$ be its component at a place $v$. We say that $\pi_v$ is **tempered** if it is weakly contained in $L^2(G(F_v))$, that is, if the matrix coefficients of $\pi_v$ can be approximated by those of $L^2(G(F_v))$.
 
-有限素点 $v$ で、 $\pi_v$ が超特殊（hyperspecial）な極大コンパクト部分群で固定される 0 でないベクトルをもつとき、 $v$ を $\pi$ の**球素点**と呼ぶ。ほとんど全ての有限素点は、 $\pi$ の球素点である。球素点での $\pi_v$ は、Satake パラメータ $s_v$ で決まる。 $G$ が分裂していれば、 $s_v$ は双対群 $\widehat G$ の半単純な共役類で、 $\pi_v$ が緩増加であることは、 $\widehat G$ の表現に $s_v$ を作用させたときの固有値の絶対値が、全て 1 であることと同値である。分裂していない場合は、Frobenius による $\widehat G$ の自己同型も $s_v$ に含める。
+A finite place $v$ is called a **spherical place** of $\pi$ if $\pi_v$ has a nonzero vector fixed by a hyperspecial maximal compact subgroup. Almost all finite places are spherical places of $\pi$. At a spherical place, $\pi_v$ is determined by its Satake parameter $s_v$. If $G$ is split, $s_v$ is a semisimple conjugacy class in the dual group $\widehat G$, and $\pi_v$ is tempered if and only if all eigenvalues of $s_v$ in representations of $\widehat G$ have absolute value 1. If $G$ is not split, $s_v$ also includes the automorphism of $\widehat G$ given by Frobenius.
 
-$\widehat G$ は、共役によって Lie 環 $\mathrm{Lie}\widehat G$ に作用する。これを**随伴表現**という。論文 XXI の判定は、 $s_v$ の随伴表現での固有値を使う。
+The group $\widehat G$ acts on its Lie algebra $\mathrm{Lie}\widehat G$ by conjugation. This action is the **adjoint representation**. The criterion of Paper XXI uses the eigenvalues of $s_v$ in the adjoint representation.
 
-## 例: 固有値 $q_v$ が現れる表現
+## Examples: representations with eigenvalue $q_v$
 
-### $\mathrm{PGL}_2$ の定数関数
+### Constant functions on $\mathrm{PGL}_2$
 
-$G=\mathrm{PGL}_2$ の双対群は $\mathrm{SL}_2(\mathbb C)$ である。定数関数が張る自明な表現は、離散スペクトルに属する。その Satake パラメータは、全ての有限素点で
+The dual group of $G=\mathrm{PGL}_2$ is $\mathrm{SL}_2(\mathbb C)$. The trivial representation, spanned by the constant functions, belongs to the discrete spectrum. At every finite place its Satake parameter is
 
 $$
 s_v=\begin{pmatrix}q_v^{1/2}&0\\0&q_v^{-1/2}\end{pmatrix}
 $$
 
-であり、緩増加でない。随伴表現での固有値は、2 つの固有値の比から $q_v,1,q_v^{-1}$ となり、 $q_v$ が現れる。
+and it is not tempered. The eigenvalues in the adjoint representation are the ratios $q_v,1,q_v^{-1}$ of the two eigenvalues, and $q_v$ occurs among them.
 
-1 つの素点だけで考えると、緩増加でないユニタリ表現には、固有値 $q_v$ をもたないものもある。 $\mathrm{PGL}_2(F_v)$ の**補系列**は、Satake パラメータが $\mathrm{diag}(q_v^r,q_v^{-r})$（ $0\lt r\lt1/2$ ）のユニタリ表現で、随伴表現での固有値は $q_v^{2r},1,q_v^{-2r}$ である。論文 XXI の判定が正しければ、 $L^2$ 空間に弱く含まれる保型表現の、球素点での成分に、補系列は現れない。
+At a single place, a unitary representation that is not tempered need not have the eigenvalue $q_v$. The **complementary series** of $\mathrm{PGL}_2(F_v)$ consists of unitary representations with Satake parameter $\mathrm{diag}(q_v^r,q_v^{-r})$ ($0\lt r\lt1/2$), whose eigenvalues in the adjoint representation are $q_v^{2r},1,q_v^{-2r}$. If the criterion of Paper XXI is correct, the complementary series does not occur as a component at a spherical place of an automorphic representation weakly contained in the $L^2$ space.
 
-### Saito–Kurokawa 型の保型表現
+### Automorphic representations of Saito–Kurokawa type
 
-$G=\mathrm{PGSp}_4$ の双対群は $\mathrm{Sp}_4(\mathbb C)$ である。 $\phi$ を、レベル 1、重み $2k-2$（ $k$ は偶数）の正規化された楕円カスプ固有形式とする。 $\phi$ から、重み $k$ の 2 次の Siegel カスプ形式が得られる（Saito–Kurokawa リフト）。素数 $p$ での $\phi$ の正規化された Satake パラメータを $\alpha,\alpha^{-1}$ とすると、Deligne の定理により $\lvert\alpha\rvert=1$ である。リフトの Satake パラメータを $\mathrm{Sp}_4(\mathbb C)$ の 4 次元表現で表すと、固有値は
+The dual group of $G=\mathrm{PGSp}_4$ is $\mathrm{Sp}_4(\mathbb C)$. Let $\phi$ be a normalized elliptic cuspidal eigenform of level 1 and weight $2k-2$ ($k$ even). From $\phi$ one obtains a Siegel cusp form of degree 2 and weight $k$, the Saito–Kurokawa lift. Let $\alpha,\alpha^{-1}$ be the normalized Satake parameters of $\phi$ at a prime $p$. By Deligne's theorem, $\lvert\alpha\rvert=1$. In the four-dimensional representation of $\mathrm{Sp}_4(\mathbb C)$, the Satake parameter of the lift has eigenvalues
 
 $$
 \alpha,\ \alpha^{-1},\ p^{1/2},\ p^{-1/2}
 $$
 
-となる。リフトはカスプ形式だが、緩増加でない。随伴表現は、4 次元表現の対称積 $\mathrm{Sym}^2$ であり、10 個の固有値は次のようになる。
+The lift is a cusp form, but it is not tempered. The adjoint representation is the symmetric square $\mathrm{Sym}^2$ of the four-dimensional representation, and its 10 eigenvalues are as follows.
 
-| 固有値の積の種類 | 随伴表現での固有値 |
+| Type of product of eigenvalues | Eigenvalues in the adjoint representation |
 |---|---|
-| $\alpha^{\pm1}$ の 2 つの積 | $\alpha^2,\ 1,\ \alpha^{-2}$ |
-| $p^{\pm1/2}$ の 2 つの積 | $p,\ 1,\ p^{-1}$ |
-| $\alpha^{\pm1}$ と $p^{\pm1/2}$ の積 | $\alpha p^{1/2},\ \alpha p^{-1/2},\ \alpha^{-1}p^{1/2},\ \alpha^{-1}p^{-1/2}$ |
+| Products of two of $\alpha^{\pm1}$ | $\alpha^2,\ 1,\ \alpha^{-2}$ |
+| Products of two of $p^{\pm1/2}$ | $p,\ 1,\ p^{-1}$ |
+| Products of $\alpha^{\pm1}$ and $p^{\pm1/2}$ | $\alpha p^{1/2},\ \alpha p^{-1/2},\ \alpha^{-1}p^{1/2},\ \alpha^{-1}p^{-1/2}$ |
 
-ここでも、 $q_v=p$ が固有値になる。絶対値が $p^{1/2}$ の固有値には偏角 $\alpha^{\pm1}$ が付くが、絶対値が $p$ の固有値は、ちょうど $p$ である。
+Here too $q_v=p$ is an eigenvalue. The eigenvalues of absolute value $p^{1/2}$ carry the phases $\alpha^{\pm1}$, but the eigenvalue of absolute value $p$ is exactly $p$.
 
-### Arthur パラメータによる説明
+### Explanation by Arthur parameters
 
-Arthur は、緩増加でない保型表現を、 $\mathrm{SL}_2(\mathbb C)$ を 1 つ加えたパラメータで説明することを提案した [[Arthur89]](/references/#arthur89)。2 つの例では、加えた $\mathrm{SL}_2(\mathbb C)$ の像の元 $\mathrm{diag}(q_v^{1/2},q_v^{-1/2})$ が、固有値 $q_v^{\pm1/2}$ を与える。Arthur の予想を仮定すれば、離散スペクトルに属し、緩増加でない保型表現では、必ず $q_v$ が随伴表現の固有値になる。論文 XXI は、Arthur の $\mathrm{SL}_2(\mathbb C)$ の存在を仮定せずに、固有値 $q_v$ の存在を示す。
+Arthur proposed to account for automorphic representations that are not tempered by parameters with an additional $\mathrm{SL}_2(\mathbb C)$ [[Arthur89]](/references/#arthur89). In the two examples, the element $\mathrm{diag}(q_v^{1/2},q_v^{-1/2})$ in the image of the additional $\mathrm{SL}_2(\mathbb C)$ gives the eigenvalues $q_v^{\pm1/2}$. If one assumes Arthur's conjectures, $q_v$ is always an eigenvalue in the adjoint representation when an automorphic representation in the discrete spectrum is not tempered. Paper XXI shows that the eigenvalue $q_v$ occurs without assuming the existence of Arthur's $\mathrm{SL}_2(\mathbb C)$.
 
-## 論文 XXI の主定理
+## The main theorems of Paper XXI
 
-### 1 つの球素点での判定
+### The criterion at one spherical place
 
-保型形式の $L^2$ 空間に弱く含まれる既約ユニタリ保型表現 $\pi$ を考える。ここでの $L^2$ 空間は、中心のうち正の実数からなる部分が、指定したユニタリ指標で作用するものとする。カスプ保型表現や、離散スペクトルに属する表現は、この条件を満たす。次の 3 つは同値である [[TensorCurveXXI26, 定理 1.1]](/references/#tensorcurvexxi26)。
+Let $\pi$ be an irreducible unitary automorphic representation weakly contained in the $L^2$ space of automorphic forms. Here the part of the center consisting of positive real numbers is required to act on the $L^2$ space by a given unitary character. Cuspidal automorphic representations and representations in the discrete spectrum satisfy this condition. The following three conditions are equivalent [[TensorCurveXXI26, Theorem 1.1]](/references/#tensorcurvexxi26).
 
-1. ある球素点 $v$ で、 $q_v$ は、 $\mathrm{Lie}\widehat G$ への $s_v$ の作用の固有値でない。
-2. ある球素点で、 $\pi_v$ は緩増加である。
-3. 全ての球素点で、 $\pi_v$ は緩増加である。
+1. At some spherical place $v$, $q_v$ is not an eigenvalue of the action of $s_v$ on $\mathrm{Lie}\widehat G$.
+2. At some spherical place, $\pi_v$ is tempered.
+3. At every spherical place, $\pi_v$ is tempered.
 
-### 全ての素点での緩増加性
+### Temperedness at all places
 
-上の定理は、分岐する有限素点と無限素点について何も述べない。離散スペクトルに属する表現と、そこからユニタリな放物型誘導で得られる表現については、次のどちらかが成り立てば、 $\pi_v$ は全ての素点で緩増加である [[TensorCurveXXI26, 定理 1.3]](/references/#tensorcurvexxi26)。
+The theorem above says nothing about ramified finite places or archimedean places. For representations in the discrete spectrum and those obtained from them by unitary parabolic induction, $\pi_v$ is tempered at every place if one of the following holds [[TensorCurveXXI26, Theorem 1.3]](/references/#tensorcurvexxi26).
 
-- $G$ が準分裂であるような、ある 1 つの素点 $w$ で、 $\pi_w$ が Whittaker 模型をもつ。つまり、冪単部分群が非退化な指標で作用する、0 でない線形汎関数（無限素点では連続なもの）をもつ。このとき、 $\pi$ は $w$ で**generic** であるという。
-- $\pi_v$ が、無限個の素点で緩増加である。
+- At some place $w$ where $G$ is quasi-split, $\pi_w$ has a Whittaker model. That is, it has a nonzero linear functional (continuous, if the place is archimedean) on which a unipotent subgroup acts by a nondegenerate character. In this case $\pi$ is said to be **generic** at $w$.
+- $\pi_v$ is tempered at infinitely many places.
 
-$\mathrm{GL}_n$ のカスプ保型表現は、全ての素点で generic なので、1 つ目の条件を満たす。Saito–Kurokawa リフトは緩増加でないので、この定理によれば、 $\mathrm{PGSp}_4$ のどの素点でも generic でない。
+A cuspidal automorphic representation of $\mathrm{GL}_n$ is generic at every place, so it satisfies the first condition. Since Saito–Kurokawa lifts are not tempered, the theorem implies that they are not generic at any place of $\mathrm{PGSp}_4$.
 
-球素点 $v$ で $\pi_v$ が generic なら、
+If $\pi_v$ is generic at a spherical place $v$, then
 
 $$
 \det(1-q_v^{-1}\mathrm{Ad}(s_v)\mid\mathrm{Lie}\widehat G)\ne0
 $$
 
-である [[TensorCurveXXI26, 系 44.3]](/references/#tensorcurvexxi26)。これは、 $q_v$ が随伴表現での固有値でないことを意味する。したがって、球素点で generic なら、1 つ目の定理の条件が成り立つ。
+[[TensorCurveXXI26, Corollary 44.3]](/references/#tensorcurvexxi26). This means that $q_v$ is not an eigenvalue in the adjoint representation. A representation that is generic at a spherical place therefore satisfies the condition of the first theorem.
 
-## 球素点での判定の証明の考え方
+## Idea of the proof at spherical places
 
-### 1 つのパラメータが全ての素点を結びつける
+### One parameter links all places
 
-論文 XXI は、まず、 $\pi$ の全ての球素点での Satake パラメータを、1 つの連続準同型
+Paper XXI first describes the Satake parameters of $\pi$ at all its spherical places by a single continuous homomorphism
 
 $$
 \Psi_\pi:Z_F\longrightarrow\widehat G\rtimes\Gamma
 $$
 
-で表す [[TensorCurveXXI26, 定理 26.1]](/references/#tensorcurvexxi26)。 $Z_F=\mathbb R\times K_F$ は大域 Langlands 群（[数論的テンソル曲線](/arithmetic-tensor-curve/curve/)の対称性の群）、 $\Gamma$ は $\widehat G$ への Galois 作用の像（有限群）である。 $\mathrm{GL}_n$ の[カスプ保型表現に対応する $Z_F$ の表現](/langlands-correspondence/cusp-forms/)と同じ役割をし、論文 XXI では、 $\mathcal C_F$ の切断を独立に動かして、 $Z_F$ の複数の元での値を同時に測ることで作る。有限素点 $v$ の閉軌道を 1 周して出発点に戻す元を $z_v=(\log q_v,h_v)\in\mathbb R\times K_F$ とすると、 $s_v$ は $\Psi_\pi(z_v^{-1})$ の共役類である。
+[[TensorCurveXXI26, Theorem 26.1]](/references/#tensorcurvexxi26). Here $Z_F=\mathbb R\times K_F$ is the global Langlands group, the symmetry group of the [arithmetic tensor curve](/arithmetic-tensor-curve/curve/), and $\Gamma$ is the image of the Galois action on $\widehat G$, a finite group. The homomorphism plays the same role as the [representation of $Z_F$ corresponding to a cuspidal automorphic representation](/langlands-correspondence/cusp-forms/) of $\mathrm{GL}_n$. Paper XXI constructs it by moving sections of $\mathcal C_F$ independently and measuring the values at several elements of $Z_F$ simultaneously. Let $z_v=(\log q_v,h_v)\in\mathbb R\times K_F$ be the element that goes once around the closed orbit of a finite place $v$ and returns to the starting point. Then $s_v$ is the conjugacy class of $\Psi_\pi(z_v^{-1})$.
 
-$\pi$ は緩増加とは限らないので、 $\Psi_\pi$ の像は有界とは限らない。絶対値を変えるのは $\mathbb R$ 成分だけで、その作用は、固有値が実数の元 $\xi\in\mathrm{Lie}\widehat G$ で表される。
+Since $\pi$ need not be tempered, the image of $\Psi_\pi$ need not be bounded. Absolute values change only through the component $\mathbb R$, and its action is described by an element $\xi\in\mathrm{Lie}\widehat G$ with real eigenvalues.
 
 $$
 \Psi_\pi(t,k)=e^{-t\xi}c(t,k)
 $$
 
-$c$ は、像がコンパクトな閉包をもつ準同型で、 $\xi$ と可換である。 $c_v=c(z_v^{-1})$ とおくと、 $s_v$ は $q_v^{\xi}c_v$ の共役類になる。 $\mathrm{PGL}_2$ の定数関数では、 $\xi=\mathrm{diag}(1/2,-1/2)$、 $c_v=1$ である。
+Here $c$ is a homomorphism whose image has compact closure, and it commutes with $\xi$. With $c_v=c(z_v^{-1})$, $s_v$ is the conjugacy class of $q_v^{\xi}c_v$. For the constant functions on $\mathrm{PGL}_2$, $\xi=\mathrm{diag}(1/2,-1/2)$ and $c_v=1$.
 
-$\xi$ は素点によらない。随伴表現を $\xi$ の固有値 $a$ で分けると、 $a$ の部分での $s_v$ の固有値の絶対値は $q_v^a$ である。したがって、緩増加であることは $\xi=0$ と同値であり、1 つの球素点で分かれば、全ての球素点で分かる。条件 2 と 3 の同値は、ここから従う。
+The element $\xi$ does not depend on the place. Decompose the adjoint representation by the eigenvalues $a$ of $\xi$. On the part belonging to $a$, the eigenvalues of $s_v$ have absolute value $q_v^a$. Temperedness is therefore equivalent to $\xi=0$, and once it is known at one spherical place it is known at all of them. This gives the equivalence of conditions 2 and 3.
 
-### 固有値 $q_v$ が現れる理由
+### Why the eigenvalue $q_v$ occurs
 
-条件 1 との同値を示すには、 $\xi\ne0$ のとき、全ての球素点で $q_v$ が固有値になることを示す必要がある。論文 XXI は、球素点の超特殊な極大コンパクト部分群で固定されるベクトルを、別のコンパクト部分群の指標に射影し、その長さの 2 乗を 2 通りに評価する。1 つは Satake の理論による局所的な計算で、 $s_v$ の固有値の式になる。もう 1 つは、保型形式の $L^2$ 空間全体で成り立つ大域的な上限である。
+To prove the equivalence with condition 1, one must show that if $\xi\ne0$, then $q_v$ is an eigenvalue at every spherical place. Paper XXI takes a vector fixed by a hyperspecial maximal compact subgroup at a spherical place, projects it to a character of another compact subgroup, and evaluates the squared length of the projection in two ways. One is a local computation by Satake's theory, which gives an expression in the eigenvalues of $s_v$. The other is a global upper bound valid on the whole $L^2$ space of automorphic forms.
 
-固有値に $q_v$ がちょうど現れる場合を除くと、 $\xi\ne0$ のとき、局所的な計算の値は、 $F_v=\mathbb Q_p$ である球素点で $p$ を大きくすると大域的な上限を超える [[TensorCurveXXI26, 定理 29.3、定理 46.1]](/references/#tensorcurvexxi26)。 $c_v$ は 1 つの準同型 $c$ の値なので、ある球素点で固有値が $q_v$ からずれていれば、同じようにずれた素数がいくらでも大きいところに現れる。したがって、1 つの球素点でずれていれば、矛盾が生じる。
+Suppose that $\xi\ne0$. Except when $q_v$ occurs exactly as an eigenvalue, the locally computed value exceeds the global upper bound at spherical places with $F_v=\mathbb Q_p$ as $p$ grows [[TensorCurveXXI26, Theorem 29.3, Theorem 46.1]](/references/#tensorcurvexxi26). The $c_v$ are values of a single homomorphism $c$. If the eigenvalue deviates from $q_v$ at some spherical place, there are therefore arbitrarily large primes with a similar deviation. A deviation at a single spherical place thus leads to a contradiction.
 
-## 分岐する素点と無限素点
+## Ramified and archimedean places
 
-球素点以外では、 $\Psi_\pi$ と局所表現 $\pi_v$ の関係が、Satake パラメータだけでは決まらない。 $\mathrm{PGL}_2(F_v)$ の自明な表現と Steinberg 表現は、同じ可約な主系列表現の成分で、Frobenius の固有値は、どちらも $q_v^{1/2}$ と $q_v^{-1/2}$ である。しかし、Steinberg 表現だけが緩増加である（[2 つの表現のパラメータの比較](/reductive-groups/functoriality-and-multiplicity/#局所パラメータを丸ごと保つ移送)）。
+Outside the spherical places, Satake parameters alone do not determine the relation between $\Psi_\pi$ and the local representation $\pi_v$. The trivial representation and the Steinberg representation of $\mathrm{PGL}_2(F_v)$ are constituents of the same reducible principal series representation, and for both the Frobenius eigenvalues are $q_v^{1/2}$ and $q_v^{-1/2}$. But only the Steinberg representation is tempered ([comparison of the parameters of the two representations](/reductive-groups/functoriality-and-multiplicity/#局所パラメータを丸ごと保つ移送)).
 
-このため、定理 1.3 の証明では、ほとんど全ての素点での情報から、残りの素点での情報を導く段階が別に必要になる。論文 XXI は、次の 2 つの主張を、 $\widehat G$ のルートの個数についての帰納法で示す [[TensorCurveXXI26, §1.5]](/references/#tensorcurvexxi26)。
+The proof of Theorem 1.3 therefore needs a separate step that passes from information at almost all places to information at the remaining ones. Paper XXI shows the following two statements by induction on the number of roots of $\widehat G$ [[TensorCurveXXI26, §1.5]](/references/#tensorcurvexxi26).
 
-1. ほとんど全ての素点で緩増加なら、全ての素点で緩増加である。
-2. 1 つの素点で generic なら、ほとんど全ての素点で緩増加である。
+1. If a representation is tempered at almost all places, it is tempered at all places.
+2. If a representation is generic at one place, it is tempered at almost all places.
 
-無限個の素点で緩増加な場合は、球素点での判定から、ほとんど全ての素点で緩増加だと分かるので、(1) に帰着する。
+If a representation is tempered at infinitely many places, the criterion at spherical places shows that it is tempered at almost all places, which reduces this case to statement 1.
 
-証明では、体を拡大して必要な性質を複数の素点で同時にもつ保型表現を作り、保型表現の指標の和の増大の速さを 2 通りに評価する。緩増加でない成分があると、2 つの評価は両立しない。
+The proof extends the field to construct an automorphic representation that has the required properties at several places at once, and then estimates the growth of sums of characters of automorphic representations in two ways. If some component is not tempered, the two estimates are incompatible.
 
-## 示されていない部分
+## What is not shown
 
-- 定理 1.1 は、保型形式の $L^2$ 空間に弱く含まれることを仮定する。関手性で扱う保型表現には、 $L^2$ 空間に現れないものも含まれるが、それらは対象にならない。
-- $\Psi_\pi$ の一意性は、 $Z_F$ の元ごとに共役を選んでよいという弱い意味でしか述べられていない。元ごとには共役でも、準同型としては共役でない場合がある（[元ごとの共役と準同型の共役](/reductive-groups/exceptional-groups/#元ごとの共役と準同型の共役)）。
-- 緩増加でない保型表現に対応する Arthur パラメータは、論文 XXII が扱う（[重複度の公式](/reductive-groups/functoriality-and-multiplicity/#重複度の公式)）。
-
-
+- Theorem 1.1 assumes weak containment in the $L^2$ space of automorphic forms. Some of the automorphic representations considered in functoriality do not occur in the $L^2$ space, and the theorem does not apply to them.
+- The uniqueness of $\Psi_\pi$ is stated only in the weak sense that the conjugation may be chosen separately for each element of $Z_F$. Homomorphisms that are conjugate element by element need not be conjugate as homomorphisms ([elementwise conjugacy and conjugacy of homomorphisms](/reductive-groups/exceptional-groups/#元ごとの共役と準同型の共役)).
+- Arthur parameters corresponding to automorphic representations that are not tempered are treated in Paper XXII ([the multiplicity formula](/reductive-groups/functoriality-and-multiplicity/#重複度の公式)).

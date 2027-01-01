@@ -1,82 +1,76 @@
 ---
-title: "3 次元多様体の Langlands 双対性と Donaldson–Thomas 理論"
+title: "Langlands duality for 3-manifolds and Donaldson–Thomas theory"
 ---
 
-幾何学的 Langlands 対応は、曲線（実 2 次元の曲面）に圏を対応させ、その圏同値を主張する。同じ双対性を閉 3 次元多様体 $M$ で考えると、圏の代わりに**ベクトル空間**が現れ、予想は $G$ と $\widehat G$ のベクトル空間の同型になる。3d Langlands と呼ばれるこの予想には、skein 加群による形と、Donaldson–Thomas（DT）理論による形がある。どちらも一般には証明されていない。
+The geometric Langlands correspondence assigns categories to a curve, which is a surface of real dimension 2, and claims that they are equivalent. When the same duality is considered on a closed 3-manifold $M$, **vector spaces** take the place of categories, and the conjecture becomes an isomorphism between the vector spaces for $G$ and $\widehat G$. This conjecture, called 3d Langlands, has one form in terms of skein modules and another in terms of Donaldson–Thomas (DT) theory. Neither has been proved in general.
 
-数体は、数論的位相幾何では 3 次元多様体の類似である（[結び目と素数の類似](/background/knots-and-primes/)）。そのため、数体の Langlands 対応に次元が合うのは、曲面の圏同値よりもこちらである。
+In arithmetic topology, number fields are analogues of 3-manifolds ([The analogy between knots and primes](/background/knots-and-primes/)). In dimension, the Langlands correspondence for number fields therefore matches this conjecture and not the equivalence of categories for surfaces.
 
+## Dimensions and the objects attached to them
 
+Kapustin and Witten explained the geometric Langlands correspondence as a duality of four-dimensional gauge theories [[KapustinWitten07]](/references/#kapustinwitten07). A four-dimensional topological field theory assigns vector spaces to 3-manifolds and categories to 2-manifolds. Ben-Zvi, Sakellaridis and Venkatesh placed arithmetic objects in the same table [[BZSV24, Table 1.3.1]](/references/#bzsv24).
 
-## 次元と、対応する対象
-
-Kapustin と Witten は、幾何学的 Langlands 対応を、4 次元のゲージ理論の双対性として説明した [[KapustinWitten07]](/references/#kapustinwitten07)。4 次元の位相的場の理論は、3 次元多様体にベクトル空間を、2 次元多様体に圏を対応させる。Ben-Zvi、Sakellaridis、Venkatesh は、数論の対象も同じ表に並べた [[BZSV24, 表 1.3.1]](/references/#bzsv24)。
-
-| 次元 | 位相幾何 | 数論での類似 | 付随する代数的対象 |
+| Dimension | Topology | Arithmetic analogue | Attached algebraic object |
 |---|---|---|---|
-| 3 | 閉 3 次元多様体 | 数体、有限体上の曲線の関数体 | ベクトル空間（保型形式の空間） |
-| 2 | 閉曲面 | $\overline{\mathbb F}_q$ 上の曲線の関数体 | 圏（保型的な層の圏） |
-| 2 | 閉曲面 | 局所体 $F_v$ | 圏（ $G(F_v)$ の表現の圏） |
+| 3 | Closed 3-manifold | Number field, function field of a curve over a finite field | Vector space (the space of automorphic forms) |
+| 2 | Closed surface | Function field of a curve over $\overline{\mathbb F}_q$ | Category (the category of automorphic sheaves) |
+| 2 | Closed surface | Local field $F_v$ | Category (the category of representations of $G(F_v)$) |
 
-$\mathbb F_q$ 上の曲線は、 $\overline{\mathbb F}_q$ 上の曲線を Frobenius で貼り合わせた写像トーラスとみなされる [[BZSV24, 付録 D.5]](/references/#bzsv24)。圏の Frobenius の跡をとって保型形式の空間を得る手順（[幾何学的 Langlands 予想](/history/geometric/#関数体-圏同値から保型形式へ)）は、曲面の圏から写像トーラスのベクトル空間を得る操作にあたる。
+A curve over $\mathbb F_q$ is regarded as a mapping torus, glued from a curve over $\overline{\mathbb F}_q$ by Frobenius [[BZSV24, Appendix D.5]](/references/#bzsv24). The passage from a category to the space of automorphic forms by the trace of Frobenius ([History of the geometric Langlands conjecture](/history/geometric/#関数体-圏同値から保型形式へ)) corresponds to the operation that obtains the vector space of the mapping torus from the category of the surface.
 
-[結び目と素数の類似](/background/knots-and-primes/) は、この表の作用素にも及ぶ。素点での Hecke 作用素は、 $M\times[0,1]$ の中に、結び目に沿って線状の欠陥（line defect）を置く操作にあたる [[BZSV24, 注意 1.3.1]](/references/#bzsv24)。
+[The analogy between knots and primes](/background/knots-and-primes/) extends to the operators in this table. A Hecke operator at a place corresponds to inserting a line defect along a knot in $M\times[0,1]$ [[BZSV24, Remark 1.3.1]](/references/#bzsv24).
 
-## skein 加群による予想
+## The conjecture in terms of skein modules
 
-閉 3 次元多様体 $M$ の **skein 加群** $\mathrm{Sk}_{G,q}(M)$ は、 $M$ の中の、量子群 $U_q\mathfrak g$ の表現でラベルを付けたリボングラフが張る空間を、局所的な関係式で割ったものである。 $G=\mathrm{SL}_2$ では Kauffman bracket skein 加群になる。 $q=1$ では、 $\pi_1(M)\to G$ の指標多様体上の関数環になる。
+The **skein module** $\mathrm{Sk}_{G,q}(M)$ of a closed 3-manifold $M$ is the space spanned by ribbon graphs in $M$ labeled by representations of the quantum group $U_q\mathfrak g$, modulo local relations. For $G=\mathrm{SL}_2$ it is the Kauffman bracket skein module. At $q=1$ it becomes the ring of functions on the character variety of homomorphisms $\pi_1(M)\to G$.
 
-Jordan は、Ben-Zvi、Gunningham、Safronov との共同の予想として、次を述べた [[Jordan23, 予想 1.1]](/references/#jordan23)。 $G$ が半単純で $q$ が一般のとき、
+Jordan stated the following as a joint conjecture with Ben-Zvi, Gunningham and Safronov [[Jordan23, Conjecture 1.1]](/references/#jordan23). If $G$ is semisimple and $q$ is generic, then
 
 $$
 \mathrm{Sk}_{G,q}(M)\simeq\mathrm{Sk}_{\widehat G,\widehat q}(M)
 $$
 
-となる。 $q$ と $\widehat q$ の関係は、[量子幾何学的 Langlands 予想](/history/geometric/#量子幾何学的-langlands-予想) のレベルの関係と同じ形である。一般の $q$ では有限次元になる（Witten が予想し、Gunningham、Jordan、Safronov が証明した [[Jordan23, 注意 1.2]](/references/#jordan23)）ので、予想は 2 つの整数（次元）が等しいという主張にもなる。
+The relation between $q$ and $\widehat q$ has the same form as the relation between levels in the [quantum geometric Langlands conjecture](/history/geometric/#量子幾何学的-langlands-予想). For generic $q$ the spaces are finite-dimensional (conjectured by Witten and proved by Gunningham, Jordan and Safronov [[Jordan23, Remark 1.2]](/references/#jordan23)), so the conjecture also asserts the equality of two integers, their dimensions.
 
-- **A 型の証拠**: 曲面と円周の積 $\Sigma\times S^1$ の $\mathrm{SL}_2$ と $\mathrm{PGL}_2$、3 次元トーラス $T^3$ の $\mathrm{SL}_N$ と $\mathrm{PGL}_N$（ $N$ は素数）などで、両辺の次元を計算して確認したとされる [[Jordan23, §5]](/references/#jordan23)。一部の証明は、当時未公開の論文による。
-- **反証の可能性**: Pei は、ゲージ理論による計算から、A 型以外では $T^3$ でも次元が一致しないことが多いと予測した。この不一致について 3 つの解釈を挙げ、もとの形の予想は B 型と C 型の組などで成り立たず、't Hooft 作用素を加えて空間を広げれば双対性が回復する、という解釈が好ましいとしている。ただし、正式な立場はとらないと断っている [[Pei26, §1、§3]](/references/#pei26)。物理的な議論で、数学の証明ではない。
+- **Evidence in type A**: The dimensions of both sides are reported to have been computed and found equal for $\mathrm{SL}_2$ and $\mathrm{PGL}_2$ on products $\Sigma\times S^1$ of a surface and a circle, for $\mathrm{SL}_N$ and $\mathrm{PGL}_N$ ($N$ prime) on the 3-torus $T^3$, and in other cases [[Jordan23, §5]](/references/#jordan23). Some of the proofs rely on papers that were unpublished at the time.
+- **Possible failure**: From gauge-theoretic computations, Pei predicted that outside type A the dimensions often disagree, even for $T^3$. Pei lists three interpretations of the disagreement and prefers the one in which the conjecture in its original form fails, for example, for the pair of types B and C, and duality is restored when the spaces are enlarged by adding 't Hooft operators, but declines to take an official stance [[Pei26, §1, §3]](/references/#pei26). The argument is physical and is not a mathematical proof.
 
-## Donaldson–Thomas 理論による予想
+## The conjecture in terms of Donaldson–Thomas theory
 
-**DT 不変量**は、もとは 3 次元 Calabi–Yau 多様体上の層を数える不変量である。層のモジュライは、局所的に、ある関数 $f$ の臨界点の集合として書ける。cohomological DT 理論は、 $f$ の消滅サイクルを貼り合わせた偏屈層（**DT 層**）を作り、数の代わりにそのコホモロジーを調べる。
+**DT invariants** were originally invariants that count sheaves on Calabi–Yau threefolds. The moduli of sheaves can be written locally as the critical locus of a function $f$. Cohomological DT theory glues the vanishing cycles of $f$ into a perverse sheaf, the **DT sheaf**, and studies its cohomology instead of a number.
 
-3 次元多様体にも同じ構造がある。 $G$ 局所系のモジュライスタック $\mathrm{Loc}_G(M)$ は、Poincaré 双対性から $(-1)$ シフトシンプレクティック構造をもち、DT 層 $\varphi_G$ が定まる。Calabi–Yau 多様体では、Serre 双対性が同じ役割を果たす [[Kaubrys24, §1]](/references/#kaubrys24)。
+3-manifolds have the same structure. By Poincaré duality, the moduli stack $\mathrm{Loc}_G(M)$ of $G$-local systems has a $(-1)$-shifted symplectic structure, and a DT sheaf $\varphi_G$ is defined. For Calabi–Yau threefolds, Serre duality plays the same role [[Kaubrys24, §1]](/references/#kaubrys24).
 
-Safronov は次を予想した [[Kaubrys24, 予想 1]](/references/#kaubrys24)、[[BDINKP25, §1.2.19]](/references/#bdinkp25)。
+Safronov conjectured the following [[Kaubrys24, Conjecture 1]](/references/#kaubrys24), [[BDINKP25, §1.2.19]](/references/#bdinkp25).
 
 $$
 H^*(\mathrm{Loc}_G(M),\varphi_G)\simeq H^*(\mathrm{Loc}_{\widehat G}(M),\varphi_{\widehat G})
 $$
 
-| 結果 | 内容 |
+| Result | Content |
 |---|---|
-| Kaubrys | $M=T^3$、 $\mathrm{SL}_n$ と $\mathrm{PGL}_n$（ $n$ は素数）で証明した [[Kaubrys24, 定理 1.5]](/references/#kaubrys24) |
-| Kinjo、Park、Safronov | Levi 部分群から $G$ への放物型誘導を構成した。幾何学的 Langlands 対応の Eisenstein 級数関手の、3 次元での類似である [[KinjoParkSafronov24, §1]](/references/#kinjoparksafronov24) |
-| Bu、Davison、Ibáñez Núñez、Kinjo、Pădurariu | コホモロジーを、有限次元の **BPS コホモロジー** と Levi 部分群からの寄与に分解した。3d Langlands 双対性を BPS コホモロジーの同型として述べ直した [[BDINKP25, 予想 10.3.33]](/references/#bdinkp25) |
-| Hennecart、Kinjo | 上の分解を、向きづけられた閉 3 次元多様体の指標スタック一般へ拡張し、もとの予想を BPS コホモロジーの比較に帰着した [[HennecartKinjo25, 要旨]](/references/#hennecartkinjo25) |
+| Kaubrys | Proved the conjecture for $M=T^3$ and the groups $\mathrm{SL}_n$ and $\mathrm{PGL}_n$ ($n$ prime) [[Kaubrys24, Theorem 1.5]](/references/#kaubrys24) |
+| Kinjo, Park, Safronov | Constructed parabolic induction from Levi subgroups to $G$. It is a three-dimensional analogue of the Eisenstein series functor of the geometric Langlands correspondence [[KinjoParkSafronov24, §1]](/references/#kinjoparksafronov24) |
+| Bu, Davison, Ibáñez Núñez, Kinjo, Pădurariu | Decomposed the cohomology into the finite-dimensional **BPS cohomology** and contributions from Levi subgroups. Restated 3d Langlands duality as an isomorphism of BPS cohomology [[BDINKP25, Conjecture 10.3.33]](/references/#bdinkp25) |
+| Hennecart, Kinjo | Extended this decomposition to character stacks of oriented closed 3-manifolds in general, and reduced the original conjecture to a comparison of BPS cohomology [[HennecartKinjo25, abstract]](/references/#hennecartkinjo25) |
 
-## 2 つの予想の関係
+## Relation between the two conjectures
 
-Gunningham と Safronov は、一般の $q$ の skein 加群が、表現多様体 $R_G(M)=\mathrm{Hom}(\pi_1(M),G)$ の DT 層の 0 次コホモロジーから得られると予想した [[GunninghamSafronov23, 予想 C]](/references/#gunninghamsafronov23)。ある整数 $d$ について、
+Gunningham and Safronov conjectured that skein modules for generic $q$ are obtained from the cohomology in degree 0 of the DT sheaf on the representation variety $R_G(M)=\mathrm{Hom}(\pi_1(M),G)$ [[GunninghamSafronov23, Conjecture C]](/references/#gunninghamsafronov23). For some integer $d$,
 
 $$
 \mathrm{Sk}^{\mathrm{gen}}_G(M)\simeq H^0(R_G(M),\varphi_{R_G(M)})\otimes_{\mathbb C}\mathbb C(q^{1/d})
 $$
 
-となる。 $G=\mathrm{SL}_2$ では、右辺のコホモロジーは Abouzaid と Manolescu の $\mathrm{SL}(2,\mathbb C)$ Floer コホモロジーの枠つきの形である [[AbouzaidManolescu20]](/references/#abouzaidmanolescu20)。
+For $G=\mathrm{SL}_2$ the cohomology on the right-hand side is the framed version of the $\mathrm{SL}(2,\mathbb C)$ Floer cohomology of Abouzaid and Manolescu [[AbouzaidManolescu20]](/references/#abouzaidmanolescu20).
 
-skein 加群は 0 次の部分だけを見る。DT 理論による予想は、skein 加群を導来化したものの双対性と同値かもしれない、とされている [[BDINKP25, 注意 10.3.37]](/references/#bdinkp25)。Pei の予測した不一致が DT 理論の側の予想に反するかは、ここで挙げた文献からは分からない。
+Skein modules see only the part in degree 0. It has been suggested that the conjecture in terms of DT theory may be equivalent to a duality for a derived version of skein modules [[BDINKP25, Remark 10.3.37]](/references/#bdinkp25). The works cited here do not tell us whether the disagreement predicted by Pei contradicts the conjecture on the DT side.
 
-## 数体の Langlands 対応との関係
+## Relation to the Langlands correspondence for number fields
 
-**期待できる主張の形**: 曲面の圏同値を数体へ直接移すのではなく、ベクトル空間の同型を求めるのが、この類比の示す方向である。[数体で圏同値を述べにくい](/history/geometric/#数体-圏同値を述べるための対象がない) ことと整合する。Jordan も、保型形式の空間と、数論的な指標多様体上の関数の空間が、どちらも数体に付随するベクトル空間だという点を、予想の動機に挙げている [[Jordan23, §1]](/references/#jordan23)。
+**The form of statement to expect**: The analogy points toward an isomorphism of vector spaces, and not toward a direct transfer of the equivalence of categories for surfaces to number fields. This is consistent with the fact that [an equivalence of categories is hard to state over number fields](/history/geometric/#数体-圏同値を述べるための対象がない). Jordan, too, gives as a motivation for the conjecture that the space of automorphic forms and the space of functions on an arithmetic character variety are both vector spaces attached to a number field [[Jordan23, §1]](/references/#jordan23).
 
-**対応の弱いところ**
+**Where the analogy is weak**
 
-- **素数にあたる結び目**: 数体では、Hecke 作用素が素点ごとにあり、固有値で保型表現を分ける。上の 2 つの予想は、結び目ごとの作用素の固有値についての主張を含まない。
-- **量子パラメータ**: $q$ の数論的な意味は分かっていない。Jordan は、量子版の数論的 Langlands 双対性に意味を付けられるかを、未解決の問いとして挙げた [[Jordan23, 問い 1.3]](/references/#jordan23)。
-
-
-
-
+- **Knots as primes**: A number field has Hecke operators at each place, and their eigenvalues separate automorphic representations. The two conjectures above make no statement about eigenvalues of operators attached to individual knots.
+- **The quantum parameter**: The arithmetic meaning of $q$ is not known. Jordan poses as an open question whether a quantum version of arithmetic Langlands duality can be given a meaning [[Jordan23, Question 1.3]](/references/#jordan23).

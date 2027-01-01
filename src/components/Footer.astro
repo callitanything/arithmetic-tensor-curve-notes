@@ -1,7 +1,7 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
-const english = Astro.currentLocale === 'en';
-const about = import.meta.env.BASE_URL.replace(/\/$/, '') + (english ? '/en/about/' : '/about/');
+const english = Astro.currentLocale !== 'ja';
+const about = import.meta.env.BASE_URL.replace(/\/$/, '') + (english ? '/about/' : '/ja/about/');
 const license = `https://creativecommons.org/licenses/by/4.0/deed.${english ? 'en' : 'ja'}`;
 ---
 

@@ -1,74 +1,72 @@
 ---
-title: "保型表現と Galois 表現"
+title: "Automorphic and Galois representations"
 ---
 
-Langlands 予想は、解析的な概念である保型表現と、代数的な概念である Galois 表現を、素数ごとの固有値を手がかりに対応させる。以下では、この対応を述べるのに使う用語を定義する。
+The Langlands conjectures match automorphic representations, which are analytic, with Galois representations, which are algebraic, by comparing their eigenvalues at each prime. This page defines the terms needed to state the correspondence.
 
-主な参考文献は [[BuzzardGee10]](/references/#buzzardgee10)、[[Calegari21]](/references/#calegari21)、[[Frenkel05]](/references/#frenkel05) である。
+The main references are [[BuzzardGee10]](/references/#buzzardgee10), [[Calegari21]](/references/#calegari21) and [[Frenkel05]](/references/#frenkel05).
 
+## Starting point: elliptic curves and modular forms
 
-
-## 出発点: 楕円曲線とモジュラー形式
-
-$\mathbb Q$ 上の楕円曲線 $E$ について、よい還元をもつ素数 $p$ ごとに
+Let $E$ be an elliptic curve over $\mathbb Q$. For each prime $p$ of good reduction put
 
 $$
 a_p(E)=p+1-\#E(\mathbb F_p)
 $$
 
-とおく。モジュラリティ定理は、重み 2 の Hecke 固有形式 $f=\sum a_n q^n$ で、ほとんど全ての $p$ で $a_p(f)=a_p(E)$ となるものがあると述べる。
+The modularity theorem states that there is a Hecke eigenform $f=\sum a_n q^n$ of weight 2 with $a_p(f)=a_p(E)$ for almost all $p$.
 
-- $a_p(E)$ は、 $E$ の Tate 加群に作用する Frobenius の跡である（Galois 側）。
-- $a_p(f)$ は、Hecke 作用素 $T_p$ の固有値である（保型側）。
+- $a_p(E)$ is the trace of Frobenius acting on the Tate module of $E$ (the Galois side).
+- $a_p(f)$ is the eigenvalue of the Hecke operator $T_p$ (the automorphic side).
 
-Langlands 対応は、この一致を任意の階数 $n$ へ一般化する。
+The Langlands correspondence generalizes this equality to arbitrary rank $n$.
 
-## 保型表現と Satake パラメータ
+## Automorphic representations and Satake parameters
 
-$F$ を大域体（数体、または有限体上の曲線の関数体）、 $\mathbb A_F$ をアデール環とする。
+Let $F$ be a global field, that is, a number field or the function field of a curve over a finite field, and let $\mathbb A_F$ be its ring of adeles.
 
-**保型表現**とは、商空間 $\mathrm{GL}_n(F)\backslash\mathrm{GL}_n(\mathbb A_F)$ 上の保型形式の空間に、部分商として現れる $\mathrm{GL}_n(\mathbb A_F)$ の既約表現 $\pi$ である。全ての真の放物型部分群に沿う定数項が消える関数からなるとき、**カスプ的**という。
+An **automorphic representation** is an irreducible representation $\pi$ of $\mathrm{GL}_n(\mathbb A_F)$ that occurs as a subquotient of the space of automorphic forms on the quotient $\mathrm{GL}_n(F)\backslash\mathrm{GL}_n(\mathbb A_F)$. It is **cuspidal** if it consists of functions whose constant terms along all proper parabolic subgroups vanish.
 
-$\pi$ は局所成分のテンソル積 $\pi=\bigotimes'_v\pi_v$ に分解する。ほとんど全ての有限素点 $v$ で、 $\pi_v$ は $\mathrm{GL}_n(\mathcal O_v)$ で固定される 0 でないベクトルをもつ（**不分岐**）。
+An automorphic representation $\pi$ decomposes as a tensor product $\pi=\bigotimes'_v\pi_v$ of local components. At almost all finite places $v$, the component $\pi_v$ has a nonzero vector fixed by $\mathrm{GL}_n(\mathcal O_v)$, and is then called **unramified**.
 
-**Satake パラメータ**: 不分岐な $\pi_v$ は、 $n$ 個の 0 でない複素数の重複集合 $A_v(\pi)=\lbrace\alpha_{v,1},\dots,\alpha_{v,n}\rbrace$ で決まる。これは $\mathrm{GL}_n(\mathbb C)$ の半単純共役類とみなせる。 $n=2$ で $f$ が重み $k$ の固有形式のとき、正規化を除いて $\alpha_{p,1}+\alpha_{p,2}=a_p(f)/p^{(k-1)/2}$ となる。
+**Satake parameters**: An unramified $\pi_v$ is determined by a multiset $A_v(\pi)=\lbrace\alpha_{v,1},\dots,\alpha_{v,n}\rbrace$ of $n$ nonzero complex numbers, which can be viewed as a semisimple conjugacy class in $\mathrm{GL}_n(\mathbb C)$. When $n=2$ and $f$ is an eigenform of weight $k$, we have $\alpha_{p,1}+\alpha_{p,2}=a_p(f)/p^{(k-1)/2}$ up to normalization.
 
-**isobaric 和**: カスプ保型表現 $\pi_1,\dots,\pi_r$ から作る $\pi_1\boxplus\cdots\boxplus\pi_r$ は、Satake パラメータの重複集合の和をもつ保型表現である。Galois 側の直和にあたる。
+**Isobaric sums**: From cuspidal automorphic representations $\pi_1,\dots,\pi_r$ one forms $\pi_1\boxplus\cdots\boxplus\pi_r$, an automorphic representation whose Satake parameters are the union, with multiplicity, of those of the summands. It corresponds to the direct sum on the Galois side.
 
-## ℓ 進 Galois 表現
+## ℓ-adic Galois representations
 
-$\ell$ 進表現とは、連続な準同型 $\rho:G_F\to\mathrm{GL}_n(\overline{\mathbb Q}_\ell)$ である。素点 $v$ で不分岐なら、Frobenius $\Phi_v$ の共役類の像の固有多項式が定まる。
+An $\ell$-adic representation is a continuous homomorphism $\rho:G_F\to\mathrm{GL}_n(\overline{\mathbb Q}_\ell)$. If it is unramified at a place $v$, the characteristic polynomial of the image of the conjugacy class of the Frobenius $\Phi_v$ is well defined.
 
-数体では、代数多様体のエタールコホモロジーに現れる表現は次の 2 つの条件を満たす。両方を満たす表現を**幾何的**という。
+Over a number field, the representations that occur in the étale cohomology of algebraic varieties satisfy the following two conditions. A representation satisfying both is called **geometric**.
 
-1. 有限個を除く素点で不分岐である。
-2. $\ell$ の上の素点で de Rham である（ $p$ 進 Hodge 理論の条件）。
+1. It is unramified outside a finite set of places.
+2. It is de Rham at the places above $\ell$ (a condition from $p$-adic Hodge theory).
 
-**Fontaine–Mazur 予想**は、逆に、既約で幾何的な Galois 表現は代数多様体のコホモロジーから Tate 捻りを除いて得られると述べる（[モチーフと Fontaine–Mazur 予想](/background/motives-and-fontaine-mazur/)）。
+Conversely, the **Fontaine–Mazur conjecture** states that every irreducible geometric Galois representation arises, up to a Tate twist, from the cohomology of an algebraic variety ([Motives and the Fontaine–Mazur conjecture](/background/motives-and-fontaine-mazur/)).
 
-## 重みの種類
+## Kinds of weight
 
-「重み」は、次の 3 つの意味で使われる。
+The word "weight" is used in three senses.
 
-| 名称 | 定義 | 例: 重み $k\ge2$ のカスプ固有形式 $f$ と、付随する 2 次元の $\rho_f$ |
+| Name | Definition | Example: a cuspidal eigenform $f$ of weight $k\ge2$ and the attached 2-dimensional $\rho_f$ |
 |---|---|---|
-| Hodge–Tate 重み | $\ell$ の上の素点での $\ell$ 進表現の、 $p$ 進 Hodge 理論による重み。次元と同じ個数の整数の組 | $0$ と $k-1$ |
-| Frobenius 重み | 不分岐な素点での Frobenius の固有値の絶対値が $q_v^{w/2}$ となる $w$。全ての固有値で共通の $w$ をもつ表現を**純**という | $k-1$ |
-| モジュラー形式の重み | 変換公式 $f(\gamma z)=(cz+d)^kf(z)$ の $k$ | $k$ |
+| Hodge–Tate weights | The weights that $p$-adic Hodge theory assigns to an $\ell$-adic representation at a place above $\ell$. A tuple of integers, as many as the dimension | $0$ and $k-1$ |
+| Frobenius weight | The number $w$ such that the eigenvalues of Frobenius at unramified places have absolute value $q_v^{w/2}$. A representation with one $w$ common to all eigenvalues is called **pure** | $k-1$ |
+| Weight of a modular form | The $k$ in the transformation formula $f(\gamma z)=(cz+d)^kf(z)$ | $k$ |
 
-Hodge–Tate 重みの符号は文献によって異なる。ここでは、円分指標の逆が重み $1$ をもつ規約 [[Saha26, §5.1]](/references/#saha26) に従う。代数的な保型表現が**正則**であることは、付随する表現の Hodge–Tate 重みが、埋め込みごとに互いに異なることにあたる。
+The sign of Hodge–Tate weights varies in the literature. We follow the convention in which the inverse of the cyclotomic character has weight $1$ [[Saha26, §5.1]](/references/#saha26). An algebraic automorphic representation is **regular** when, for each embedding, the Hodge–Tate weights of the attached representation are pairwise distinct.
 
-## Langlands 対応（相互律）の主張
+## The Langlands correspondence (reciprocity)
 
-**相互律**: 同型 $\overline{\mathbb Q}_\ell\simeq\mathbb C$ を固定する。 $L$ 代数的な保型表現 $\pi$（必要なら、 $\lvert\det\rvert$ の半整数冪で捻って正規化を合わせる）と幾何的な $\rho$ が、ほとんど全ての $v$ で $A_v(\pi)$ と $\rho(\Phi_v)$ の固有値が一致するという条件で対応する。
+**Reciprocity**: Fix an isomorphism $\overline{\mathbb Q}_\ell\simeq\mathbb C$. $L$-algebraic automorphic representations $\pi$ (normalized, if necessary, by a twist by a half-integral power of $\lvert\det\rvert$) correspond to geometric $\rho$, under the condition that $A_v(\pi)$ agrees with the eigenvalues of $\rho(\Phi_v)$ for almost all $v$.
 
-保型側に代数性の条件が必要なのは、数体上では、Hecke 固有値が代数的数でないと考えられている保型形式（Laplace 固有値が $1/4+t^2$ で $t\ne0$ の一般の Maass 形式）があり、 $\ell$ 進表現の付随が期待されないためである。
+The automorphic side needs an algebraicity condition because, over number fields, there are automorphic forms whose Hecke eigenvalues are believed not to be algebraic numbers, namely general Maass forms with Laplace eigenvalue $1/4+t^2$, $t\ne0$. No $\ell$-adic representation is expected to be attached to them.
 
-全ての保型表現を含む対応を述べるには、 $G_F$ より大きい群が要る。この仮説上の群 $\mathcal L_F$ を**大域 Langlands 群**という [[Arthur02]](/references/#arthur02)。 $n$ 次元の既約ユニタリ表現が、 $\mathrm{GL}_n$ のユニタリなカスプ保型表現に対応することが期待される。
+A correspondence that includes all automorphic representations requires a group larger than $G_F$. This hypothetical group $\mathcal L_F$ is called the **global Langlands group** [[Arthur02]](/references/#arthur02). Its $n$-dimensional irreducible unitary representations are expected to correspond to the unitary cuspidal automorphic representations of $\mathrm{GL}_n$.
 
-## Langlands 双対群と関手性
+## The Langlands dual group and functoriality
 
-一般の連結簡約群 $G$ では、固有値の代わりに**双対群** $\widehat G$（ $\mathbb C$ 上の簡約群で、 $G$ のルートとコルートを入れ替えたもの）の共役類を使う。
+For a general connected reductive group $G$, the eigenvalues are replaced by conjugacy classes in the **dual group** $\widehat G$, the reductive group over $\mathbb C$ obtained by exchanging the roots and coroots of $G$.
 
 | $G$ | $\widehat G$ |
 |---|---|
@@ -77,28 +75,28 @@ Hodge–Tate 重みの符号は文献によって異なる。ここでは、円�
 | $\mathrm{Sp}_{2n}$ | $\mathrm{SO}_{2n+1}(\mathbb C)$ |
 | $\mathrm{SO}_{2n+1}$ | $\mathrm{Sp}_{2n}(\mathbb C)$ |
 
-$G$ が分裂しない場合の情報を Galois 群の作用で加えたものが、 $L$ 群 ${}^LG=\widehat G\rtimes G_F$ である。
+The $L$-group ${}^LG=\widehat G\rtimes G_F$ adds the action of the Galois group, which carries the extra information needed when $G$ is not split.
 
-**L 準同型**（L-homomorphism）とは、 $L$ 群の間の連続な準同型 $u:{}^LG\to{}^LH$ のうち、 $G_F$ への射影と両立し、 $\widehat G$ への制限が代数群の準同型 $\widehat G\to\widehat H$ になるものをいう。
+An **L-homomorphism** is a continuous homomorphism $u:{}^LG\to{}^LH$ between $L$-groups that is compatible with the projections to $G_F$ and whose restriction to $\widehat G$ is a homomorphism of algebraic groups $\widehat G\to\widehat H$.
 
-**関手性予想**: $H$ が準分裂とする。 $L$ 準同型 $u:{}^LG\to{}^LH$ があれば、 $G$ の保型表現 $\pi$ に $H$ の保型表現 $\Pi$ が対応し、不分岐な素点で $A_v(\Pi)=u(A_v(\pi))$ となる。例は次のとおりである。
+**Functoriality conjecture**: Let $H$ be quasi-split. Given an $L$-homomorphism $u:{}^LG\to{}^LH$, every automorphic representation $\pi$ of $G$ has a corresponding automorphic representation $\Pi$ of $H$, with $A_v(\Pi)=u(A_v(\pi))$ at the unramified places. Examples are as follows.
 
-- **対称冪**: $\mathrm{Sym}^m:\mathrm{GL}_2(\mathbb C)\to\mathrm{GL}_{m+1}(\mathbb C)$。全ての $m$ について成り立てば、Ramanujan 予想と Sato–Tate 予想が従う。
-- **底変換**: 有限次拡大 $F'/F$ について、 $\rho$ の $G_{F'}$ への制限にあたる操作。
-- **保型誘導**: $G_{F'}$ の表現を $G_F$ へ誘導する操作にあたる。
+- **Symmetric powers**: $\mathrm{Sym}^m:\mathrm{GL}_2(\mathbb C)\to\mathrm{GL}_{m+1}(\mathbb C)$. If functoriality holds for all $m$, the Ramanujan conjecture and the Sato–Tate conjecture follow.
+- **Base change**: The operation corresponding to restricting $\rho$ to $G_{F'}$ for a finite extension $F'/F$.
+- **Automorphic induction**: The operation corresponding to inducing a representation of $G_{F'}$ to $G_F$.
 
-相互律と関手性の関係は、群の表現を $u$ で合成する操作が、Galois 側では自明であることにある。相互律があれば、代数的な $\pi$ についての関手性の多くは相互律から従う。
+Reciprocity and functoriality are related because, on the Galois side, composing a representation with $u$ is a trivial operation. Given reciprocity, much of functoriality for algebraic $\pi$ follows from it.
 
-## 保型 $L$ 関数
+## Automorphic $L$-functions
 
-カスプ保型表現 $\pi$ の標準 $L$ 関数は、不分岐な素点では次の因子の積である。 $q_v$ は剰余体の位数とする。
+At the unramified places, the standard $L$-function of a cuspidal automorphic representation $\pi$ is the product of the following factors. Here $q_v$ is the order of the residue field.
 
 $$
 L_v(s,\pi)=\prod_{i=1}^n\frac{1}{1-\alpha_{v,i}q_v^{-s}}
 $$
 
-- $n=1$ で $\pi$ が自明なら、 $F$ の $\zeta$ 関数（数体では Dedekind $\zeta$ 関数）になる。
-- $\pi$ がユニタリなとき、**Ramanujan 予想**は $\lvert\alpha_{v,i}\rvert=1$ を、**Grand Riemann 予想**は完備 $L$ 関数の零点が $\mathop{\mathrm{Re}}s=1/2$ にあることを主張する（[Riemann 予想の種類](/background/riemann-hypotheses/)）。
-- 全平面への解析接続と関数等式は、標準 $L$ 関数については証明されている（Godement と Jacquet、1972 年）[[GodementJacquet72]](/references/#godementjacquet72)。カスプ保型表現で極をもつのは、 $n=1$ のときの $F$ の $\zeta$ 関数と、それを平行移動したものだけである。Galois 表現の $L$ 関数の解析接続は、保型性を経由して示すのが基本的な方法である。
+- If $n=1$ and $\pi$ is trivial, this gives the $\zeta$ function of $F$ (the Dedekind $\zeta$ function when $F$ is a number field).
+- For unitary $\pi$, the **Ramanujan conjecture** asserts that $\lvert\alpha_{v,i}\rvert=1$, and the **Grand Riemann hypothesis** asserts that the zeros of the completed $L$-function lie on $\mathop{\mathrm{Re}}s=1/2$ ([Kinds of Riemann hypothesis](/background/riemann-hypotheses/)).
+- Analytic continuation to the whole plane and the functional equation have been proved for standard $L$-functions (Godement and Jacquet, 1972) [[GodementJacquet72]](/references/#godementjacquet72). Among cuspidal automorphic representations, only the $\zeta$ function of $F$ in the case $n=1$ and its translates have poles. For the $L$-functions of Galois representations, the basic way to prove analytic continuation is through automorphy.
 
-逆に、十分に多くの捻りの $L$ 関数がよい解析的性質をもつことから保型性を導く定理を、**逆定理**という。
+In the other direction, a theorem that deduces automorphy from good analytic properties of the $L$-functions of sufficiently many twists is called a **converse theorem**.

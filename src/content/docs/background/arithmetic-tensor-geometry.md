@@ -1,28 +1,28 @@
 ---
-title: "数論的テンソル幾何: 行列積の計算量から数体へ"
+title: "Arithmetic tensor geometry: from the complexity of matrix multiplication to number fields"
 ---
 
-**数論的テンソル幾何**（arithmetic tensor geometry）は、テンソルの大きさを測る不変量と、整数の可除性を組み合わせる理論で、OpenAI が 2026 年 12 月に発表した [[ATG26]](/references/#atg26)。不変量は、行列積に必要な乗算の回数を調べる計算量理論から来ている。Dedekind $\zeta$ 関数の Riemann 予想の証明 [[ERH26]](/references/#erh26) と、OpenAI 連作の数論的テンソル曲線の構成は、どちらもこの理論の上に作られている。
+**Arithmetic tensor geometry** is a theory that combines invariants measuring the size of tensors with the divisibility of integers. OpenAI introduced it in December 2026 [[ATG26]](/references/#atg26). The invariants come from complexity theory, where they were used to study the number of multiplications needed for matrix multiplication. Both the proof of the Riemann hypothesis for Dedekind $\zeta$ functions [[ERH26]](/references/#erh26) and the construction of the arithmetic tensor curve in the OpenAI series are built on this theory.
 
-数論で必要になるのは、次の事実をテンソルへ広げることである。
+For number theory, one needs to extend the following fact to tensors.
 
-> $m$ で割り切れる 0 でない整数の絶対値は、 $m$ 以上である。
+> A nonzero integer divisible by $m$ has absolute value at least $m$.
 
-整数行列では、小行列式にこの事実を使うと、階数の評価が得られる。これらの証明では、2 変数の多項式の係数が行列になるように、3 つ以上の独立な変数をもつ対象の係数として、添字が 3 つ以上のテンソルが現れる。そのため、行列の階数と同じ性質をもつ量を、テンソルについて用意する必要がある。このファイルでは、その量を計算量理論から説明し、最後に整数の可除性と組み合わせる。
+For integer matrices, applying this fact to minors gives bounds on the rank. In the proofs mentioned above, tensors with three or more indices appear as coefficients of objects with three or more independent variables, just as the coefficients of a polynomial in two variables form a matrix. One therefore needs a quantity for tensors with the same properties as the rank of a matrix. This page explains that quantity starting from complexity theory, and at the end combines it with the divisibility of integers.
 
-| 節 | 内容 |
+| Section | Content |
 |---|---|
-| [行列積とテンソル](#行列積とテンソル) | 乗算の回数が、テンソルの階数で表されること |
-| [漸近スペクトル](#漸近スペクトル) | 階数の代わりになる量の条件 |
-| [テンソルネットワーク](#テンソルネットワーク) | 辺、縮約、結合次元 |
-| [添字を空間の点に置く](#添字を空間の点に置く) | 距離に応じたコスト。OpenAI 連作の tensor price にあたる |
-| [計算量下界の例](#計算量下界の例-交差した-2-本の辺) | 交差した 2 本の辺を、四角形の辺で作れないこと |
-| [整数の可除性との組み合わせ](#整数の可除性との組み合わせ) | 2 種類の誤差を許す評価 |
-| [数体の証明での使われ方](#数体の証明での使われ方) | 3 つの証明の比較 |
+| [Matrix multiplication and tensors](#行列積とテンソル) | The number of multiplications is expressed by the rank of a tensor |
+| [The asymptotic spectrum](#漸近スペクトル) | Conditions on a quantity that replaces the rank |
+| [Tensor networks](#テンソルネットワーク) | Edges, contraction, bond dimension |
+| [Placing indices at points of a space](#添字を空間の点に置く) | Costs that depend on distance. The tensor price of the OpenAI series is of this kind |
+| [An example of a complexity lower bound](#計算量下界の例-交差した-2-本の辺) | Two crossing edges cannot be made from the sides of a square |
+| [Combination with the divisibility of integers](#整数の可除性との組み合わせ) | An estimate that allows two kinds of error |
+| [Use in proofs over number fields](#数体の証明での使われ方) | Comparison of three proofs |
 
-## 行列積とテンソル
+## Matrix multiplication and tensors
 
-2 次の行列の積 $C=AB$ を定義のとおりに計算すると、乗算は 8 回である。Strassen は 1969 年に、次の 7 回の乗算で足りることを示した [[Strassen69]](/references/#strassen69)。
+Computing the product $C=AB$ of 2 by 2 matrices from the definition takes 8 multiplications. In 1969 Strassen showed that the following 7 multiplications suffice [[Strassen69]](/references/#strassen69).
 
 $$
 \begin{aligned}
@@ -37,185 +37,183 @@ $$
 C=\begin{pmatrix}m_1+m_4-m_5+m_7&m_3+m_5\\m_2+m_4&m_1-m_2+m_3+m_6\end{pmatrix}
 $$
 
-行列を 2 次のブロックに分けてこの式を繰り返すと、 $n$ 次の行列の積は、およそ $n^{\log_27}\approx n^{2.81}$ 回の演算で計算できる。
+Dividing matrices into 2 by 2 blocks and applying these formulas repeatedly, one can multiply matrices of size $n$ in about $n^{\log_27}\approx n^{2.81}$ operations.
 
-何回まで減らせるかは、テンソルの言葉で表せる。**テンソル**は、行列を 3 つ以上の添字に広げた、数の配列 $T=(t_{xyz})$ である。ベクトル $u$、 $v$、 $w$ から作った、成分が $u_xv_yw_z$ の配列を $u\otimes v\otimes w$ と書き、単純テンソルという。
+How far the number of multiplications can be reduced is a question about tensors. A **tensor** is an array of numbers $T=(t_{xyz})$, the generalization of a matrix to three or more indices. The array with entries $u_xv_yw_z$ built from vectors $u$, $v$, $w$ is written $u\otimes v\otimes w$ and called a simple tensor.
 
-$e_{ij}$ を、 $(i,j)$ 成分だけが 1 の行列とする。 $n$ 次の行列積は、次のテンソルで表される。1 番目と 2 番目の因子が $A$、 $B$ の成分に、3 番目の因子が積の成分にあたる。
+Let $e_{ij}$ be the matrix whose $(i,j)$ entry is 1 and whose other entries are 0. Multiplication of matrices of size $n$ is represented by the following tensor. The first and second factors correspond to the entries of $A$ and $B$, and the third to the entries of the product.
 
 $$
 T_n=\sum_{i,j,k=1}^ne_{ij}\otimes e_{jk}\otimes e_{ki}
 \qquad\text{(1)}
 $$
 
-$T$ を単純テンソルの和で書くのに必要な最小の個数を、 $T$ の**階数**という。Strassen の式のように、 $A$ の成分の 1 次式と $B$ の成分の 1 次式の積を作り、その一次結合で $C$ を求める方法では、1 つの単純テンソルが 1 回の乗算にあたる。この方法に必要な乗算の回数は、 $T_n$ の階数に等しい。Strassen の式は、 $T_2$ の階数が 7 以下であることを表す。
+The **rank** of $T$ is the smallest number of simple tensors whose sum is $T$. Consider methods that, like Strassen's, form products of a linear form in the entries of $A$ and a linear form in the entries of $B$, and obtain $C$ as linear combinations of these products. In such a method one simple tensor corresponds to one multiplication, and the number of multiplications needed equals the rank of $T_n$. Strassen's formulas say that $T_2$ has rank at most 7.
 
-テンソルの階数は、行列の階数ほど扱いやすくない。
+The rank of a tensor is harder to handle than the rank of a matrix.
 
-| | 行列 | 3 つの添字をもつテンソル |
+| | Matrices | Tensors with three indices |
 |---|---|---|
-| 階数の計算 | 掃き出し法で求められる | 一般には難しい |
-| テンソル積での階数 | 積になる | 積以下になるが、等しいとは限らない |
-| 階数を検出する行列式 | 小行列式 | そのまま使える量はない |
+| Computing the rank | By Gaussian elimination | Hard in general |
+| Rank of a tensor product | Equal to the product of the ranks | At most the product, but not always equal |
+| Determinants that detect the rank | Minors | No quantity that can be used directly |
 
-行列積の**指数** $\omega$ は、 $n$ 次の行列の積が、 $n^s$ に比例する回数の演算で計算できるような実数 $s$ の下限である。 $T_n$ のテンソル積 $T_n\otimes T_m$ は $T_{nm}$ になるので、 $\omega$ を決める問題は、テンソル積を繰り返したときの階数の増え方を調べる問題になる。
+The **exponent** $\omega$ of matrix multiplication is the infimum of the real numbers $s$ such that matrices of size $n$ can be multiplied in a number of operations proportional to $n^s$. Since the tensor product $T_n\otimes T_m$ is $T_{nm}$, determining $\omega$ amounts to studying how the rank grows under repeated tensor products.
 
-## 漸近スペクトル
+## The asymptotic spectrum
 
-Strassen は 1988 年に、テンソル積を繰り返したときの振る舞いを調べるために、次の性質をもつ関数 $F$ を考えた [[Strassen88]](/references/#strassen88)。 $F$ は、テンソルに 0 以上の実数を対応させる。 $T\oplus T'$ は、2 つのテンソルを対角のブロックに並べたものである。1 は、添字が 1 通りの値だけをとり、成分が 1 のテンソルを表す。
+To study the behavior of repeated tensor products, Strassen considered in 1988 functions $F$ with the following properties [[Strassen88]](/references/#strassen88). Such an $F$ assigns a nonnegative real number to each tensor. Here $T\oplus T'$ is the tensor with the two given tensors as diagonal blocks, and 1 denotes the tensor whose indices each take a single value and whose entry is 1.
 
-| 条件 | 内容 |
+| Condition | Content |
 |---|---|
-| 乗法性 | $F(T\otimes T')=F(T)F(T')$ |
-| 加法性 | $F(T\oplus T')=F(T)+F(T')$ |
-| 単調性 | 添字ごとに線形写像を作用させても、 $F$ は増えない |
-| 正規化 | $F(0)=0$、 $F(1)=1$ |
+| Multiplicativity | $F(T\otimes T')=F(T)F(T')$ |
+| Additivity | $F(T\oplus T')=F(T)+F(T')$ |
+| Monotonicity | $F$ does not increase when a linear map is applied to each index |
+| Normalization | $F(0)=0$, $F(1)=1$ |
 
-行列では、階数がこの 4 つの条件を満たす。条件を満たす $F$ の全体を**漸近スペクトル**、その 1 つ 1 つをスペクトル点という。漸近スペクトルは、階数の代わりに使える量の一覧とみなせる。
+For matrices, the rank satisfies these four conditions. The set of all $F$ satisfying them is the **asymptotic spectrum**, and its elements are called spectral points. The asymptotic spectrum can be seen as the list of quantities that can take the place of the rank.
 
-$T$ が $r$ 個の単純テンソルの和なら、 $T$ は、1 を $r$ 個並べた直和から、添字ごとの線形写像で得られる。したがって $F(T)\le r$ となる。スペクトル点を 1 つ見つけるたびに、階数の下界が 1 つ得られる。Strassen は、テンソル積を繰り返したときの階数の増え方が、全てのスペクトル点での値の最大値で決まることも示した。
+If $T$ is a sum of $r$ simple tensors, then $T$ is obtained from the direct sum of $r$ copies of 1 by applying a linear map to each index. Hence $F(T)\le r$, and every spectral point gives a lower bound for the rank. Strassen also showed that the growth of the rank under repeated tensor products is determined by the maximum of the values at all spectral points.
 
-行列の階数を組み合わせるだけでは、スペクトル点にならないことがある。テンソルの添字を 2 組に分けると行列になり、その階数はスペクトル点になる。分け方を変えた 2 つの階数の相乗平均をとると、乗法性は成り立つが、加法性が成り立たない。たとえば、正方形の 4 頂点に添字を置く。横に並ぶ 2 点で 1 ビットを共有するテンソルと、縦に並ぶ 2 点で 1 ビットを共有するテンソルを考え、正方形を左右に分けた場合と上下に分けた場合の階数を比べる。階数はそれぞれ $(2,1)$ と $(1,2)$ なので、相乗平均はどちらも $\sqrt2$ だが、直和では階数が $(3,3)$ になり、相乗平均は $3$ で、 $2\sqrt2$ と異なる [[ETG26, §1.1]](/references/#etg26)。加法性を満たす量を作ることが、難しい部分になる。
+Combining ranks of matrices does not always give a spectral point. Dividing the indices of a tensor into two groups turns it into a matrix, whose rank is a spectral point. The geometric mean of the ranks for two different divisions is multiplicative but not additive. For example, place indices at the four vertices of a square. Take one tensor in which two horizontally adjacent points share one bit, and another in which two vertically adjacent points share one bit, and compare the ranks for the division of the square into left and right halves with those for the division into top and bottom halves. The ranks are $(2,1)$ and $(1,2)$, so both geometric means are $\sqrt2$. For the direct sum the ranks are $(3,3)$ and the geometric mean is $3$, which differs from $2\sqrt2$ [[ETG26, §1.1]](/references/#etg26). The hard part is to construct quantities that are additive.
 
-## テンソルネットワーク
+## Tensor networks
 
-大きいテンソルを、小さいテンソルから作る方法を、グラフで表したものが**テンソルネットワーク**である。
+A **tensor network** is a graph that describes how to build a large tensor from small ones.
 
-| グラフ | テンソル |
+| Graph | Tensors |
 |---|---|
-| 頂点 | 小さいテンソル |
-| 頂点から出る辺 | テンソルの添字 |
-| 2 つの頂点を結ぶ辺 | 2 つのテンソルが共有する添字。全ての値について和をとる。この操作を**縮約**という |
-| 外へ出る辺 | 結果のテンソルに残る添字 |
-| 辺の太さ | 添字がとる値の個数。**結合次元**（bond dimension）という |
+| Vertex | A small tensor |
+| Edge at a vertex | An index of the tensor |
+| Edge joining two vertices | An index shared by two tensors, summed over all its values. This operation is called **contraction** |
+| Edge leading outside | An index that remains in the resulting tensor |
+| Thickness of an edge | The number of values the index takes, called the **bond dimension** |
 
-行列の積 $\sum_ja_{ij}b_{jk}$ は、2 つの頂点を 1 本の辺で結んだネットワークで、辺の結合次元は $j$ の値の個数である。
+The matrix product $\sum_ja_{ij}b_{jk}$ is a network of two vertices joined by one edge, whose bond dimension is the number of values of $j$.
 
-$q$ 個の値をとる添字を、2 つの頂点で共有することだけを表すテンソルは、単位行列 $\sum_{j=1}^qe_j\otimes e_j$ である。[[ETG26]](/references/#etg26) は wire と呼ぶ。(1) の $T_n$ は、3 つの頂点を 3 本の辺で結んだ三角形で、各辺の結合次元は $n$ になる。
+The tensor that only expresses that two vertices share an index with $q$ values is the identity matrix $\sum_{j=1}^qe_j\otimes e_j$. [[ETG26]](/references/#etg26) calls it a wire. The tensor $T_n$ in (1) is a triangle, three vertices joined by three edges, each of bond dimension $n$.
 
-結合次元が小さいネットワークで書けるテンソルは、少ない情報のやり取りで計算できる。逆に、「小さいネットワークでは書けない」という主張は、計算に必要な資源の下界になる。このような主張を**計算量下界**という。
+A tensor that can be written as a network of small bond dimension can be computed with little exchange of information. Conversely, a statement that a tensor cannot be written as a small network is a lower bound on the resources needed for a computation. Such a statement is called a **complexity lower bound**.
 
-## 添字を空間の点に置く
+## Placing indices at points of a space
 
-### 辺の長さをコストとする不変量
+### Invariants with edge length as cost
 
-OpenAI は 2026 年 11 月に、ネットワークの頂点を空間の点に置き、辺のコストを長さで測る不変量を構成した [[ETG26]](/references/#etg26)。テンソル $T$ の添字を Euclid 空間の点の集合 $S$ に置いたときのコストを $H(T)$ とすると、次が成り立つ [[ETG26, 定理 1.1]](/references/#etg26)。
+In November 2026 OpenAI constructed invariants for which the vertices of a network are placed at points of a space and the cost of an edge is measured by its length [[ETG26]](/references/#etg26). Let $H(T)$ be the cost of a tensor $T$ whose indices are placed at a set $S$ of points in Euclidean space. Then the following hold [[ETG26, Theorem 1.1]](/references/#etg26).
 
-- $q$ 個の値をとる添字を、2 点 $u$、 $v$ で共有するテンソルのコストは、 $\lVert u-v\rVert\log q$ である。対数の底は 2 とする。
-- $S$ が 2 点以上からなるとき、 $S$ だけで決まる正の数 $W(S)$ と、スペクトル点 $F_S$ によって、 $H(T)=W(S)\log F_S(T)$ と書ける。
+- A tensor in which two points $u$ and $v$ share an index with $q$ values has cost $\lVert u-v\rVert\log q$. Logarithms are to base 2.
+- If $S$ has at least two points, then $H(T)=W(S)\log F_S(T)$ for a positive number $W(S)$ determined by $S$ alone and a spectral point $F_S$.
 
-$F_S$ がスペクトル点なので、コストはテンソル積で加法的になり、各点での線形写像で増えない。 $m$ 個のテンソルの和のコストは、最大のコストに $W(S)\log m$ を加えたもの以下である。点の配置を 1 つ決めるごとに、階数の代わりになる量が 1 つ得られる。
+Since $F_S$ is a spectral point, the cost is additive under tensor products and does not increase under linear maps at each point. The cost of a sum of $m$ tensors is at most the largest of their costs plus $W(S)\log m$. Every configuration of points gives one quantity that can take the place of the rank.
 
-行列 $M$ の行と列の添字を、距離 1 の 2 点に置くと、コストは $\log\mathrm{rank}M$ になる。OpenAI 連作の **tensor price** は、この形の不変量である（[数論的テンソル曲線の構成](/arithmetic-tensor-curve/construction/#tensor-price)）。
+If the row and column indices of a matrix $M$ are placed at two points at distance 1, the cost is $\log\mathrm{rank}M$. The **tensor price** of the OpenAI series is an invariant of this form ([Construction of the arithmetic tensor curve](/arithmetic-tensor-curve/construction/#tensor-price)).
 
-### 3 点以上で共有する添字
+### Indices shared by three or more points
 
-1 つの添字を 3 点以上で共有するテンソル $\sum_{j=1}^q\bigotimes_{s\in S}e_j$ のコストは、 $W(S)\log q$ になる。 $S$ が平面の点なら、 $W(S)$ は**凸包の周の長さの半分**である。線分では、周を往復の長さと数えるので、線分の長さに一致する。
+A tensor $\sum_{j=1}^q\bigotimes_{s\in S}e_j$ in which three or more points share one index has cost $W(S)\log q$. If $S$ lies in a plane, $W(S)$ is **half the perimeter of the convex hull**. For a segment the perimeter is counted as the length there and back, so this agrees with the length of the segment.
 
-1 辺の長さが 1 の正三角形では、次のようになる。
+For an equilateral triangle of side 1 the costs are as follows.
 
-| テンソル | コスト |
+| Tensor | Cost |
 |---|---|
-| 1 ビットの添字を 2 頂点で共有 | $1$ |
-| 1 ビットの添字を 3 頂点で共有 | $3/2$ |
-| 3 辺のそれぞれに、独立な 1 ビットの添字 | $3$ |
+| A one-bit index shared by 2 vertices | $1$ |
+| A one-bit index shared by 3 vertices | $3/2$ |
+| An independent one-bit index on each of the 3 sides | $3$ |
 
-### 行列積の指数の下界
+### Lower bounds for the exponent of matrix multiplication
 
-この不変量から、行列積の指数の下界が得られる。(1) の 3 つの因子を、三角形の 3 頂点に置く。 $T_n$ は 3 本の辺からなるので、コストは、周の長さ $P$ と $\log n$ の積である。一方、 $T_n$ が $r$ 個の単純テンソルの和なら、どの項かを表す 1 つの添字を 3 点で共有するテンソルから得られるので、コストは $W(S)\log r$ 以下になる。
+These invariants give lower bounds for the exponent of matrix multiplication. Place the three factors of (1) at the vertices of a triangle. Since $T_n$ consists of three edges, its cost is the perimeter $P$ times $\log n$. On the other hand, if $T_n$ is a sum of $r$ simple tensors, it is obtained from the tensor in which three points share one index recording the term, so its cost is at most $W(S)\log r$.
 
 $$
 P\log n\le W(S)\log r
 $$
 
-平面の三角形では $W(S)=P/2$ なので、 $r\ge n^2$ となる。指数が 2 以上であるという、初等的に分かる下界と同じである。
+For a triangle in the plane $W(S)=P/2$, so $r\ge n^2$. This is the same as the elementary lower bound of 2 for the exponent.
 
-指数 $\omega$ については、 $\omega\le9/4$ が先に示されていた。OpenAI は、 $\omega\ge9/4$ も成り立ち、 $\omega=9/4$ であると主張する [[MatrixExp26, 定理 1.1]](/references/#matrixexp26)。値 $9/4$ は、長さ 1 の 3 本の腕を 1 点でつないだ図形（tripod）の、3 つの先端での比 $6/(8/3)$ として現れる。先端どうしの距離は全て 2 で、3 点で共有する 1 ビットのコストは $8/3$ とする。Euclid 空間の 3 点では、この比は常に 2 なので、これは Euclid 空間の配置ではない。証明は背理法による。 $\omega\lt9/4$ と仮定すると、上の不等式から、このようなコストの割り当ては存在しない。そのことを使ってテンソルネットワークを圧縮し、別の計算量下界との矛盾を導く [[MatrixExp26, §1.2–§1.4]](/references/#matrixexp26)。
+The bound $\omega\le9/4$ had been shown earlier. OpenAI claims that $\omega\ge9/4$ holds as well, so that $\omega=9/4$ [[MatrixExp26, Theorem 1.1]](/references/#matrixexp26). The value $9/4$ arises as the ratio $6/(8/3)$ at the three tips of a tripod with arms of length 1, where the tips are at distance 2 from one another and one bit shared by all three costs $8/3$. Three points in Euclidean space always give ratio 2, so this configuration is not Euclidean. The proof is by contradiction. If $\omega\lt9/4$, the inequality above shows that no such assignment of costs exists. This is used to compress tensor networks, which contradicts another complexity lower bound [[MatrixExp26, §1.2–§1.4]](/references/#matrixexp26).
 
-## 計算量下界の例: 交差した 2 本の辺
+## An example of a complexity lower bound: two crossing edges
 
-1 辺の長さが 1 の正方形の頂点に、添字 $x_1,\ldots,x_4$ を順に置く。添字は $N$ ビット、つまり $2^N$ 個の値をとる。向かい合う頂点を結ぶ、交差した 2 本の辺は、次のテンソルを表す。
+Place indices $x_1,\ldots,x_4$ in order at the vertices of a square of side 1. Each index has $N$ bits, that is, it takes $2^N$ values. The two crossing edges that join opposite vertices represent the following tensor.
 
 $$
 Y=\mathbf 1[x_1=x_3]\cdot\mathbf 1[x_2=x_4]
 $$
 
-これを、正方形の 4 辺だけを使うネットワークの和で書くことを考える。各頂点には、任意のテンソルを置いてよい。1 つのネットワークの中では、隣り合う 2 辺の結合次元の積が $2^N$ 以下とする。つまり、各頂点が隣の 2 頂点とやり取りできる情報は、合わせて $N$ ビットまでである。
+Consider writing it as a sum of networks that use only the four sides of the square. Any tensors may be placed at the vertices. Within one network, the product of the bond dimensions of two adjacent sides is required to be at most $2^N$. In other words, each vertex can exchange at most $N$ bits in total with its two neighbors.
 
-| 対象 | コスト（対数の底は 2） |
+| Object | Cost (logarithms to base 2) |
 |---|---|
-| $Y$。長さ $\sqrt2$ の辺が 2 本 | $2\sqrt2N$ |
-| 1 つのネットワーク。4 辺の長さはどれも 1。隣り合う 2 辺の組が 2 つあり、それぞれ $N$ 以下 | $2N$ 以下 |
-| $m$ 個のネットワークの和。 $W(S)$ は周の半分で 2 | $2N+2\log m$ 以下 |
+| $Y$, with two edges of length $\sqrt2$ | $2\sqrt2N$ |
+| One network. All four sides have length 1, and they form two pairs of adjacent sides, each contributing at most $N$ | At most $2N$ |
+| A sum of $m$ networks. $W(S)$ is half the perimeter, which is 2 | At most $2N+2\log m$ |
 
-したがって $2\sqrt2N\le2N+2\log m$ となり、
+Hence $2\sqrt2N\le2N+2\log m$, and therefore
 
 $$
 m\ge2^{(\sqrt2-1)N}
 $$
 
-が従う。必要なネットワークの個数は、 $N$ について指数関数的に増える。
+The number of networks needed grows exponentially in $N$.
 
-添字を 2 組に分けて行列の階数を比べるだけでは、この下界は得られない。辺 12 と 34 だけを結合次元 $2^N$ にしたネットワークと、辺 23 と 41 だけを $2^N$ にしたネットワークの 2 個を並べると、どの分け方でも、階数は $Y$ の階数以上になる。階数の比較から分かるのは $m\ge2$ だけである。
+Dividing the indices into two groups and comparing ranks of matrices does not give this bound. Take two networks side by side, one in which only the sides 12 and 34 have bond dimension $2^N$ and one in which only the sides 23 and 41 have bond dimension $2^N$. For every division, the rank is at least that of $Y$. Comparing ranks shows only that $m\ge2$.
 
-この計算は、 $Y$ に厳密に等しい和についてのものである。数体の証明では、近似的に等しい場合の下界が必要になる。Washburn は、Dedekind $\zeta$ 関数の Riemann 予想などについての、OpenAI と Alpöge らの Lean の証明が、この種の下界を共通の基礎にもつことを指摘した [[Washburn26]](/references/#washburn26)。[[constantterm26]](/references/#constantterm26) の証明も、同じ交差のテンソルの下界から始まる（[出発点になる計算量下界](/constantterm-gln/riemann-hypothesis/#出発点になる計算量下界)）。
+This computation concerns sums exactly equal to $Y$. The proofs over number fields need lower bounds for sums that are only approximately equal. Washburn pointed out that lower bounds of this kind are a common foundation of the Lean proofs by OpenAI and by Alpöge and others of results such as the Riemann hypothesis for Dedekind $\zeta$ functions [[Washburn26]](/references/#washburn26). The proof of [[constantterm26]](/references/#constantterm26) also starts from a lower bound for the same crossing tensor ([the complexity lower bound used as a starting point](/constantterm-gln/riemann-hypothesis/#出発点になる計算量下界)).
 
-## 整数の可除性との組み合わせ
+## Combination with the divisibility of integers
 
-### 行列の場合
+### The case of matrices
 
-単位行列 $I_r$ を、階数の小さい行列 $Z$ で近似することを考える。
+Consider approximating the identity matrix $I_r$ by a matrix $Z$ of small rank.
 
 $$
 I_r=Z+G+L
 $$
 
-| 項 | 条件 |
+| Term | Condition |
 |---|---|
-| $Z$ | 成分の分母が $2^b$ の約数 |
-| $G$ | 成分が $2^q$ で割り切れる整数。絶対値は大きくてよい |
-| $L$ | 成分の 2 乗和の平方根が、 $I_r$ のものの $\epsilon$ 倍以下 |
+| $Z$ | The denominators of the entries divide $2^b$ |
+| $G$ | The entries are integers divisible by $2^q$. Their absolute values may be large |
+| $L$ | The square root of the sum of squares of the entries is at most $\epsilon$ times that of $I_r$ |
 
-$\epsilon$ と $b/q$ が 0 に近ければ、 $Z$ の階数は $r$ に近い [[ATG26, 定理 2.1]](/references/#atg26)。理由は次のとおりである。
+If $\epsilon$ and $b/q$ are close to 0, the rank of $Z$ is close to $r$ [[ATG26, Theorem 2.1]](/references/#atg26). The reason is as follows.
 
-1. $Z+G=I_r-L$ は単位行列に近いので、次数が $r$ に近い、0 でない小行列式をもつ。
-2. この小行列式を行ごとに展開する。 $Z$ の階数が小さければ、ほとんどの行を $G$ から選ぶことになり、値は 2 の高い冪で割り切れる。0 でないので、絶対値は大きい。
-3. 一方、単位行列に近い行列の小行列式の絶対値は、大きくなれない。したがって、 $Z$ の階数が小さいことはない。
+1. The matrix $Z+G=I_r-L$ is close to the identity, so it has a nonzero minor of size close to $r$.
+2. Expand this minor by rows. If $Z$ has small rank, most rows must be taken from $G$, and the value is divisible by a high power of 2. Since it is not 0, its absolute value is large.
+3. On the other hand, a minor of a matrix close to the identity cannot have large absolute value. Hence $Z$ cannot have small rank.
 
-ここで使ったのは、2 の冪での大きさ（可除性）と、実数としての大きさ（絶対値）の比較である。有理数の素点 2 と $\infty$ を、同時に使っている。
+The argument compares size with respect to powers of 2 (divisibility) with size as a real number (absolute value). It uses the places 2 and $\infty$ of the rational numbers at the same time.
 
-### テンソルの場合
+### The case of tensors
 
-数論的テンソル幾何の中心になる定理は、同じ評価を、階数の代わりに [[ETG26]](/references/#etg26) の不変量について示す。添字を平面の点に置く。 $Y$ を、2 点以上で共有する添字のテンソルを、いくつか独立に掛け合わせたものとし、コストを $w(Y)$ とする。 $n$ 個のテンソル積を
+The central theorem of arithmetic tensor geometry establishes the same kind of estimate with the invariants of [[ETG26]](/references/#etg26) in place of the rank. Place the indices at points of a plane. Let $Y$ be a product of several independent tensors, each an index shared by two or more points, and let $w(Y)$ be its cost. Write the $n$-fold tensor power as
 
 $$
 Y^{\otimes n}=Z_n+G_n+L_n
 $$
 
-と書く。
+with the following conditions.
 
-| 項 | 条件 |
+| Term | Condition |
 |---|---|
-| $Z_n$ | 辺だけからなるネットワークに、各点で線形写像を作用させたものの、 $2^{o(n)}$ 個の和。成分の分母は $2^{b_n}$ の約数 |
-| $G_n$ | 成分が $2^{q_n}$ で割り切れる整数。絶対値は大きくてよい |
-| $L_n$ | 成分の 2 乗和の平方根の、 $Y^{\otimes n}$ のものに対する比が 0 に近づく |
+| $Z_n$ | A sum of $2^{o(n)}$ tensors, each obtained from a network consisting only of edges by applying a linear map at each point. The denominators of the entries divide $2^{b_n}$ |
+| $G_n$ | The entries are integers divisible by $2^{q_n}$. Their absolute values may be large |
+| $L_n$ | The ratio of the square root of the sum of squares of the entries to that of $Y^{\otimes n}$ tends to 0 |
 
-$b_n/q_n\to0$ なら、 $Z_n$ に現れるネットワークのどれかは、 $nw(Y)-o(n)$ 以上のコストをもつ [[ATG26, 系 1.2]](/references/#atg26)。1 辺の長さが 1 の正三角形の 3 頂点で $n$ ビットを共有するには、どれかの項で、ほぼ $3n/2$ ビット分の辺が必要になり、2 種類の誤差を許しても減らない。
+If $b_n/q_n\to0$, then some network occurring in $Z_n$ has cost at least $nw(Y)-o(n)$ [[ATG26, Corollary 1.2]](/references/#atg26). For the three vertices of an equilateral triangle of side 1 to share $n$ bits, some term must contain edges for about $3n/2$ bits, and allowing the two kinds of error does not reduce this.
 
-ほかの素点も使う場合には、数体の元を成分とするテンソルの跡をとる。代数的整数の全ての共役の和が整数になることを、近似の議論で使うのと同じ方法である。ある 1 つの埋め込みで $Y$ に近いテンソルが、ほかの十分に多くの埋め込みで、コストの低い近似を、テンソルの高さに比べて十分に高い精度でもつと、跡をとることで上の定理に反する分解が得られる。この議論から、いくつもの素点で同時に精度のよい近似をもつことが、高さによって制限される [[ATG26, §1.3]](/references/#atg26)。
+When other places are used as well, one takes the trace of a tensor with entries in a number field. This is the method used in approximation arguments, where the sum of all conjugates of an algebraic integer is an integer. Suppose that a tensor is close to $Y$ at one embedding, and that at sufficiently many other embeddings it has approximations of low cost whose accuracy is high enough compared with the height of the tensor. Taking the trace then gives a decomposition that contradicts the theorem above. It follows that the height limits how well a tensor can be approximated at several places simultaneously [[ATG26, §1.3]](/references/#atg26).
 
-不変量が存在することは、計算量理論の対角線論法で証明される。次元の高い Euclid 空間に対応する不変量がないと仮定すると、計算を繰り返し圧縮でき、圧縮された計算で自分自身を模倣して、矛盾が生じる。2 種類の誤差についての評価は、多数の複製を格子状に並べ、境界だけに縮約して比べることで得られる。
+The existence of the invariants is proved by a diagonal argument from complexity theory. If there were no invariant corresponding to a Euclidean space of high dimension, computations could be compressed repeatedly, and a compressed computation could simulate itself, which is a contradiction. The estimate with two kinds of error is obtained by arranging many copies in a grid, contracting them so that only the boundary remains, and comparing.
 
-## 数体の証明での使われ方
+## Use in proofs over number fields
 
-| 証明 | テンソルの不変量の役割 | 併用する数論の手法 |
+| Proof | Role of the tensor invariants | Number-theoretic methods used with them |
 |---|---|---|
-| Dedekind $\zeta$ 関数の Riemann 予想 [[ERH26]](/references/#erh26) | 素数を重複度付きで数えるために作ったテンソルの、大きさを測る | Fermat の小定理と、補助的な素数 $q$ での冪乗 |
-| OpenAI 連作 [[TensorCurveI26]](/references/#tensorcurvei26) | 曲線の切断の空間で、階数を比べる基準になる。素数 2 での条件を満たす不変量（tensor price）を 1 つ選ぶ | $p$ 進 Hodge 理論。Fontaine の写像 $\theta$ を使い、素数ごとの零点の条件を書く |
-| [[constantterm26]](/references/#constantterm26) による、ζ と保型 $L$ 関数の Riemann 予想の証明 | 実数値の階数をもつ線形代数を作るときの、出発点の下界 | 素数ごとの合同条件をもつ有限集合 |
+| The Riemann hypothesis for Dedekind $\zeta$ functions [[ERH26]](/references/#erh26) | Measure the size of tensors built to count primes with multiplicity | Fermat's little theorem, and raising to powers at an auxiliary prime $q$ |
+| The OpenAI series [[TensorCurveI26]](/references/#tensorcurvei26) | Serve as the standard for comparing ranks in spaces of sections of the curve. One chooses an invariant (tensor price) that satisfies a condition at the prime 2 | $p$-adic Hodge theory. Fontaine's map $\theta$ is used to write the vanishing conditions at each prime |
+| The proof of the Riemann hypotheses for ζ and for automorphic $L$-functions by [[constantterm26]](/references/#constantterm26) | Provide the lower bound from which a linear algebra with real-valued ranks is built | Finite sets with congruence conditions at each prime |
 
-それぞれの方法は、[2026 年に発表された ζ の Riemann 予想の証明](/background/proofs-of-rh-2026/)、[数論的テンソル曲線の構成](/arithmetic-tensor-curve/construction/)、[constantterm/gln の ζ の Riemann 予想の証明](/constantterm-gln/riemann-hypothesis/) で説明する。理論が発表された経緯は [2026 年 11 月以降の発展](/history/since-2026-11/#第-2-段階-数論的テンソル幾何12-月前半) にある。
+The methods are explained in [Proofs of the Riemann hypothesis for ζ announced in 2026](/background/proofs-of-rh-2026/), [Construction of the arithmetic tensor curve](/arithmetic-tensor-curve/construction/) and [The proof of the Riemann hypothesis for ζ in constantterm/gln](/constantterm-gln/riemann-hypothesis/). For how the theory was announced, see [Developments since November 2026](/history/since-2026-11/#第-2-段階-数論的テンソル幾何12-月前半).
 
-漸近スペクトルから [[ETG26]](/references/#etg26) までの詳しい解説には、85 ページのノート [[ETGNotes26]](/references/#etgnotes26) がある。
-
-
+The 85-page notes [[ETGNotes26]](/references/#etgnotes26) give a detailed exposition from the asymptotic spectrum up to [[ETG26]](/references/#etg26).

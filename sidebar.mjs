@@ -92,9 +92,9 @@ const chapters = [
   }],
 ];
 
-const item = ([label, en], rest) => ({ label, translations: { en }, ...rest });
+const item = ([ja, label], rest) => ({ label, translations: { ja }, ...rest });
 
-export default [
+const sidebar = [
   item(['ホーム', 'Home'], { slug: 'index' }),
   ...chapters.map(([labels, directory, pages], i) =>
     item(directory === 'constantterm-gln' ? labels : labels.map((x) => `${i + 1}. ${x}`), {
@@ -106,3 +106,6 @@ export default [
   item(['参考文献', 'References'], { slug: 'references' }),
   item(['このサイトについて', 'About this site'], { slug: 'about' }),
 ];
+
+export default sidebar;
+export const slugs = sidebar.flatMap((x) => x.items ?? x).map((x) => (x.slug === 'index' ? '' : x.slug));

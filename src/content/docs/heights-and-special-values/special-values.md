@@ -1,38 +1,38 @@
 ---
-title: "L 関数の主要項と行列式"
+title: "Leading terms of L-functions and determinants"
 ---
 
-$L$ 関数の、ある点での**主要項**とは、その点での Laurent 展開の、0 でない最初の係数である。BSD 予想や Bloch–Kato 予想は、主要項が、周期、有理点の高さや単数の対数、有限群の位数などから決まると述べる（[楕円曲線の有理点と L 関数の特殊値](/background/rational-points-and-l-functions/)）。
+The **leading term** of an $L$-function at a point is the first nonzero coefficient of its Laurent expansion there. The BSD conjecture and the Bloch–Kato conjecture say that the leading term is determined by periods, heights of rational points or logarithms of units, orders of finite groups, and similar quantities ([Rational points on elliptic curves and special values of L-functions](/background/rational-points-and-l-functions/)).
 
-論文 XV は、アーベル多様体の主要項を、 $\mathcal C_F$ の流れの生成元の行列式と、2 つの群の体積の比で表す。論文 XV.A と XV.B は、Artin 表現と代数的 Hecke 指標などの主要項を、係数体上の 1 次元ベクトル空間の 1 つの元から、符号と偏角も含めて求める。
+Paper XV expresses the leading term of an abelian variety as a determinant of the generator of the flow on $\mathcal C_F$ and as a ratio of the volumes of two groups. Papers XV.A and XV.B treat Artin representations, algebraic Hecke characters and related objects. They obtain the leading terms, including signs and arguments, from a single element of a one-dimensional vector space over the coefficient field.
 
-| 論文 | 対象 | 以前の結果 | 主張 |
+| Paper | Objects | Earlier results | Claim |
 |---|---|---|---|
-| XV | アーベル多様体 | 主要項の公式は、別の原稿 [[StrongBSD26]](/references/#strongbsd26) が証明を主張 | 主要項を、流れの生成元の行列式と、2 つの群の体積の比で表す |
-| XV.A | Artin 表現の、全ての整数点 | $s=0$ では、Stark と Tate が、指標の値が有理数の場合を証明。 $\mathbb Q$ のアーベル拡大では、Burns、Greither、Flach が、全ての整数点で整数性まで証明。critical な整数点（関数等式の両側の $\Gamma$ 因子が極をもたない整数点）では、Deligne が周期との比の有理性を証明 | 主要項が、係数体上の 1 つのベクトルの評価になる |
-| XV.B | 代数的 Hecke 指標など、有限次拡大に制限すると像がアーベルになる Galois 表現の、全ての整数点 | 値が 0 でない critical な点では、代数的 Hecke 指標の値と周期の比の代数性を、Kufner が任意の数体で証明 | 零点の位数によらず、XV.A と同じ形の主張 |
+| XV | Abelian varieties | A separate manuscript [[StrongBSD26]](/references/#strongbsd26) claims a proof of the formula for the leading term | The leading term is expressed as a determinant of the generator of the flow and as a ratio of the volumes of two groups |
+| XV.A | Artin representations, at all integers | At $s=0$, Stark and Tate proved the case where the values of the character are rational. For abelian extensions of $\mathbb Q$, Burns, Greither and Flach proved the result at all integers, including integrality. At critical integers, where the $\Gamma$-factors on both sides of the functional equation have no poles, Deligne proved that the ratio to the period is rational | The leading terms are evaluations of a single vector over the coefficient field |
+| XV.B | Algebraic Hecke characters and, more generally, Galois representations whose image becomes abelian after restriction to a finite extension, at all integers | At critical points where the value is nonzero, Kufner proved over arbitrary number fields that the ratio of the value of an algebraic Hecke character to the period is algebraic | A claim of the same form as in Paper XV.A, whatever the order of the zero |
 
-以前の結果は、XV.A と XV.B の序論による。
+The earlier results are quoted from the introductions of Papers XV.A and XV.B.
 
-## 例: 行列の 0 でない固有値の積
+## Example: the product of the nonzero eigenvalues of a matrix
 
-有限次の正方行列 $M$ が対角化できるとする。 $\det(z-M)$ は $z=0$ に零点をもち、その位数 $r$ は、固有値 0 の固有空間の次元に等しい。零点の位数だけ $z$ で割ると、
+Let $M$ be a diagonalizable square matrix of finite size. The polynomial $\det(z-M)$ has a zero at $z=0$ whose order $r$ equals the dimension of the eigenspace for the eigenvalue 0. Dividing by the corresponding power of $z$ gives
 
 $$
 \lim_{z\to0}z^{-r}\det(z-M)=\prod_{\lambda\ne0}(-\lambda)
 $$
 
-となる。主要項は、0 でない固有値だけから決まる。
+The leading term is determined by the nonzero eigenvalues alone.
 
-$L$ 関数の零点は、調和形式の空間での流れの生成元の固有値として現れる（[調和形式と零点](/arithmetic-tensor-curve/harmonic-forms/#l-関数の零点)）。固有値は無限個あるので、積の代わりに、**ゼータ正規化された行列式**を使う。固有値 $\lambda_1,\lambda_2,\ldots$ から関数 $\zeta(w)=\sum_n\lambda_n^{-w}$ を作って解析接続し、 $\exp(-\zeta^{\prime}(0))$ を積の値とする。例えば、全ての正の整数の積は $\sqrt{2\pi}$ になる。
+The zeros of an $L$-function appear as eigenvalues of the generator of the flow on a space of harmonic forms ([Harmonic forms and zeros of L-functions](/arithmetic-tensor-curve/harmonic-forms/#l-関数の零点)). There are infinitely many eigenvalues, so the product is replaced by a **zeta-regularized determinant**. From the eigenvalues $\lambda_1,\lambda_2,\ldots$ one forms the function $\zeta(w)=\sum_n\lambda_n^{-w}$, continues it analytically, and takes $\exp(-\zeta^{\prime}(0))$ as the value of the product. For example, the product of all positive integers becomes $\sqrt{2\pi}$.
 
-## 論文 XV: アーベル多様体の主要項
+## Paper XV: the leading term for abelian varieties
 
-$A$ を数体 $F$ 上の $g$ 次元アーベル多様体、 $n=[F:\mathbb Q]$、 $r$ を $A(F)$ の階数とする。 $A$ の 1 次のホモロジーを係数とする調和 1 形式の空間で、流れの生成元を $\Theta_A$ とし、 $L(A/F,s)$ の中心 $s=1$ が固有値 0 に対応するようにずらしておく。
+Let $A$ be an abelian variety of dimension $g$ over a number field $F$, let $n=[F:\mathbb Q]$, and let $r$ be the rank of $A(F)$. Let $\Theta_A$ be the generator of the flow on the space of harmonic one-forms with coefficients in the first homology of $A$, shifted so that the center $s=1$ of $L(A/F,s)$ corresponds to the eigenvalue 0.
 
-### 行列式による表示
+### Expression as a determinant
 
-$\mathrm{III}$ の有限性（OpenAI の 12 月の別の原稿の主張）を使うと、固有値 0 の空間は、有理点に対応する調和形式 $u_P$（[有理点の高さと調和形式](/heights-and-special-values/heights/#論文-xiv-調和形式の正規化)）で張られ、次元は $r$ である。その直交補空間でのゼータ正規化された行列式 $\det_\zeta$ は、 $2\pi$ の冪を除いて主要項に一致する [[TensorCurveXV26, 命題 2.2]](/references/#tensorcurvexv26)。
+By the finiteness of $\mathrm{III}$, which a separate OpenAI manuscript of December claims, the eigenspace for 0 is spanned by the harmonic forms $u_P$ corresponding to rational points ([Heights of rational points and harmonic forms](/heights-and-special-values/heights/#論文-xiv-調和形式の正規化)) and has dimension $r$. The zeta-regularized determinant $\det_\zeta$ on its orthogonal complement equals the leading term up to a power of $2\pi$ [[TensorCurveXV26, Proposition 2.2]](/references/#tensorcurvexv26).
 
 $$
 {\det}_\zeta\left(\left.\frac{-\Theta_A}{2\pi}\right|_{(\ker\Theta_A)^\perp}\right)
@@ -40,71 +40,69 @@ $$
 \qquad\text{(1)}
 $$
 
-### 体積による表示
+### Expression by volumes
 
-BSD 予想の主要項の公式には、周期、高さの行列式、Tate–Shafarevich 群 $\mathrm{III}$ の位数、有限位数の点の個数、悪い還元をもつ素点での因子（玉河数）が現れる。XV は、これらを 2 つのコンパクト群の体積にまとめる。
+The formula for the leading term in the BSD conjecture involves the period, the determinant of the height pairing, the order of the Tate–Shafarevich group $\mathrm{III}$, the numbers of points of finite order, and factors at the places of bad reduction (the Tamagawa numbers). Paper XV combines these into the volumes of two compact groups.
 
-| 群 | 定義 | 体積の内訳 |
+| Group | Definition | Contributions to the volume |
 |---|---|---|
-| $G_1$ | 双対アーベル多様体の有理点の群 $A^\vee(F)$ の指標全体 | 高さの行列式、 $A^\vee(F)$ の有限位数の点の個数 |
-| $G_2$ | 全ての素点で点をもつ $A$ の torsor と、各素点での点などの組の、同型類全体。 $\mathrm{III}$ を商にもつ | 周期、玉河数、 $\mathrm{III}$ の位数、 $A(F)$ の有限位数の点の個数 |
+| $G_1$ | The group of all characters of $A^\vee(F)$, the group of rational points of the dual abelian variety | The determinant of the height pairing and the number of points of finite order in $A^\vee(F)$ |
+| $G_2$ | The group of all isomorphism classes of tuples consisting of an $A$-torsor that has points at all places, a point at each place, and further data. It has $\mathrm{III}$ as a quotient | The period, the Tamagawa numbers, the order of $\mathrm{III}$ and the number of points of finite order in $A(F)$ |
 
-XV の主定理は、(1) の両辺が $\mathrm{vol}(G_2)/\mathrm{vol}(G_1)$ に等しいと主張する [[TensorCurveXV26, 定理 1.1]](/references/#tensorcurvexv26)。体積の計算と (1) は別々に証明され、両者を結ぶところで、[[StrongBSD26]](/references/#strongbsd26) の主要項の公式を使う。したがって、論文 XV は BSD 予想の新しい証明ではない。
+The main theorem of Paper XV claims that both sides of (1) equal $\mathrm{vol}(G_2)/\mathrm{vol}(G_1)$ [[TensorCurveXV26, Theorem 1.1]](/references/#tensorcurvexv26). The computation of the volumes and (1) are proved separately, and the formula for the leading term in [[StrongBSD26]](/references/#strongbsd26) is used to connect them. Paper XV is therefore not a new proof of the BSD conjecture.
 
-体積による表示の利点は、 $G_2$ を、 $A(F)$ の有限生成性や $\mathrm{III}$ の有限性を仮定せずに定義できることである。 $G_2$ がコンパクトであることは、この 2 つの有限性がともに成り立つことと同値になる [[TensorCurveXV26, §1、命題 3.1]](/references/#tensorcurvexv26)。
+An advantage of the expression by volumes is that $G_2$ can be defined without assuming that $A(F)$ is finitely generated or that $\mathrm{III}$ is finite. Compactness of $G_2$ is equivalent to these two finiteness statements together [[TensorCurveXV26, §1, Proposition 3.1]](/references/#tensorcurvexv26).
 
-### 符号と整数性
+### Signs and integrality
 
-体積は正の数なので、高さの符号は体積からは分からない。XV は、周期と高さの行列式を符号付きで扱い、主要項をこの 2 つの積で割った値が有理数になることと、素数ごとの整数性を主張する [[TensorCurveXV26, 定理 1.2]](/references/#tensorcurvexv26)。この主張も、[[StrongBSD26]](/references/#strongbsd26) の公式を前提とする。
+Volumes are positive, so they do not show the signs of heights. Paper XV treats the period and the determinant of the height pairing with their signs. It claims that the leading term divided by the product of these two is a rational number, and that integrality holds at each prime [[TensorCurveXV26, Theorem 1.2]](/references/#tensorcurvexv26). This claim too takes the formula in [[StrongBSD26]](/references/#strongbsd26) as an input.
 
-## 論文 XV.A: Artin $L$ 関数の主要項
+## Paper XV.A: leading terms of Artin L-functions
 
-### 例: 単数と符号
+### Example: units and signs
 
-$\chi$ を、2 次体 $\mathbb Q(\sqrt2)$ に対応する Dirichlet 指標とする。 $L(\chi,s)$ は $s=0$ に 1 位の零点をもち、
+Let $\chi$ be the Dirichlet character corresponding to the quadratic field $\mathbb Q(\sqrt2)$. Then $L(\chi,s)$ has a simple zero at $s=0$, and
 
 $$
 L^{\prime}(\chi,0)=\log(1+\sqrt2)=0.8813\ldots
 $$
 
-である。右辺は、単数 $1+\sqrt2$ の対数である。単数の群を有理数係数に広げると、1 次元の $\mathbb Q$ ベクトル空間になり、対数はその空間から $\mathbb R$ への写像になる。主要項は、この空間の 1 つの元 $1+\sqrt2$ の像である。
+The right-hand side is the logarithm of the unit $1+\sqrt2$. Extending the coefficients of the unit group to the rational numbers gives a one-dimensional $\mathbb Q$-vector space, and the logarithm becomes a map from this space to $\mathbb R$. The leading term is the image of one element of the space, $1+\sqrt2$.
 
-### 主張
+### The claim
 
-$V$ を、数体 $k$ に係数をもつ $G_F$ の Artin 表現、 $j$ を整数とする。Artin 表現の空間、単数群や代数的 $K$ 群、周期の空間から、それぞれの行列式（最高次の外冪）を組み合わせて、 $k$ 上 1 次元のベクトル空間 $\mathscr D(V,j)$ を作る。上の例（ $V=\chi$、 $j=0$ ）では、 $\chi$ の表現空間の基底を 1 つ選ぶと、 $\mathscr D(\chi,0)$ は、単数の群を有理数係数に広げた 1 次元の空間と同一視できる。 $k$ の複素埋め込みごとに、周期と regulator（上の例の対数にあたる写像）で、 $\mathscr D(V,j)$ の元の値が決まる。
+Let $V$ be an Artin representation of $G_F$ with coefficients in a number field $k$, and let $j$ be an integer. Combining the determinants (top exterior powers) of the space of the Artin representation, of unit groups or algebraic $K$-groups, and of spaces of periods gives a one-dimensional vector space $\mathscr D(V,j)$ over $k$. In the example above, where $V=\chi$ and $j=0$, choosing a basis of the representation space of $\chi$ identifies $\mathscr D(\chi,0)$ with the one-dimensional space obtained by extending the coefficients of the unit group to the rational numbers. For each complex embedding of $k$, periods and regulators (the maps that play the role of the logarithm in the example) assign values to the elements of $\mathscr D(V,j)$.
 
-埋め込み $a:k\hookrightarrow\mathbb C$ で $V$ を複素表現に移したものを $V_a$、 $L(V_a,s)$ の $s=j$ での主要項を $L^{\ast}(V_a,j)$ と書く。XV.A は、 $\mathscr D(V,j)$ の元 $z(V,j)$ がただ 1 つあり、**全ての**埋め込み $a$ で、その値が $L^{\ast}(V_a,j)$ に等しいと主張する [[TensorCurveXVA26, 定理 1.1]](/references/#tensorcurvexva26)。言い換えると、 $\mathscr D(V,j)$ の基底 $b$ を 1 つ選んだとき、 $L^{\ast}(V_a,j)$ と $b$ の値の比は、 $a$ によらない 1 つの元 $x\in k^\times$ の像 $a(x)$ になる。 $j=0$ の場合は、Tate が定式化した Stark 予想（主要項と regulator の比の有理性）を含む。 $j\lt0$ の場合は、Gross の予想を含む。
+For an embedding $a:k\hookrightarrow\mathbb C$, write $V_a$ for the complex representation obtained from $V$, and $L^{\ast}(V_a,j)$ for the leading term of $L(V_a,s)$ at $s=j$. Paper XV.A claims that there is a unique element $z(V,j)$ of $\mathscr D(V,j)$ whose value equals $L^{\ast}(V_a,j)$ for **all** embeddings $a$ [[TensorCurveXVA26, Theorem 1.1]](/references/#tensorcurvexva26). In other words, once a basis $b$ of $\mathscr D(V,j)$ is chosen, the ratio of $L^{\ast}(V_a,j)$ to the value of $b$ is the image $a(x)$ of a single element $x\in k^\times$ that does not depend on $a$. The case $j=0$ includes the Stark conjecture as formulated by Tate, on the rationality of the ratio of the leading term to the regulator. The case $j\lt0$ includes a conjecture of Gross.
 
-$z(V,j)$ は、整数性の条件も満たす。素数 $p$ ごとに、Galois コホモロジーから作る 1 次元の空間へ $z(V,j)$ を移すと、整数係数の部分の生成元になる。
+The element $z(V,j)$ also satisfies integrality conditions. For each prime $p$, when $z(V,j)$ is mapped to a one-dimensional space built from Galois cohomology, it becomes a generator of the integral part.
 
-### 基底の符号と群環
+### Signs of bases and group rings
 
-整数係数の基底の符号は、指標ごとに独立には変えられない。 $\mathbb Q(\sqrt2,\sqrt3)$ の Galois 群 $G$ は位数 4 で、指標を 4 つもつ。4 つの指標での値を $-1,1,1,1$ 倍する変更は、各指標では整数性を保つ。しかし、この 4 つの値をもつ群環の元を求めると、単位元の係数は
+The signs of integral bases cannot be changed independently for each character. The Galois group $G$ of $\mathbb Q(\sqrt2,\sqrt3)$ has order 4 and four characters. Multiplying the values at the four characters by $-1,1,1,1$ preserves integrality at each character. But in the element of the group ring that has these four values, the coefficient of the identity is
 
 $$
 \frac{-1+1+1+1}4=\frac12
 $$
 
-になり、2 進整数を係数とする群環 $\mathbb Z_2[G]$ に入らない。したがって、主要項の絶対値だけでなく、符号も含めて指標の間の整合性を調べる必要がある。
+so the element does not lie in the group ring $\mathbb Z_2[G]$ with 2-adic integer coefficients. One therefore has to check consistency between characters for the signs of the leading terms as well as for their absolute values.
 
-XV.A は、素数 $p$ ごとに、 $\mathbb Q$ の全ての有限次 Galois 拡大の群環で両立する整数係数の基底を 1 組作り、全ての $z(V,j)$ が、その 1 組から得られると主張する [[TensorCurveXVA26, 定理 1.2]](/references/#tensorcurvexva26)。
+For each prime $p$, Paper XV.A constructs a system of integral bases compatible in the group rings of all finite Galois extensions of $\mathbb Q$, and claims that every $z(V,j)$ is obtained from this one system [[TensorCurveXVA26, Theorem 1.2]](/references/#tensorcurvexva26).
 
-## 論文 XV.B: 代数的 Hecke 指標
+## Paper XV.B: algebraic Hecke characters
 
-$\mathbb Q(i)$ 上の楕円曲線 $A:y^2=x^3+(1-i)x$ は、 $\mathbb Z[i]$ による虚数乗法をもつ。 $L(A/\mathbb Q(i),s)$ は、Hecke 指標の $L$ 関数 2 つの積に分かれ、それぞれが中心に 1 位の零点をもつ。中心での微分は、互いに複素共役な $c$ と $\bar c$ で、偏角は $\pi/16$ と $-\pi/16$ である [[TensorCurveXVB26, 命題 6.1]](/references/#tensorcurvexvb26)。
+The elliptic curve $A:y^2=x^3+(1-i)x$ over $\mathbb Q(i)$ has complex multiplication by $\mathbb Z[i]$. Its $L$-function $L(A/\mathbb Q(i),s)$ is a product of the $L$-functions of two Hecke characters, each with a simple zero at the center. Their derivatives at the center are complex conjugates $c$ and $\bar c$, with arguments $\pi/16$ and $-\pi/16$ [[TensorCurveXVB26, Proposition 6.1]](/references/#tensorcurvexvb26).
 
-$A$ の主要項は $c\bar c=\lvert c\rvert^2$ なので、BSD 予想の公式からは $\lvert c\rvert$ しか分からない。XV.B は、 $c$ を、周期、点 $P=(i,1)$ の高さ、 $\mathbb Q(i)$ の 1 つの元 $\alpha$ で、次のように表す。
+The leading term for $A$ is $c\bar c=\lvert c\rvert^2$, so the formula of the BSD conjecture determines only $\lvert c\rvert$. Paper XV.B expresses $c$ in terms of a period, the height of the point $P=(i,1)$ and a single element $\alpha$ of $\mathbb Q(i)$, as follows.
 
 $$
 c=-\frac{r_0}u\cdot2\hat h(P)\cdot\alpha,\qquad u=2^{1/8}e^{-\pi i/16}
 $$
 
-$r_0$ は、 $y^2=x^3+x$ の周期から定まる正の実数である。 $\alpha$ は負の有理数なので、 $c$ の偏角は $1/u$ の偏角 $\pi/16$ になる。
+Here $r_0$ is a positive real number determined by the period of $y^2=x^3+x$. Since $\alpha$ is a negative rational number, the argument of $c$ is that of $1/u$, namely $\pi/16$.
 
-一般には、有限次拡大に制限すると像がアーベルになる Galois 表現のうち、Frobenius 重みが全て等しいものを扱う。XV.B は、全ての整数点での主要項が、係数体の全ての複素埋め込みで、1 つのベクトルの値になると主張する [[TensorCurveXVB26, 定理 1.1]](/references/#tensorcurvexvb26)。中心では有理点の高さにあたる量を、中心以外では regulator を使う。
+In general, Paper XV.B treats Galois representations whose image becomes abelian after restriction to a finite extension and whose Frobenius weights are all equal. It claims that, at every integer, the leading terms for all complex embeddings of the coefficient field are values of a single vector [[TensorCurveXVB26, Theorem 1.1]](/references/#tensorcurvexvb26). It uses quantities that play the role of heights of rational points at the center, and regulators away from the center.
 
-## 一般の Galois 表現で残る課題
+## What remains for general Galois representations
 
-XV.B の対象は、有限次拡大に制限すると像がアーベルになる Galois 表現（Artin 表現を含む）に限られる。虚数乗法をもたない楕円曲線について、XV が扱うのは中心 $s=1$ だけで、他の整数点は扱わない。虚数乗法をもたないモジュラー形式の高次の対称冪など、一般の幾何的な Galois 表現の主要項は、3 つの論文の対象に含まれない。
-
-
+Paper XV.B covers only Galois representations whose image becomes abelian after restriction to a finite extension, which include Artin representations. For elliptic curves without complex multiplication, Paper XV treats only the center $s=1$ and no other integers. The leading terms of general geometric Galois representations, such as higher symmetric powers of modular forms without complex multiplication, are outside the scope of the three papers.

@@ -1,82 +1,80 @@
 ---
-title: "shtuka"
+title: "Shtukas"
 ---
 
-shtuka（ロシア語の「штука」に由来する。フランス語では chtouca）は、曲線上のベクトル束と、その Frobenius による引き戻しを、有限個の点を除いて同一視したものである。関数体の Langlands 対応では、shtuka のモジュライ空間のコホモロジーが、保型側と Galois 側を結ぶ役割を担う。
+A shtuka (from the Russian "штука"; in French, chtouca) is a vector bundle on a curve together with an identification, away from finitely many points, of the bundle with its pullback by Frobenius. In the Langlands correspondence for function fields, the cohomology of moduli spaces of shtukas connects the automorphic side with the Galois side.
 
-定義と定理 1 は [[Scholze26, §2.1–2.2]](/references/#scholze26) による。
+The definitions and Theorem 1 follow [[Scholze26, §2.1–2.2]](/references/#scholze26).
 
+## Notation for the curve and Frobenius
 
-
-## 曲線と Frobenius の記号
-
-$X$ を有限体 $\mathbb F_q$ 上の滑らかで射影的な、幾何的に連結な曲線、 $F$ をその関数体とする。 $\mathbb F_q$ 上のスキーム $S$ について $X_S=X\times_{\mathbb F_q}S$ とおき、 $S$ の側だけに作用する $q$ 乗 Frobenius を
+Let $X$ be a smooth projective geometrically connected curve over a finite field $\mathbb F_q$, and let $F$ be its function field. For a scheme $S$ over $\mathbb F_q$ put $X_S=X\times_{\mathbb F_q}S$, and write
 
 $$
 F_S=\mathrm{id}_X\times\mathrm{Frob}_S:X_S\to X_S
 $$
 
-と書く。
+for the $q$-power Frobenius acting only on the $S$ side.
 
-## leg のない shtuka
+## Shtukas without legs
 
-leg のない階数 $n$ の shtuka とは、 $X_S$ 上の階数 $n$ のベクトル束 $\mathcal E$ と、同型 $\varphi:F_S^\ast\mathcal E\simeq\mathcal E$ の組である。
+A shtuka of rank $n$ without legs is a pair consisting of a vector bundle $\mathcal E$ of rank $n$ on $X_S$ and an isomorphism $\varphi:F_S^\ast\mathcal E\simeq\mathcal E$.
 
-**定理 1（Drinfeld）**: $k$ を代数閉体とし、 $S=\mathop{\mathrm{Spec}}k$ とすると、leg のない shtuka の圏は、もとの曲線 $X$ 上のベクトル束の圏と同値である。
+**Theorem 1 (Drinfeld)**: Let $k$ be an algebraically closed field and $S=\mathop{\mathrm{Spec}}k$. Then the category of shtukas without legs is equivalent to the category of vector bundles on the original curve $X$.
 
-曲線が 1 点の場合、この定理は線形代数の事実になる。 $k$ 上の有限次元ベクトル空間 $W$ と、Frobenius 半線形な全単射 $\varphi$ があれば、固定部分 $W^{\varphi=1}$ は $\mathbb F_q$ 上のベクトル空間で、 $W=W^{\varphi=1}\otimes_{\mathbb F_q}k$ となる。
+When the curve is replaced by a point, the theorem becomes a fact of linear algebra. Given a finite-dimensional vector space $W$ over $k$ with a Frobenius-semilinear bijection $\varphi$, the fixed part $W^{\varphi=1}$ is a vector space over $\mathbb F_q$ and $W=W^{\varphi=1}\otimes_{\mathbb F_q}k$.
 
-一方、Weil による一意化から、 $X$ 上の階数 $n$ のベクトル束の同型類は次の両側剰余類である。 $\mathbb O$ は整アデール環とする。
+On the other hand, by Weil's uniformization, the isomorphism classes of vector bundles of rank $n$ on $X$ form the following double coset space, where $\mathbb O$ is the ring of integral adeles.
 
 $$
 \mathrm{Bun}_n(\mathbb F_q)\simeq\mathrm{GL}_n(F)\backslash\mathrm{GL}_n(\mathbb A_F)/\mathrm{GL}_n(\mathbb O)
 \qquad\text{(1)}
 $$
 
-右辺の上の関数は、不分岐な保型形式である。したがって、**leg のない shtuka のモジュライ空間上の関数が、保型形式にあたる**。
+Functions on the right-hand side are unramified automorphic forms. Thus **functions on the moduli space of shtukas without legs correspond to automorphic forms**.
 
-## leg のある shtuka
+## Shtukas with legs
 
-**定義**: $m$ 本の leg をもつ階数 $n$ の shtuka は、次の 3 つからなる。
+**Definition**: A shtuka of rank $n$ with $m$ legs consists of the following three data.
 
-1. 射 $x_1,\dots,x_m:S\to X$（**leg**）。グラフを $\Gamma_1,\dots,\Gamma_m\subset X_S$ とする。
-2. $X_S$ 上の階数 $n$ のベクトル束 $\mathcal E$。
-3. グラフの補集合 $U=X_S\setminus\bigcup_i\Gamma_i$ 上の同型 $\varphi:F_S^\ast\mathcal E\vert_U\simeq\mathcal E\vert_U$。
+1. Morphisms $x_1,\dots,x_m:S\to X$ (the **legs**), with graphs $\Gamma_1,\dots,\Gamma_m\subset X_S$.
+2. A vector bundle $\mathcal E$ of rank $n$ on $X_S$.
+3. An isomorphism $\varphi:F_S^\ast\mathcal E\vert_U\simeq\mathcal E\vert_U$ on the complement $U=X_S\setminus\bigcup_i\Gamma_i$ of the graphs.
 
-つまり、 $\varphi$ は leg に沿って零点や極をもってよい。Drinfeld の最初の定義は $m=2$ で、 $\mathcal E$ と $F_S^\ast\mathcal E$ が、2 点でそれぞれ長さ 1 だけ異なる場合である。
+In other words, $\varphi$ may have zeros and poles along the legs. Drinfeld's original definition is the case $m=2$ in which $\mathcal E$ and $F_S^\ast\mathcal E$ differ by length 1 at each of two points.
 
 $$
 \mathcal E\hookleftarrow\mathcal E'\hookrightarrow F_S^\ast\mathcal E
 $$
 
-階数 1 の場合は、直線束 $\mathcal L$ で $F_S^\ast\mathcal L\otimes\mathcal L^{-1}\simeq\mathcal O(x_1-x_2)$ となるものを考えることになり、幾何的類体論の Lang 被覆が現れる。
+In rank 1 one considers line bundles $\mathcal L$ with $F_S^\ast\mathcal L\otimes\mathcal L^{-1}\simeq\mathcal O(x_1-x_2)$, and the Lang covering of geometric class field theory appears.
 
-## Langlands 対応での役割
+## Role in the Langlands correspondence
 
-leg の位置を記録する射を $f:\mathrm{Sht}_m\to X^m$ とする。コンパクト台コホモロジー $f_!$ には、2 種類の作用がある。
+Let $f:\mathrm{Sht}_m\to X^m$ be the morphism that records the positions of the legs. Two kinds of operators act on the cohomology with compact support $f_!$.
 
-- **Hecke 作用素**: leg と異なる点でベクトル束に modification を施す操作（[束と Hecke modification](/background/bundles-and-hecke/)）。
-- **Galois 群**: $X^m$ 上の層とみて、leg ごとに $F$ の Weil 群が作用する。全体では Weil 群の $m$ 個の積が作用し、これには leg ごとの部分的な Frobenius を使う。
+- **Hecke operators**: They modify the vector bundle at points different from the legs ([Moduli of bundles and Hecke modifications](/background/bundles-and-hecke/)).
+- **The Galois group**: Viewed as a sheaf on $X^m$, the cohomology carries an action of the Weil group of $F$ for each leg. Altogether the product of $m$ copies of the Weil group acts. This uses the partial Frobenius of each leg.
 
-両者は可換なので、コホモロジーの中で、Hecke 作用素の固有値の組（保型側）と Galois 表現が対になる。Drinfeld と L. Lafforgue は $m=2$ を使い、V. Lafforgue は leg の数 $m$ と、各 leg での modification の型（双対群の表現）を動かす。
+The two actions commute, so the cohomology pairs systems of Hecke eigenvalues (the automorphic side) with Galois representations. Drinfeld and L. Lafforgue use $m=2$. V. Lafforgue varies the number $m$ of legs and the type of modification at each leg, given by a representation of the dual group.
 
-$m=1$ の場合は、小さな修正を除いて志村多様体の類似である [[Scholze26, §1.5]](/references/#scholze26)。数体での Galois 表現の構成が志村多様体のコホモロジーに依存することは、この類似で説明できる。
+Up to small corrections, the case $m=1$ is the analogue of a Shimura variety [[Scholze26, §1.5]](/references/#scholze26). This analogy explains why the construction of Galois representations over number fields relies on the cohomology of Shimura varieties.
 
-## 数体上で shtuka の定義が難しい理由
+## Why shtukas are hard to define over number fields
 
-式 (1) の右辺は、数体でも意味をもつ。しかし、shtuka の定義に使った次の 2 つがない。
+The right-hand side of (1) makes sense for number fields as well. But two ingredients in the definition of a shtuka are missing.
 
-- **係数体**: $X_S=X\times_{\mathbb F_q}S$ にあたる積。 $\mathop{\mathrm{Spec}}\mathbb Z$ の下にあって、その上の積が 2 次元になるような「定数体」がない。
-- **Frobenius**: $S$ の側だけに作用する自己射。
+- **A field of constants**: The analogue of the product $X_S=X\times_{\mathbb F_q}S$. There is no "field of constants" below $\mathop{\mathrm{Spec}}\mathbb Z$ over which the product would be 2-dimensional.
+- **Frobenius**: An endomorphism acting only on the $S$ side.
 
-複数の leg をもつ shtuka は $X^m$ の上に乗るので、数体では $\mathop{\mathrm{Spec}}\mathbb Z\times\mathop{\mathrm{Spec}}\mathbb Z$ にあたる対象が必要になる。そのような対象を与えようとする理論は [Spec Z を曲線とみなす構想](/background/spec-z-as-a-curve/) にまとめる。
+Shtukas with several legs live over $X^m$, so for number fields one needs an object playing the role of $\mathop{\mathrm{Spec}}\mathbb Z\times\mathop{\mathrm{Spec}}\mathbb Z$. Theories that aim to provide such an object are collected in [Viewing Spec Z as a curve](/background/spec-z-as-a-curve/).
 
-局所体では、この困難が解決されている。 $p$ 進数体 $\mathbb Q_p$ については、標数 $p$ の perfectoid 空間 $S$ に対する「積 $S\times\mathop{\mathrm{Spa}}\mathbb Z_p$」が定義でき、 $p$ 進 shtuka の理論がある（Scholze と Weinstein、2020 年）[[ScholzeWeinstein20]](/references/#scholzeweinstein20)。大域的な場合について、Scholze は 2026 年の講義ノートの中で "There is a theory of shtukas over Spec(Z)" を「夢」として述べ、"I cannot currently construct the theory" と明記している [[Scholze26, §1.5]](/references/#scholze26)。
+Over local fields this difficulty has been resolved. For the field $\mathbb Q_p$ of $p$-adic numbers, one can define a "product $S\times\mathop{\mathrm{Spa}}\mathbb Z_p$" for perfectoid spaces $S$ of characteristic $p$, and there is a theory of $p$-adic shtukas (Scholze and Weinstein, 2020) [[ScholzeWeinstein20]](/references/#scholzeweinstein20). In the global case, Scholze's 2026 lecture notes describe "There is a theory of shtukas over Spec(Z)" as a "dream" and state explicitly "I cannot currently construct the theory" [[Scholze26, §1.5]](/references/#scholze26).
 
-## OpenAI 連作と shtuka
+## The OpenAI series and shtukas
 
-OpenAI 連作は、数論的テンソル曲線 $\mathcal C_F$ と積 $\mathcal C_F^n$ を構成したと主張するが、その上の大域的な shtuka を定義したとは述べていない。代わりに、素数ごとに格子の変形の列（gallery）を使い、切断の交点数から、shtuka のコホモロジーが与えるはずの関数を直接作る。leg を 1 つずつ動かす操作は、 $n$ 個の点を 1 つずつ動かす操作になる（[カスプ形式と Langlands 対応](/langlands-correspondence/cusp-forms/#shtuka-との違い)）。
+The OpenAI series claims to construct the arithmetic tensor curve $\mathcal C_F$ and the products $\mathcal C_F^n$, but it does not say that it defines global shtukas on them. Instead, it uses sequences of lattice modifications (galleries) prime by prime, and builds directly from intersection numbers of sections the functions that the cohomology of shtukas would be expected to give. Moving the legs one at a time becomes moving $n$ points one at a time ([Cusp forms and the Langlands correspondence](/langlands-correspondence/cusp-forms/#shtuka-との違い)).
 
-OpenAI 連作の Lean コードには `ArithmeticShtukas` というフォルダがある。その `ArithmeticShtuka` は、 $p$ での格子の変形の列と、その両端を Frobenius で同一視するデータの組を、座標変換で割った局所的な対象である。
+The Lean code of the OpenAI series has a folder named `ArithmeticShtukas`. The `ArithmeticShtuka` defined there is a local object: a sequence of lattice modifications at $p$ together with data identifying its two ends by Frobenius, taken modulo changes of coordinates.
 
-[[constantterm26]](/references/#constantterm26) で shtuka と呼ばれる構造は [付録](/constantterm-gln/codebase/#shtuka-の場所) にまとめた。
+The structures called shtukas in [[constantterm26]](/references/#constantterm26) are described in the [appendix](/constantterm-gln/codebase/#shtuka-の場所).

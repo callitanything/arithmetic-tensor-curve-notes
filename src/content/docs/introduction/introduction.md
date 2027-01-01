@@ -1,49 +1,47 @@
 ---
-title: "序論: 数論的テンソル曲線と Langlands 対応"
+title: "Introduction: the arithmetic tensor curve and the Langlands correspondence"
 ---
 
-OpenAI は 2026 年 12 月 31 日に、39 本の論文、**合計約 19,000 ページ**からなる "The arithmetic tensor curve"（以下、OpenAI 連作）を公開した。任意の数体上の $\mathrm{GL}_n$ について、Langlands 対応、Ramanujan 予想、Grand Riemann 予想を証明したと主張するもので、証明には、数体 $F$ から作られる**数論的テンソル曲線**（arithmetic tensor curve） $\mathcal C_F$ が使われる。このノートでは、 $\mathcal C_F$ の構成と証明の流れ、得られる結果を要約し、歴史と背景知識を補う。
+On December 31, 2026, OpenAI released "The arithmetic tensor curve" (below, the OpenAI series), a collection of 39 papers with **about 19,000 pages in total**. It claims to prove the Langlands correspondence, the Ramanujan conjecture and the Grand Riemann hypothesis for $\mathrm{GL}_n$ over an arbitrary number field. The proofs use an object built from a number field $F$, the **arithmetic tensor curve** $\mathcal C_F$. These notes summarize the construction of $\mathcal C_F$, the course of the proofs and the results, and supply history and background.
 
-## 関数体の場合
+## Function fields
 
-$C$ を有限体 $\mathbb F_q$ 上の射影的で滑らかな曲線とする。 $C$ の $\zeta$ 関数に対する Riemann 予想は、Weil が 1940 年代に、曲面 $C\times C$ 上の対角線と Frobenius のグラフの交点数を使って証明した。 $C$ の関数体上の $\mathrm{GL}_n$ の Langlands 対応は、L. Lafforgue が 2002 年に、 $C$ 上の shtuka のモジュライ空間のコホモロジーから導いた（[関数体の Langlands 予想の歴史](/history/function-fields/)）。
+Let $C$ be a smooth projective curve over a finite field $\mathbb F_q$. Weil proved the Riemann hypothesis for the $\zeta$ function of $C$ in the 1940s, using intersection numbers of the diagonal with graphs of Frobenius on the surface $C\times C$. In 2002 L. Lafforgue derived the Langlands correspondence for $\mathrm{GL}_n$ over the function field of $C$ from the cohomology of moduli spaces of shtukas on $C$ ([History of the Langlands conjectures for function fields](/history/function-fields/)).
 
-数体の場合、整数環のスペクトルは 0 でない素イデアルを閉点とする 1 次元のスキームで、この点では $C$ と似ている。しかし、 $\mathop{\mathrm{Spec}}\mathbb Z$ は有限体上の曲線ではないので Frobenius をもたず、 $\mathop{\mathrm{Spec}}\mathbb Z$ どうしの直積も曲面にならない。 Weil や Lafforgue の証明は、このままでは数体に移せない。
+The spectrum of the ring of integers of a number field is a one-dimensional scheme whose closed points are the nonzero prime ideals, and in this respect it resembles $C$. But $\mathop{\mathrm{Spec}}\mathbb Z$ is not a curve over a finite field. It has no Frobenius, and the product of $\mathop{\mathrm{Spec}}\mathbb Z$ with itself is not a surface. The proofs of Weil and Lafforgue do not carry over to number fields as they stand.
 
-## 数論的テンソル曲線
+## The arithmetic tensor curve
 
-Deninger は 1990 年代に、数体には実数 $\mathbb R$ の作用（流れ）をもつ空間が付随し、素数 $p$ は長さ $\log p$ の閉軌道として、 $\zeta$ 関数の零点はコホモロジーへの作用で、流れの生成作用素の固有値として現れると予想した（[Spec Z を曲線とみなす構想](/background/spec-z-as-a-curve/)）。 $\mathcal C_F$ は流れをもつ商スタックで、有限素点は閉軌道、無限素点は固定点になり、完備 $L$ 関数の零点は $\mathcal C_F$ 上の調和 1 形式への流れの作用から求まる。有限次拡大 $F'/F$ には、有限次の被覆 $\mathcal C_{F'}\to\mathcal C_F$ が対応する。
+In the 1990s Deninger conjectured that a number field has an associated space with an action of the real numbers $\mathbb R$, called the flow. Each prime $p$ should appear as a closed orbit of length $\log p$, and the zeros of the $\zeta$ function should appear as eigenvalues of the generator of the flow on cohomology ([Viewing Spec Z as a curve](/background/spec-z-as-a-curve/)). The arithmetic tensor curve $\mathcal C_F$ is a quotient stack with a flow. Finite places give closed orbits, archimedean places give fixed points, and the zeros of completed $L$-functions are read off from the action of the flow on harmonic one-forms on $\mathcal C_F$. A finite extension $F'/F$ corresponds to a finite covering $\mathcal C_{F'}\to\mathcal C_F$.
 
-$C$ を $\mathbb F_q$ の代数閉包に底変換した曲線を $\overline C$、その $q$ 乗 Frobenius を $\mathrm{Fr}$ とすると、関数体と数体の対応は次のようになる。
+Write $\overline C$ for the base change of $C$ to an algebraic closure of $\mathbb F_q$, and $\mathrm{Fr}$ for its $q$-power Frobenius. Function fields and number fields then compare as follows.
 
-| 関数体 | 数体 | 解説 |
+| Function field | Number field | Page |
 |---|---|---|
-| $\overline C$ の各点 $z$ と $\mathrm{Fr}(z)$ を、長さ $\log q$ の区間で結んだ空間 | $\mathcal C_F$ | [数論的テンソル曲線の性質](/arithmetic-tensor-curve/curve/) |
-| 次数 $f$ の閉点が定める、長さ $f\log q$ の閉軌道 | 有限素点 $v$ が定める、長さ $\log q_v$ の閉軌道（ $q_v$ は剰余体の位数） | [局所 Langlands 群](/arithmetic-tensor-curve/local-langlands-groups/) |
-| $H^1(\overline C)$ への Frobenius の作用 | 調和 1 形式への流れの作用 | [調和形式と零点](/arithmetic-tensor-curve/harmonic-forms/) |
-| $C$ 上の $\ell$ 進局所系 | $\mathcal C_F$ 上の、流れの作用をもつ局所系 | [カスプ形式と Langlands 対応](/langlands-correspondence/cusp-forms/) |
-| $C\times C$ 上の交点数、shtuka のモジュライ空間 | 切断の次数、格子の変形の列の交点数 | [全体の証明戦略](/proof-overview/strategy/) |
+| The space obtained by joining each point $z$ of $\overline C$ to $\mathrm{Fr}(z)$ by an interval of length $\log q$ | $\mathcal C_F$ | [Properties of the arithmetic tensor curve](/arithmetic-tensor-curve/curve/) |
+| The closed orbit of length $f\log q$ given by a closed point of degree $f$ | The closed orbit of length $\log q_v$ given by a finite place $v$, where $q_v$ is the order of the residue field | [Local Langlands groups](/arithmetic-tensor-curve/local-langlands-groups/) |
+| The action of Frobenius on $H^1(\overline C)$ | The action of the flow on harmonic one-forms | [Harmonic forms and zeros](/arithmetic-tensor-curve/harmonic-forms/) |
+| $\ell$-adic local systems on $C$ | Local systems on $\mathcal C_F$ with an action of the flow | [Cusp forms and the Langlands correspondence](/langlands-correspondence/cusp-forms/) |
+| Intersection numbers on $C\times C$, moduli spaces of shtukas | Degrees of sections, intersection numbers for sequences of lattice modifications | [Strategy of the proof](/proof-overview/strategy/) |
 
-## Langlands 対応
+## The Langlands correspondence
 
-$\mathcal C_F$ は、ある空間 $Y$ をコンパクト群 $K_F$ で割った商として作られ、 $Y$ には $Z_F=\mathbb R\times K_F$ が作用する。 $K_F$ は絶対 Galois 群 $G_F$ への全射をもつ。OpenAI 連作の主定理は、この $Z_F$ を使って次のように述べられる。
+The curve $\mathcal C_F$ is the quotient of a space $Y$ by a compact group $K_F$, and $Z_F=\mathbb R\times K_F$ acts on $Y$. The group $K_F$ maps onto the absolute Galois group $G_F$. The main theorem of the OpenAI series is stated in terms of $Z_F$.
 
-**定理** [[TensorCurveVIII26, 定理 1.1、1.2]](/references/#tensorcurveviii26): $\mathrm{GL}_n(\mathbb A_F)$ のユニタリなカスプ保型表現と、 $Z_F$ の $n$ 次元既約ユニタリ表現は一対一に対応する。この対応は、全ての素点で局所 Langlands 対応と両立する。
+**Theorem** [[TensorCurveVIII26, Theorems 1.1 and 1.2]](/references/#tensorcurveviii26): Unitary cuspidal automorphic representations of $\mathrm{GL}_n(\mathbb A_F)$ correspond bijectively to $n$-dimensional irreducible unitary representations of $Z_F$. The correspondence is compatible with the local Langlands correspondence at every place.
 
-Maass 形式の多くは Galois 表現と対応しないため、全てのカスプ保型表現を扱うには $G_F$ より大きい群が必要になる。この群は**大域 Langlands 群**と呼ばれ、Langlands、Kottwitz、Arthur が存在を予想し、性質を提案してきた。上の定理によれば、 $Z_F$ が大域 Langlands 群になる。 $L$ 代数的なカスプ保型表現に限ると、既約で幾何的な $\ell$ 進 Galois 表現とも一対一に対応する。
+Most Maass forms have no corresponding Galois representation, so a group larger than $G_F$ is needed to account for all cuspidal automorphic representations. This group is called the **global Langlands group**. Langlands, Kottwitz and Arthur conjectured its existence and proposed properties for it. According to the theorem above, $Z_F$ is such a group. The $L$-algebraic cuspidal automorphic representations also correspond bijectively to irreducible geometric $\ell$-adic Galois representations.
 
-Ramanujan 予想と Grand Riemann 予想は、対応する $Z_F$ の表現のユニタリ性から得られる。たとえば、不分岐素点での Satake パラメータはユニタリ行列の固有値になるので、その絶対値は $1$ である。関手性も、 $Z_F$ の表現のテンソル積や対称冪をとることで従う。Langlands は 1970 年に、関手性から Ramanujan 予想が導かれることを指摘したが [[Langlands70]](/references/#langlands70)、OpenAI 連作の証明は関手性を経由しない。
+The Ramanujan conjecture and the Grand Riemann hypothesis follow from the unitarity of the corresponding representations of $Z_F$. For example, the Satake parameters at an unramified place are eigenvalues of a unitary matrix, so they have absolute value $1$. Functoriality follows by taking tensor products, symmetric powers and other constructions on representations of $Z_F$. Langlands observed in 1970 that functoriality implies the Ramanujan conjecture [[Langlands70]](/references/#langlands70), but the proof in the OpenAI series does not go through functoriality.
 
-論文 IX 以降では、Selmer 群と有理点の高さ、Fontaine–Mazur 予想、一般の簡約群の保型表現、 $p$ 進係数の Langlands 対応、周期が扱われる（[Langlands 対応以後の論文の全体像](/proof-overview/after-langlands/)）。
+From Paper IX on, the series treats Selmer groups and heights of rational points, the Fontaine–Mazur conjecture, automorphic representations of general reductive groups, the Langlands correspondence with $p$-adic coefficients, and periods ([Overview of the papers after the Langlands correspondence](/proof-overview/after-langlands/)).
 
-## 検証の状況
+## Status of verification
 
-2027-01-01 の時点で、OpenAI 連作に対する査読や専門家の評価は見つかっていない。証明は、Dedekind $\zeta$ 関数の Riemann 予想を前提としており、これについては OpenAI の別の原稿 [[ERH26]](/references/#erh26) を引用している。論文とともに公開された Lean コードは、論文の主張の一部だけを形式化したものである（[論文で主張されている定理](/claims/papers/)、[Lean で形式化された主張](/claims/lean-openai/)）。
+As of January 1, 2027, we have found no peer review or expert assessment of the OpenAI series. The proofs take the Riemann hypothesis for Dedekind $\zeta$ functions as an input, for which they cite a separate OpenAI manuscript [[ERH26]](/references/#erh26). The Lean code released with the papers formalizes only part of what they claim ([Theorems claimed in the papers](/claims/papers/), [Claims formalized in Lean](/claims/lean-openai/)).
 
-2026 年 12 月 29 日には、匿名の著者も、 $\mathrm{GL}_n$ の Langlands 対応などを証明したと主張する Lean コードを公開した [[constantterm26]](/references/#constantterm26)。証明方法は OpenAI 連作と異なる。このノートでは [付録](/constantterm-gln/claims/) で扱う。
+On December 29, 2026, an anonymous author released Lean code that also claims to prove the Langlands correspondence for $\mathrm{GL}_n$ and related results [[constantterm26]](/references/#constantterm26). Its method differs from that of the OpenAI series. These notes cover it in an [appendix](/constantterm-gln/claims/).
 
-## このノートの読み方
+## How to read these notes
 
-背景から順に読む場合と、証明を中心に読む場合の順序を、[README](/#読む順) に示した。 $\mathcal C_F$ の性質を認めて数論に応用する場合は [ユーザーガイド](/introduction/user-guide/) を、 $\mathcal C_F$ 上の代数幾何や層の理論に関心がある場合は [数論的テンソル曲線を底空間とする数論の展望](/introduction/outlook/) を参照されたい。
-
-
+The [home page](/#読む順) suggests one order for readers who want the background first and another for those who want to go straight to the proofs. If you are willing to take the properties of $\mathcal C_F$ for granted and want to apply them in number theory, see the [user guide](/introduction/user-guide/). If you are interested in algebraic geometry or sheaf theory on $\mathcal C_F$, see [Outlook: number theory over the arithmetic tensor curve](/introduction/outlook/).

@@ -1,101 +1,99 @@
 ---
-title: "F4 型と E 型の群の関手性と重み"
+title: "Functoriality and weights for groups of types F4 and E"
 ---
 
-論文 XXII の[関手性の主張](/reductive-groups/functoriality-and-multiplicity/#局所パラメータを丸ごと保つ移送)は、移す先の群の双対群が、A〜D 型または $G_2$ 型の単純因子だけをもつ場合に限られる。残る $F_4$ 型と、 $E_6$、 $E_7$、 $E_8$ 型（以下、E 型）では、関手性も、[重複度の公式](/reductive-groups/functoriality-and-multiplicity/#重複度の公式)に現れる重みの値も、一般には分かっていない。2 つの問題はつながっている。指定した局所パラメータの保型表現が存在することを重複度の公式から示すには、重みについての情報が必要になるためである。
+The [functoriality claimed in Paper XXII](/reductive-groups/functoriality-and-multiplicity/#局所パラメータを丸ごと保つ移送) is limited to target groups whose dual group has only simple factors of types A–D or $G_2$. For the remaining types, $F_4$ and $E_6$, $E_7$, $E_8$ (below, type E), neither functoriality nor the values of the weights in the [multiplicity formula](/reductive-groups/functoriality-and-multiplicity/#重複度の公式) are known in general. The two problems are connected: deducing from the multiplicity formula that an automorphic representation with prescribed local parameters exists requires information about the weights.
 
-論文 XXIV は、残る関手性を、分裂型の $E_8$ についての 2 つの主張に帰着する。論文 XXVI.A は、無限素点での条件を満たすパラメータについて重みを計算し、 $F_4$ 型の群への関手性を条件付きで示す。
+Paper XXIV reduces the remaining functoriality to two assertions about split $E_8$. Paper XXVI.A computes the weights for parameters satisfying a condition at the archimedean places, and shows functoriality to groups of type $F_4$ under conditions.
 
-| 問題 | 論文 | 主張 | 未解決問題 |
+| Problem | Paper | Claim | Open problem |
 |---|---|---|---|
-| 全ての準分裂群への strict transfer | XXIV | 分裂型の $E_8$ についての 2 つの主張と同値である | 2 つの主張の真偽 |
-| $F_4$ 型の重み | XXVI.A | Weil 群を通るパラメータで、無限素点での条件を満たすものについては、1 である | その他のパラメータ |
-| E 型の重み | XXVI.A | 同じ条件の下で、整係数コホモロジーについての仮説を認めれば、1 である | 仮説の真偽と、その他のパラメータ |
-| 分裂型の $F_4$ への strict transfer | XXVI.A | 無限素点での条件の下で成り立つ。一部の場合だけ、別の仮説を必要とする | 仮説の真偽と、条件を満たさない場合 |
+| Strict transfer to all quasi-split groups | XXIV | Equivalent to two assertions about split $E_8$ | Whether the two assertions are true |
+| Weights for type $F_4$ | XXVI.A | Equal to 1 for parameters that factor through the Weil group and satisfy the condition at the archimedean places | Other parameters |
+| Weights for type E | XXVI.A | Equal to 1 under the same conditions, if one accepts a hypothesis on integral cohomology | Whether the hypothesis is true, and other parameters |
+| Strict transfer to split $F_4$ | XXVI.A | Holds under the condition at the archimedean places. Only some cases require a further hypothesis | Whether the hypothesis is true, and the case where the condition fails |
 
-strict transfer は、全ての素点で、局所パラメータを準同型として丸ごと保つ移送である。
+Strict transfer is transfer that preserves the entire local parameter, as a homomorphism, at every place.
 
-## $F_4$ 型と E 型が難しい理由
+## Why types $F_4$ and E are difficult
 
-### 元ごとの共役と準同型の共役
+### Elementwise conjugacy and conjugacy of homomorphisms
 
-$\mathrm{GL}_n(\mathbb C)$ への半単純な 2 つの表現は、群の元ごとに像が共役なら、表現として同型である。跡が一致するためである。他の群では、元ごとに共役でも、準同型としては共役でない場合がある。 $\mathrm{SO}_8$ では、[9 個の点の置換から作る例](/reductive-groups/functoriality-and-multiplicity/#例-局所的には区別できない-2-つの準同型)がある。Larsen は 1990 年代に、 $F_4$、 $E_6$、 $E_7$、 $E_8$ 型のコンパクト群で、有限群からの準同型の例を示した。
+If two semisimple representations into $\mathrm{GL}_n(\mathbb C)$ have conjugate images at each element of the group, they are isomorphic as representations, because their traces agree. For other groups, homomorphisms can be conjugate element by element without being conjugate as homomorphisms. For $\mathrm{SO}_8$ there is an [example built from permutations of 9 points](/reductive-groups/functoriality-and-multiplicity/#例-局所的には区別できない-2-つの準同型). In the 1990s Larsen gave examples of homomorphisms from finite groups to compact groups of types $F_4$, $E_6$, $E_7$ and $E_8$.
 
-素点での Frobenius の像から直接分かるのは、元ごとの共役類である。strict transfer は、局所パラメータ全体を 1 つの元で共役にすることを求めるので、元ごとの共役から、準同型としての共役を導く必要がある。
+The images of Frobenius at the places directly give only the conjugacy class of each element. Strict transfer requires that a single element conjugate the entire local parameter, so one has to deduce conjugacy of homomorphisms from elementwise conjugacy.
 
-### 重みの値
+### Values of the weights
 
-もう 1 つの困難は、移した先の保型表現が存在することの証明にある。A〜D 型と $G_2$ 型では、重複度の公式の重みが 1 なので、指定した局所パラメータの表現の重複度が正であることを確かめられる。 $F_4$ 型と E 型では、重みが 0 になる可能性を除けないため、重複度が 0 になる可能性が残る。
+The other difficulty lies in proving that the target automorphic representation exists. For types A–D and $G_2$ the weights in the multiplicity formula are 1, and one can verify that a representation with the prescribed local parameters has positive multiplicity. For types $F_4$ and E, the possibility that a weight is 0 has not been excluded, so the multiplicity might be 0.
 
-## 分裂型の $E_8$ への帰着: 論文 XXIV
+## Reduction to split $E_8$: Paper XXIV
 
-### 主張
+### The claim
 
-全ての数体と全ての準分裂群への strict transfer は、次の 2 つの主張がともに成り立つことと同値である [[TensorCurveXXIV26, 定理 1.1]](/references/#tensorcurvexxiv26)。どちらの主張でも、 $k$ は全ての数体を動き、移す元の保型表現は、準分裂群の、全ての素点で緩増加な大域的に generic なカスプ保型表現だけを考えればよい。大域的に generic とは、0 でない Whittaker 係数をもつカスプ形式を含むことをいう。
+Strict transfer to all quasi-split groups over all number fields is equivalent to the conjunction of the following two assertions [[TensorCurveXXIV26, Theorem 1.1]](/references/#tensorcurvexxiv26). In both, $k$ ranges over all number fields, and the automorphic representations to be transferred can be restricted to globally generic cuspidal automorphic representations of quasi-split groups that are tempered at every place. Globally generic means that the representation contains a cusp form with a nonzero Whittaker coefficient.
 
-| | 主張 | 除外できる場合 |
+| | Assertion | Cases that can be excluded |
 |---|---|---|
-| (A) 埋め込み | 分裂型の $E_8$ の $L$ 群への、有界な $L$ 準同型による埋め込みに沿って、strict transfer が成り立つ | 全射の場合と、像が真の Levi 部分群の $L$ 群に入る場合 |
-| (B) 底変換 | 分裂型の $E_8$ の保型表現を、有限次拡大 $k^{\prime}/k$ に strict に底変換できる | $k^{\prime}/k$ が Galois 拡大の場合と、真の中間体がある場合 |
+| (A) Embeddings | Strict transfer holds along embeddings into the $L$-group of split $E_8$ given by bounded $L$-homomorphisms | Surjections, and maps whose image lies in the $L$-group of a proper Levi subgroup |
+| (B) Base change | Automorphic representations of split $E_8$ have a strict base change to finite extensions $k^{\prime}/k$ | The case where $k^{\prime}/k$ is Galois, and the case where there is a proper intermediate field |
 
-論文 XXIV は、(A) と (B) のどちらも証明していない。
+Paper XXIV proves neither (A) nor (B).
 
-底変換で Galois 拡大を除けるのは、中間体の列で拡大を 1 段ずつに分けると、残る Galois 拡大は素数次の巡回拡大になり、論文 XXIV が別に扱えるためである。残るのは、 $\mathbb Q(\sqrt[3]2)/\mathbb Q$ のように、真の中間体をもたず、Galois 拡大でない拡大である。
+Galois extensions can be excluded in base change for the following reason. Breaking up the extension into single steps by a chain of intermediate fields leaves only Galois extensions that are cyclic of prime degree, which Paper XXIV can treat separately. What remains are extensions such as $\mathbb Q(\sqrt[3]2)/\mathbb Q$, which have no proper intermediate field and are not Galois.
 
-$E_7$ 型の群への移送は、 $E_7$ 型の導来群をもつ $E_8(\mathbb C)$ の Levi 部分群 $M$ を使って、 $E_8$ に帰着する。パラメータを適切に捻って (A) を適用し、得られた $E_8$ の保型表現から、 $M$ を双対群とする群の保型表現を取り出す [[TensorCurveXXIV26, §6–§9]](/references/#tensorcurvexxiv26)。 $E_6$ 型も同様である。 $F_4$ は、 $E_6$ の位数 2 の自己同型で固定される部分群として扱う。
+Transfer to groups of type $E_7$ is reduced to $E_8$ by means of a Levi subgroup $M$ of $E_8(\mathbb C)$ with derived group of type $E_7$. One twists the parameter suitably, applies (A), and extracts from the resulting automorphic representation of $E_8$ an automorphic representation of the group with dual group $M$ [[TensorCurveXXIV26, §6–§9]](/references/#tensorcurvexxiv26). Type $E_6$ is similar. $F_4$ is treated as the subgroup of $E_6$ fixed by an automorphism of order 2.
 
-## 重複度の公式の重み
+## Weights in the multiplicity formula
 
-### 重みの定義
+### Definition of the weight
 
-重複度の公式の $w(\psi,s)$ は、 $\psi=(r,j)$ と $s\in S_\psi$ から、次のように決まる [[TensorCurveXXII26, §1.2]](/references/#tensorcurvexxii26)。 $\widehat G$ の導来群の Lie 環の元のうち、 $j$ の像と $s$ の両方で固定されるもの全体を考える。その単純因子のうち、 $F_4$ 型と E 型のものを取り出す。 $r$ がこれらを入れ替えるときは、軌道ごとに 1 つ選ぶ。選んだ単純因子 $\mathfrak g$ には、それを保つ、大域 Langlands 群 $Z_F$ の部分群が、 $r$ を通して作用する。この作用ごとに 1 つの数 $h$ を定め、全ての $h$ の積を $w(\psi,s)$ とする。以下、 $h$ を**重み**と呼ぶ。
+The factor $w(\psi,s)$ in the multiplicity formula is determined by $\psi=(r,j)$ and $s\in S_\psi$ as follows [[TensorCurveXXII26, §1.2]](/references/#tensorcurvexxii26). Consider all elements of the Lie algebra of the derived group of $\widehat G$ that are fixed by both the image of $j$ and $s$. Take the simple factors of this Lie algebra that are of types $F_4$ and E. If $r$ permutes them, choose one from each orbit. The subgroup of the global Langlands group $Z_F$ that preserves a chosen simple factor $\mathfrak g$ acts on it through $r$. Each such action defines a number $h$, and $w(\psi,s)$ is the product of all the $h$. Below we call $h$ the **weight**.
 
-$h$ は、単純因子 $\mathfrak g$ への作用だけで決まる。作用を、 $\mathfrak g$ を Lie 環にもつ複素簡約群（ $F_4$ と $E_8$ では単純群そのもの、 $E_6$ と $E_7$ では中心を補った群）への準同型に持ち上げ、全ての素点での局所パラメータの組を $y$ とする。次の量を使い、 $h=B/R$ と定める。
+The weight $h$ depends only on the action on the simple factor $\mathfrak g$. Lift the action to a homomorphism into a complex reductive group with Lie algebra $\mathfrak g$ (the simple group itself for $F_4$ and $E_8$, and a group with an enlarged center for $E_6$ and $E_7$), and let $y$ be the collection of its local parameters at all places. Define $h=B/R$ in terms of the following quantities.
 
-| 記号 | 意味 |
+| Symbol | Meaning |
 |---|---|
-| $N$ | $y$ を局所パラメータにもつ、有界で elliptic な準同型の共役類の個数 |
-| $R$ | その各共役類について、中心化群の位数の逆数をとり、足し合わせた数。中心化群は、群の中心の元のうち、Weil 群の作用で動かないものがなす群の、連結な部分で割る |
-| $B$ | 安定化した跡公式で $y$ に付く係数を、群ごとの定数（玉河数）で割ったもの。0 以上の実数である |
+| $N$ | The number of conjugacy classes of bounded elliptic homomorphisms with local parameters $y$ |
+| $R$ | The sum over these conjugacy classes of the reciprocals of the orders of the centralizers. The centralizers are taken modulo the connected part of the subgroup of the center fixed by the action of the Weil group |
+| $B$ | The coefficient attached to $y$ in the stabilized trace formula, divided by a constant depending on the group (the Tamagawa number). It is a nonnegative real number |
 
-$R$ はパラメータを数えれば決まるが、 $B$ は跡公式から定まる。 $h=1$ は、2 つの量が一致することを意味する。
+Counting parameters determines $R$, whereas $B$ comes from the trace formula. The equation $h=1$ says that the two quantities agree.
 
-### 重みと重複度の関係
+### Weights and multiplicities
 
-各素点の $L$ パケットから、Whittaker 模型をもつ表現を 1 つずつ選んでテンソル積を作り、その離散スペクトルでの重複度を $n$ とする。この表現には $S_\psi$ が自明に作用し、 $j=1$ なので $\epsilon_\psi$ も自明である。したがって、重複度の公式は、 $w(\psi,s)$ を $s\in S_\psi$ について平均し、共役類について足す式になる。
+From the $L$-packet at each place choose the representation with a Whittaker model, form the tensor product, and let $n$ be its multiplicity in the discrete spectrum. The group $S_\psi$ acts trivially on this representation, and since $j=1$, $\epsilon_\psi$ is trivial as well. The multiplicity formula therefore averages $w(\psi,s)$ over $s\in S_\psi$ and adds the averages over conjugacy classes.
 
-分裂型の $F_4$ では、 $s=1$ の重みは $h$ である。 $s\ne1$ では、固定される Lie 環が小さくなって $F_4$ 型と E 型の因子がなくなり、重みは 1 になる。中心化群の位数が $c$ の共役類の寄与は $\frac1c(h+(c-1))$ なので、
+For split $F_4$, the weight at $s=1$ is $h$. For $s\ne1$ the fixed Lie algebra is smaller and has no factors of types $F_4$ and E, so the weight is 1. A conjugacy class whose centralizer has order $c$ contributes $\frac1c(h+(c-1))$, and hence
 
 $$
 n=N-R+Rh
 $$
 
-となる [[TensorCurveXXII26, 系 222.1]](/references/#tensorcurvexxii26)。重み $h$ は 0 以上なので、中心化群が自明でない共役類が 1 つでもあれば $R\lt N$ となり、 $n\gt0$ である。この場合は、 $h$ の値が分からなくても、指定した局所パラメータをもつ保型表現が存在する。存在が分からないのは、全ての中心化群が自明で、 $h=0$ となる場合だけである [[TensorCurveXXII26, 命題 298.1]](/references/#tensorcurvexxii26)。関手性には $n\gt0$ で足りるが、重複度の値を決めるには $h=1$ が必要になる。
+[[TensorCurveXXII26, Corollary 222.1]](/references/#tensorcurvexxii26). Since the weight $h$ is nonnegative, if even one conjugacy class has a nontrivial centralizer, then $R\lt N$ and $n\gt0$. In this case an automorphic representation with the prescribed local parameters exists even if the value of $h$ is unknown. Existence is in doubt only when all the centralizers are trivial and $h=0$ [[TensorCurveXXII26, Proposition 298.1]](/references/#tensorcurvexxii26). For functoriality $n\gt0$ is enough, but determining the value of the multiplicity requires $h=1$.
 
-## 重みの計算: 論文 XXVI.A
+## Computation of the weights: Paper XXVI.A
 
-論文 XXVI.A は、無限素点での条件として、**regular root-integral** を課す。これは、各埋め込み $F\hookrightarrow\mathbb C$ でパラメータから定まる指数と、全てのルートとの対が、0 でない整数になることをいう。ルートとの対が 0 でないので、無限素点の Weil 群の部分群 $\mathbb C^\times$ の像の中心化群は、極大トーラスになる。
+Paper XXVI.A imposes a condition called **regular root-integral** at the archimedean places. It requires that at each embedding $F\hookrightarrow\mathbb C$ the exponent defined by the parameter pair with every root to give a nonzero integer. Since the pairings with the roots are nonzero, the centralizer of the image of the subgroup $\mathbb C^\times$ of the Weil group at an archimedean place is a maximal torus.
 
-### $F_4$ 型
+### Type $F_4$
 
-$Z_F$ の有界で elliptic なパラメータが、Weil 群 $W_F$ を通り、regular root-integral であれば、 $h=1$ である。この結果は仮説を必要としない [[TensorCurveXXVIA26, 定理 1.1]](/references/#tensorcurvexxvia26)。無限素点での条件から、パラメータの像は極大トーラスの正規化群に入り、 $F_4$ の 26 次元既約表現の中に、有限群を通して作用する 2 次元の平面ができる。このような平面があれば $h=1$ であることは、論文 XXII で示されている [[TensorCurveXXII26, 定理 279.5]](/references/#tensorcurvexxii26)。
+If a bounded elliptic parameter of $Z_F$ factors through the Weil group $W_F$ and is regular root-integral, then $h=1$. This result requires no hypothesis [[TensorCurveXXVIA26, Theorem 1.1]](/references/#tensorcurvexxvia26). By the condition at the archimedean places, the image of the parameter lies in the normalizer of a maximal torus, and the 26-dimensional irreducible representation of $F_4$ contains a two-dimensional plane on which the action factors through a finite group. Paper XXII shows that $h=1$ whenever there is such a plane [[TensorCurveXXII26, Theorem 279.5]](/references/#tensorcurvexxii26).
 
-### E 型
+### Type E
 
-E 型では、 $E_8$ の重複度 $n$ を計算し、 $n=N$ から $h=1$ を導く。計算には、分裂型の $E_8$ の局所対称空間の整係数コホモロジーを使い、係数の素数 $p$ での Hecke 作用素の等式が必要になる。論文 XXVI.A は、この等式の一部を証明せず、仮説とする [[TensorCurveXXVIA26, 仮説 6.1]](/references/#tensorcurvexxvia26)。仮説を認めると、Weil 群を通り regular root-integral で有界な elliptic パラメータについて、 $h=1$ となる [[TensorCurveXXVIA26, 定理 6.2]](/references/#tensorcurvexxvia26)。
+For type E, the paper computes the multiplicity $n$ for $E_8$ and deduces $h=1$ from $n=N$. The computation uses the integral cohomology of locally symmetric spaces of split $E_8$ and requires identities between Hecke operators at the coefficient prime $p$. Paper XXVI.A does not prove some of these identities and states them as a hypothesis [[TensorCurveXXVIA26, Hypothesis 6.1]](/references/#tensorcurvexxvia26). If the hypothesis is granted, $h=1$ for bounded elliptic parameters that factor through the Weil group and are regular root-integral [[TensorCurveXXVIA26, Theorem 6.2]](/references/#tensorcurvexxvia26).
 
-総実体 $F$ と分裂型の $E_8$ については、仮説を必要としない結果もある。有界で regular root-integral なパラメータの像が $E_8(\mathbb C)$ で Zariski 稠密なら、上の重複度 $n$ は 1 である [[TensorCurveXXVIA26, 命題 33.4]](/references/#tensorcurvexxvia26)。
+For totally real $F$ and split $E_8$ there is also a result that requires no hypothesis. If the image of a bounded regular root-integral parameter is Zariski dense in $E_8(\mathbb C)$, the multiplicity $n$ above is 1 [[TensorCurveXXVIA26, Proposition 33.4]](/references/#tensorcurvexxvia26).
 
-### 分裂型の $F_4$ への移送
+### Transfer to split $F_4$
 
-$\pi$ を、任意の連結簡約群 $G$ の既約な保型表現、 $H$ を分裂型の $F_4$ とし、 $f:{}^LG\to{}^LH$ を $L$ 準同型とする。移した先の無限素点のパラメータが regular root-integral なら、論文 XXVI.A は、 $\pi$ の strict transfer があると主張する [[TensorCurveXXVIA26, 定理 65.2]](/references/#tensorcurvexxvia26)。重みの定理と違い、パラメータが Weil 群を通ることは仮定しない。
+Let $\pi$ be an irreducible automorphic representation of an arbitrary connected reductive group $G$, let $H$ be split $F_4$, and let $f:{}^LG\to{}^LH$ be an $L$-homomorphism. Paper XXVI.A claims that $\pi$ has a strict transfer if the parameters of the transfer at the archimedean places are regular root-integral [[TensorCurveXXVIA26, Theorem 65.2]](/references/#tensorcurvexxvia26). Unlike the theorem on weights, this does not assume that the parameter factors through the Weil group.
 
-移送には $n\gt0$ で足りるので、多くの場合は、 $h=1$ が分からなくても扱える。例外は、射影した $L$ 準同型の像が Zariski 稠密でなく、対応するパラメータの像の Zariski 閉包が、全ての単純ルートのルートベクトルの和を冪零元にもつ（principal な） $\mathrm{PGL}_2$、 $\mathrm{PGL}_2\times G_2$、または後者の $G_2$ を principal な $\mathrm{PGL}_2$ に替えた群になる場合で、この場合だけは、別の仮説 65.1 を必要とする。この仮説は、素数 2 を法とするコホモロジーから定まる整数の間の等式である。
+Since $n\gt0$ suffices for transfer, most cases can be handled without knowing that $h=1$. The exceptions are the cases where the image of the projected $L$-homomorphism is not Zariski dense and the Zariski closure of the image of the corresponding parameter is one of three groups: a principal $\mathrm{PGL}_2$ (one having the sum of the root vectors of all simple roots as a nilpotent element), $\mathrm{PGL}_2\times G_2$, or the group obtained from the latter by replacing $G_2$ with its principal $\mathrm{PGL}_2$. Only these cases require a separate hypothesis, Hypothesis 65.1, which is an equality between integers defined by cohomology modulo the prime 2.
 
-## 残る課題
+## Remaining problems
 
-- (A) と (B) は、分裂型の $E_8$ だけの主張に絞られ、移す元の表現も generic で緩増加なものに限られるが、証明の方法は示されていない。
-- 重み $h$ が常に 1 であるかは分かっていない。無限素点で regular root-integral でない場合と、 $Z_F\to W_F$ の核に自明でない作用をする場合には、論文 XXVI.A の一般的な結果はない。
-- E 型の重みについての仮説は、捩れをもつコホモロジー類への Hecke 作用素の作用に関わる。
-
-
+- Assertions (A) and (B) concern only split $E_8$, and the representations to be transferred are restricted to generic tempered ones, but no method of proof is given.
+- It is not known whether the weight $h$ is always 1. Paper XXVI.A has no general result when the parameter is not regular root-integral at the archimedean places, or when the kernel of $Z_F\to W_F$ acts nontrivially.
+- The hypothesis on weights for type E concerns the action of Hecke operators on torsion cohomology classes.

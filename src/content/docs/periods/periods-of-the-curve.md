@@ -1,122 +1,120 @@
 ---
-title: "数論的テンソル曲線の周期"
+title: "Periods of the arithmetic tensor curve"
 ---
 
-代数多様体の周期は、Betti コホモロジーと代数的 de Rham コホモロジーを比べる行列の成分である（[周期と超越数](/background/periods/)）。論文 XXIX は、数論的テンソル曲線 $\mathcal C_F$ を使い、代数多様体が与えられていない場合にも、幾何的な Galois 表現に対してこの 2 つの構造と比較行列を作る。このファイルでは、その行列の成分が満たす代数的な関係と、 $\mathcal C_F$ の構成の選択への依存を扱う。
+The periods of an algebraic variety are the entries of the matrix comparing Betti cohomology with algebraic de Rham cohomology ([Periods and transcendental numbers](/background/periods/)). Using the arithmetic tensor curve $\mathcal C_F$, Paper XXIX constructs these two structures and a comparison matrix for geometric Galois representations, even when no algebraic variety is given. This page covers the algebraic relations satisfied by the entries of the matrix and their dependence on the choices made in the construction of $\mathcal C_F$.
 
-| 問い | 以前の結果と予想 | 論文 XXIX の主張 |
+| Question | Earlier results and conjectures | Claim of Paper XXIX |
 |---|---|---|
-| 代数多様体を使わずに、Betti 構造と de Rham 構造を定められるか | Fontaine が、モチーフの実現から同様の圏ができると予想した | 全ての幾何的な Galois 表現を含む圏を作る |
-| 周期の間に、どれだけの代数的な関係があるか | Grothendieck の周期予想 | 超越次数が、圏の対称性の群の次元に等しい |
-| 周期は、 $\mathcal C_F$ の構成の選択によるか | $\mathcal C_F$ に固有の問い | 代数多様体から得られる対象ではよらない。一般には未解決 |
+| Can Betti and de Rham structures be defined without algebraic varieties? | Fontaine conjectured that realizations of motives give a similar category | Constructs a category that includes all geometric Galois representations |
+| How many algebraic relations are there between periods? | Grothendieck's period conjecture | The transcendence degree equals the dimension of the symmetry group of the category |
+| Do the periods depend on the choices made in constructing $\mathcal C_F$? | A question specific to $\mathcal C_F$ | They do not for objects coming from algebraic varieties. Open in general |
 
-以前の結果は、論文 XXIX の序論による。
+The earlier results are as described in the introduction of Paper XXIX.
 
-## 周期をもつ対象の圏
+## A category of objects with periods
 
-幾何的な Galois 表現とは、有限個の素点の外で不分岐で、 $\ell$ の上の素点で de Rham な $\ell$ 進表現をいう。論文 XXIX は、数体 $F$ ごとに圏 $\mathcal M(F)$ を作る [[TensorCurveXXIX26, 定理 9.2]](/references/#tensorcurvexxix26)。 $F=\mathbb Q$ のとき、この圏の対象は次のデータをもつ。
+A geometric Galois representation is an $\ell$-adic representation that is unramified outside finitely many places and de Rham at the places above $\ell$. Paper XXIX constructs a category $\mathcal M(F)$ for each number field $F$ [[TensorCurveXXIX26, Theorem 9.2]](/references/#tensorcurvexxix26). For $F=\mathbb Q$, an object of this category carries the following data.
 
-| データ | 内容 |
+| Data | Content |
 |---|---|
-| Betti 空間 $B$ | $\mathbb Q$ 上の有限次元ベクトル空間。重みフィルトレーションをもつ。全ての素数 $p$ について、 $B\otimes\mathbb Q_p$ に Galois 群が作用する |
-| de Rham 空間 $D$ | $\mathbb Q$ 上の有限次元ベクトル空間。重みフィルトレーションと Hodge フィルトレーションをもつ |
-| 比較行列 $P_v$ | $B$ と $D$ を、無限素点では $\mathbb C$ 上で、素数 $p$ では Fontaine の体 $B_{\mathrm{dR},p}$ 上で同一視する行列 |
+| Betti space $B$ | A finite-dimensional vector space over $\mathbb Q$ with a weight filtration. For every prime $p$, the Galois group acts on $B\otimes\mathbb Q_p$ |
+| de Rham space $D$ | A finite-dimensional vector space over $\mathbb Q$ with a weight filtration and a Hodge filtration |
+| Comparison matrices $P_v$ | Matrices identifying $B$ with $D$ over $\mathbb C$ at the archimedean place and over Fontaine's field $B_{\mathrm{dR},p}$ at a prime $p$ |
 
-$B$ と $D$ の $\mathbb Q$ 上の基底を選んだときの $P_\infty$ の成分を、このノートでは「 $\mathcal C_F$ の周期」と呼ぶ。 $\mathcal M(\mathbb Q)$ の全ての対象の周期が $\overline{\mathbb Q}$ 上で生成する体を、 $M$ と書く。
+In these notes we call the entries of $P_\infty$, with respect to bases of $B$ and $D$ over $\mathbb Q$, the "periods of $\mathcal C_F$." We write $M$ for the field generated over $\overline{\mathbb Q}$ by the periods of all objects of $\mathcal M(\mathbb Q)$.
 
-この圏には、代数多様体の対 $(X,Y)$ の相対コホモロジー $H^i(X,Y)$ と、その Tate 捻りが、通常の比較行列とともに含まれる。圏の対象を 1 つ定めると、全ての素数での Galois 表現と、複素数の周期が同時に定まる。
+The category contains the relative cohomology $H^i(X,Y)$ of pairs $(X,Y)$ of algebraic varieties and its Tate twists, with the usual comparison matrices. One object of the category determines Galois representations at all primes and complex periods simultaneously.
 
-対象の $B$ と $D$ は、有理数を係数とする空間である。係数を $\mathbb Q_\ell$ に広げ、そこで新しく生じる部分対象と商も加えると、 $\mathcal M(F)$ から、幾何的な $\ell$ 進 Galois 表現の圏の全体が得られる。例えば、 $\mathbb Q_\ell$ に広げて初めて 2 つに分かれる対象の、片方の因子は、有理数係数の対象からは直接得られない。しかし、幾何的な $\ell$ 進 Galois 表現は必ず、有理数係数の対象から得られる Galois 表現に埋め込める。
+The spaces $B$ and $D$ of an object have rational coefficients. Extending the coefficients to $\mathbb Q_\ell$, and adding the subobjects and quotients that newly arise there, one obtains from $\mathcal M(F)$ the whole category of geometric $\ell$-adic Galois representations. For example, if an object splits into two factors only after extension to $\mathbb Q_\ell$, one of the factors is not obtained directly from an object with rational coefficients. But every geometric $\ell$-adic Galois representation embeds into a Galois representation obtained from an object with rational coefficients.
 
-$\mathcal C_F$ が必要になるのは、素数ごとの構造を、有理数係数の 1 つの構造にまとめる段階である。例えば、表現の拡大を表すコサイクルには、素数 $\ell$ ごとに持ち上げの選び方があり、別々に変えることができる。論文 XXIX は、 $\mathcal C_F$ 上の[切断](/arithmetic-tensor-curve/construction/)の計算を使い、有理数係数の 1 つの持ち上げから、全ての素数でのコサイクルと複素数の周期を同時に得る。この構成の詳細は、ここでは扱わない。
+The curve $\mathcal C_F$ is needed to combine the structures at the individual primes into one structure with rational coefficients. For example, a cocycle representing an extension of representations has a choice of lift at each prime $\ell$, and these can be changed independently. By computing with [sections](/arithmetic-tensor-curve/construction/) on $\mathcal C_F$, Paper XXIX obtains the cocycles at all primes and the complex periods simultaneously from a single lift with rational coefficients. We do not describe the details of this construction here.
 
-## Kontsevich–Zagier の周期との関係
+## Relation to Kontsevich–Zagier periods
 
-有理数係数の有理関数を、有理数係数の多項式の不等式で定まる領域で積分した値を、Kontsevich–Zagier の周期という。これは代数多様体の対の周期なので、 $M$ に含まれる。
+A Kontsevich–Zagier period is the value of the integral of a rational function with rational coefficients over a domain defined by polynomial inequalities with rational coefficients. It is a period of a pair of algebraic varieties, so it belongs to $M$.
 
-| 比較項目 | Kontsevich–Zagier の周期 | $\mathcal C_F$ の周期 |
+| Point of comparison | Kontsevich–Zagier periods | Periods of $\mathcal C_F$ |
 |---|---|---|
-| 定義 | 有理関数の積分 | 圏 $\mathcal M(\mathbb Q)$ の対象の、比較行列の成分 |
-| 対象の由来 | 代数多様体の対のコホモロジー | 幾何的な Galois 表現。代数多様体から得られるとは限らない |
-| $\mathcal C_F$ の構成の選択 | 関係しない | 依存する可能性がある |
+| Definition | Integrals of rational functions | Entries of the comparison matrices of objects of the category $\mathcal M(\mathbb Q)$ |
+| Origin of the objects | Cohomology of pairs of algebraic varieties | Geometric Galois representations, which need not come from algebraic varieties |
+| Choices in the construction of $\mathcal C_F$ | Irrelevant | Possible dependence |
 
-圏の全ての対象が、代数多様体の対と Tate 捻りから得られるならば、2 種類の周期は $\overline{\mathbb Q}$ 上で同じ体を生成する。全ての対象がこのように得られることは、次の 2 つの条件がともに成り立つことと同値である [[TensorCurveXXIX26, 系 160.1]](/references/#tensorcurvexxix26)。
+If all objects of the category come from pairs of algebraic varieties and Tate twists, the two kinds of periods generate the same field over $\overline{\mathbb Q}$. All objects come from these if and only if the following two conditions both hold [[TensorCurveXXIX26, Corollary 160.1]](/references/#tensorcurvexxix26).
 
-- **既約な Galois 表現**: 幾何的で既約な Galois 表現が、全て、代数多様体のコホモロジーの Tate 捻りに現れること。これは Fontaine–Mazur 予想である。
-- **Galois 表現の拡大**: 既約成分が全て代数多様体から得られる幾何的な Galois 表現は、成分をつなぐ拡大も含めて、代数多様体の対と Tate 捻りから得られること。
+- **Irreducible Galois representations**: Every irreducible geometric Galois representation occurs in a Tate twist of the cohomology of an algebraic variety. This is the Fontaine–Mazur conjecture.
+- **Extensions of Galois representations**: Every geometric Galois representation whose irreducible constituents all come from algebraic varieties comes, together with the extensions connecting the constituents, from pairs of algebraic varieties and Tate twists.
 
-Fontaine–Mazur 予想が証明されても、2 つ目の条件が残る。どちらも一部の場合だけが、論文 XVI.B〜XVI.D と XVII で扱われている（[既約な Galois 表現の幾何的起源](/geometric-origin/irreducible-representations/)、[Galois 表現の拡大とサイクル](/geometric-origin/extensions-and-cycles/)）。
+Even if the Fontaine–Mazur conjecture is proved, the second condition remains. Papers XVI.B–XVI.D and XVII treat only some cases of the two conditions ([Geometric origin of irreducible Galois representations](/geometric-origin/irreducible-representations/), [Extensions of Galois representations and cycles](/geometric-origin/extensions-and-cycles/)).
 
-## 周期の間の代数的な関係
+## Algebraic relations between periods
 
-### 2 つの例
+### Two examples
 
-周期の間の関係は、対象の対称性から生じる。有限個の対象から、直和、テンソル積、双対、部分商をとって得られる圏を考える。各対象の Betti 空間の可逆な線型変換を、全ての射とテンソル積に両立するように選んだ組の全体は、代数群 $G$ をなす（自明な対象には恒等写像で作用するものとする）。比較行列の成分が $\overline{\mathbb Q}$ 上で生成する体の超越次数は、 $G$ の次元以下になる。 $G$ の対称性が成分の間に代数的な関係を課し、比較行列は、その関係が定める $\dim G$ 次元の代数多様体の点になるからである。
+Relations between periods arise from the symmetries of the objects. Consider the category obtained from finitely many objects by direct sums, tensor products, duals and subquotients. Choose an invertible linear transformation of the Betti space of each object, compatibly with all morphisms and tensor products. All such families form an algebraic group $G$ (they are required to act as the identity on the trivial object). The transcendence degree of the field generated over $\overline{\mathbb Q}$ by the entries of the comparison matrices is at most the dimension of $G$. The reason is that the symmetries $G$ impose algebraic relations on the entries, and the comparison matrix is a point of the algebraic variety of dimension $\dim G$ defined by these relations.
 
-**3 の対数**: 射影直線から 0 と $\infty$ を除き、2 点 1、3 を指定した対の比較行列は
+**Logarithm of 3**: For the projective line with 0 and $\infty$ removed and the two points 1 and 3 marked, the comparison matrix of the pair is
 
 $$
 \begin{pmatrix}2\pi i&\log3\\0&1\end{pmatrix}
 $$
 
-である（[周期と表現の拡大](/background/periods/#周期と表現の拡大)）。 $G$ は $\begin{pmatrix}a&b\\0&1\end{pmatrix}$ の形の行列の群で、次元は 2 である。
+([periods and extensions of representations](/background/periods/#周期と表現の拡大)). Here $G$ is the group of matrices of the form $\begin{pmatrix}a&b\\0&1\end{pmatrix}$, which has dimension 2.
 
-**楕円曲線**: $\mathbb Q$ 上の楕円曲線 $E$ の $H^1$ の比較行列は、2 つの周期と 2 つの準周期（第 2 種微分の積分）からなる 2 次の行列である。 $\overline{\mathbb Q}$ 上でも虚数乗法をもたなければ、 $G$ は $\mathrm{GL}_2$ で、次元は 4 になる。虚数乗法をもてば、 $G$ の次元は 2 になる。
+**Elliptic curves**: The comparison matrix of $H^1$ of an elliptic curve $E$ over $\mathbb Q$ is a 2-by-2 matrix consisting of two periods and two quasi-periods (integrals of a differential of the second kind). If $E$ has no complex multiplication even over $\overline{\mathbb Q}$, then $G$ is $\mathrm{GL}_2$, of dimension 4. If it has complex multiplication, $G$ has dimension 2.
 
-### 主張
+### The claim
 
-論文 XXIX は、逆向きの不等式を示し、上の評価が常に等号になると主張する [[TensorCurveXXIX26, 命題 50.3]](/references/#tensorcurvexxix26)。比較行列の成分の間には、 $G$ から生じる関係のほかに、代数的な関係がないことになる。
+Paper XXIX shows the opposite inequality and claims that the bound above is always an equality [[TensorCurveXXIX26, Proposition 50.3]](/references/#tensorcurvexxix26). The entries of the comparison matrix would then have no algebraic relations beyond those arising from $G$.
 
 $$
-\text{周期が }\overline{\mathbb Q}\text{ 上で生成する体の超越次数}=\dim G
+\text{transcendence degree of the field generated over }\overline{\mathbb Q}\text{ by the periods}=\dim G
 $$
 
-例にあてはめると、次のようになる。
+For the examples this gives the following.
 
-| 対象 | $\dim G$ | 従う主張 | 2025 年以前の結果 |
+| Object | $\dim G$ | Resulting claim | Results before 2026 |
 |---|---|---|---|
-| 3 の対数 | 2 | $\pi$ と $\log3$ は代数的に独立 | それぞれが超越数であることは、Lindemann の定理から従う |
-| 虚数乗法をもたない楕円曲線 | 4 | 4 つの周期と準周期は代数的に独立 | Chudnovsky が、4 つのうち少なくとも 2 つが代数的に独立であることを証明 |
+| Logarithm of 3 | 2 | $\pi$ and $\log3$ are algebraically independent | Lindemann's theorem implies that each is transcendental |
+| Elliptic curve without complex multiplication | 4 | The four periods and quasi-periods are algebraically independent | Chudnovsky proved that at least two of the four are algebraically independent |
 
-虚数乗法をもたない場合の 4 つの独立性は、論文 XXIX の前に、OpenAI の別の原稿 [[PeriodMonodromy26]](/references/#periodmonodromy26) と Serre の開像定理からも従うと主張されている。
+For the case without complex multiplication, it was claimed before Paper XXIX that the independence of the four numbers also follows from another OpenAI manuscript [[PeriodMonodromy26]](/references/#periodmonodromy26) together with Serre's open image theorem.
 
-Grothendieck の周期予想は、代数多様体の周期について、 $G$ の代わりにモチーフ的 Galois 群の次元を使う。モチーフ的 Galois 群は、代数的サイクルなど、幾何から来る射と両立する変換の群である。 $G$ は、圏 $\mathcal M(\mathbb Q)$ の全ての射と両立する変換の群なので、幾何から来ない射があれば、 $G$ のほうが小さくなる。上の 2 つの例のように両者が一致する場合は、周期予想の主張が得られる。論文 XXIX は、一般に一致することを示していない。
+For periods of algebraic varieties, Grothendieck's period conjecture uses the dimension of the motivic Galois group in place of $G$. The motivic Galois group consists of the transformations compatible with the morphisms that come from geometry, such as algebraic cycles. The group $G$ consists of the transformations compatible with all morphisms of the category $\mathcal M(\mathbb Q)$, so $G$ would be smaller if some morphisms did not come from geometry. When the two groups agree, as in the two examples above, one obtains the statement of the period conjecture. Paper XXIX does not show that they agree in general.
 
-## 構成の選択への依存
+## Dependence on the choices in the construction
 
-### 選択の内容
+### The choices
 
-$\mathcal C_F$ を作るには、行列の階数を 3 つ以上の因子をもつテンソルに広げる関数を、1 つ選ぶ（[数論的テンソル曲線の構成](/arithmetic-tensor-curve/construction/)）。この関数を tensor price という。行列についての値は、どの選択でも同じである。
+To construct $\mathcal C_F$, one chooses a function that extends the rank of matrices to tensors with three or more factors ([Construction of the arithmetic tensor curve](/arithmetic-tensor-curve/construction/)). This function is called a tensor price. Its values on matrices are the same for every choice.
 
-論文 X によれば、大域 Langlands 群 $Z_F$ は、選択によらず同型になる（[大域 Langlands 群の一意性と構造](/langlands-correspondence/global-langlands-group/)）。しかし、群の同型からは、2 つの $\mathbb Q$ 構造 $B$、 $D$ の相対的な位置、つまり周期の値は決まらない。
+According to Paper X, the global Langlands groups $Z_F$ obtained from different choices are isomorphic ([Uniqueness and structure of the global Langlands group](/langlands-correspondence/global-langlands-group/)). But an isomorphism of groups does not determine the relative position of the two $\mathbb Q$-structures $B$ and $D$, that is, the values of the periods.
 
-### 共通の対象
+### Common objects
 
-2 つの選択から得られる対象が一致するとは、Betti 空間の同型 $f_B$ と de Rham 空間の同型 $f_D$ を $\mathbb Q$ 上で選び、Galois 作用とフィルトレーションを保ち、全ての素点 $v$ で
+Objects obtained from two choices are said to agree if one can choose an isomorphism $f_B$ of Betti spaces and an isomorphism $f_D$ of de Rham spaces, both over $\mathbb Q$, that preserve the Galois actions and the filtrations and satisfy
 
 $$
 f_DP_{0,v}=P_{1,v}f_B
 $$
 
-とできることをいう。全ての素点で、同じ有理数係数の $f_B$ と $f_D$ を使う点が重要である。周期の間の代数的な関係が同じことだけを要求すると、 $\log3$ の代わりに別の超越数をもつ比較行列も、一致するとみなされてしまう。
+at every place $v$. It is essential that the same $f_B$ and $f_D$ with rational coefficients are used at all places. If one required only that the algebraic relations between the periods be the same, a comparison matrix with another transcendental number in place of $\log3$ would also be regarded as agreeing.
 
-考える全ての選択に現れる対象を、共通の対象という。代数多様体の対と Tate 捻りから得られる対象は、全て共通である [[TensorCurveXXIX26, 命題 149.1]](/references/#tensorcurvexxix26)。
+An object that appears for all the choices under consideration is called a common object. All objects coming from pairs of algebraic varieties and Tate twists are common [[TensorCurveXXIX26, Proposition 149.1]](/references/#tensorcurvexxix26).
 
-### 主張
+### The claim
 
-全ての対象が共通かどうかは分かっていない。定理 1.1 は、部分圏の増大列をうまく選ぶと、拡大が加える独立な周期のほとんどを、共通の対象からとれると主張する。対象の個数のうち、共通のものが占める割合については、何も述べていない。
+It is not known whether all objects are common. Theorem 1.1 claims that, for a suitable increasing sequence of subcategories, almost all of the independent periods contributed by extensions can be taken from common objects. It says nothing about the proportion of objects that are common.
 
-1 つの選択を基準にとり、その圏 $\mathcal M(\mathbb Q)$ を、既約成分の種類や拡大の長さに上限を置いた部分圏の、番号 $d=1,2,\ldots$ の付いた増大列で覆う。部分圏をうまく選ぶと、拡大が加える独立な周期のうち、 $1-O(d^{-3})$ 以上の割合を、代数多様体の対と Tate 捻りから得られる対象の周期でとれる [[TensorCurveXXIX26, 定理 1.1]](/references/#tensorcurvexxix26)。
+Fix one choice as a reference, and cover its category $\mathcal M(\mathbb Q)$ by an increasing sequence of subcategories, indexed by $d=1,2,\ldots$ and defined by upper bounds on the kinds of irreducible constituents, the lengths of extensions and so on. If the subcategories are chosen suitably, then among the independent periods contributed by extensions, a fraction at least $1-O(d^{-3})$ can be taken from the periods of objects coming from pairs of algebraic varieties and Tate twists [[TensorCurveXXIX26, Theorem 1.1]](/references/#tensorcurvexxix26).
 
-これは周期の個数の割合についての主張なので、全ての対象が共通だとはいえない。論文 XXIX は、別の数え方をとり、周期の個数の増大の速さが、共通の対象に限っても変わらないことと、全ての対象が共通であることが同値になることも示す [[TensorCurveXXIX26, 定理 160.2]](/references/#tensorcurvexxix26)。
+This is a claim about the proportion of periods, so it does not imply that all objects are common. With a different way of counting, Paper XXIX also shows that all objects are common if and only if the rate of growth of the number of periods is unchanged on restriction to common objects [[TensorCurveXXIX26, Theorem 160.2]](/references/#tensorcurvexxix26).
 
-## 残る課題
+## Remaining problems
 
-| 課題 | 状況 |
+| Problem | Status |
 |---|---|
-| 全ての既約な対象が共通か | 未解決 |
-| 共通の既約成分をもつ拡大が、全て共通か | 未解決 |
-| $G$ とモチーフ的 Galois 群が一致するか | 未解決 |
-| $M$ が、Kontsevich–Zagier の周期が生成する体と一致するか | 未解決。Fontaine–Mazur 予想と、拡大についての条件から従う |
-
-
+| Are all irreducible objects common? | Open |
+| Are all extensions with common irreducible constituents common? | Open |
+| Does $G$ agree with the motivic Galois group? | Open |
+| Does $M$ agree with the field generated by the Kontsevich–Zagier periods? | Open. It follows from the Fontaine–Mazur conjecture and the condition on extensions |

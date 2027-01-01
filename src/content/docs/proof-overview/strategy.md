@@ -1,74 +1,71 @@
 ---
-title: "全体の証明戦略"
+title: "Strategy of the proof"
 ---
 
-OpenAI 連作のうち、論文 I〜VIII の証明の流れを説明する。 $\mathrm{GL}_n$ の Langlands 対応、Ramanujan 予想、Grand Riemann 予想は、これらの論文で証明される。論文 IX 以降については [Langlands 対応以後の論文の全体像](/proof-overview/after-langlands/) にまとめた。
+This page describes the course of the proof in Papers I–VIII of the OpenAI series. These are the papers that claim to prove the Langlands correspondence, the Ramanujan conjecture and the Grand Riemann hypothesis for $\mathrm{GL}_n$. Papers IX and later are summarized in [Overview of the papers after the Langlands correspondence](/proof-overview/after-langlands/).
 
-証明では、まず数論的テンソル曲線 $\mathcal C_F$ と大域 Langlands 群 $Z_F$ を構成し、次に、カスプ保型表現と Galois 表現のそれぞれを $Z_F$ の表現と対応させる。 $Z_F$ の表現は、 $\mathcal C_F$ 上の同変局所系（流れの作用をもつ局所系）とみなせる。[[constantterm26]](/references/#constantterm26) の証明は [constantterm/gln の証明戦略](/constantterm-gln/strategy/) で扱う。
+The proof first constructs the arithmetic tensor curve $\mathcal C_F$ and the global Langlands group $Z_F$. It then matches cuspidal automorphic representations and Galois representations, each in turn, with representations of $Z_F$. A representation of $Z_F$ can be viewed as an equivariant local system on $\mathcal C_F$, that is, a local system with an action of the flow. For the proof in [[constantterm26]](/references/#constantterm26), see [Proof strategy of constantterm/gln](/constantterm-gln/strategy/).
 
-## 論文の依存関係
+## Dependencies between the papers
 
 ```mermaid
 flowchart TD
-  ERH["前提: Dedekind ζ 関数の Riemann 予想、<br/>Artin L 関数の正則性"] --> S
-  P["tensor price<br/>テンソルの計算量を測る関数"] --> S["切断の体系と marking（I）"]
-  S --> D["切断の次数の公式（I）"]
-  D --> C["大域 Langlands 群 Z_F と数論的テンソル曲線（I、III）"]
-  D --> H["調和 1 形式の Hilbert 空間（II）"]
-  C --> L["Z_F の表現の L 関数の零点（IV）"]
+  ERH["Input: Riemann hypothesis for<br/>Dedekind ζ functions,<br/>holomorphy of Artin L-functions"] --> S
+  P["Tensor price: a function measuring<br/>the complexity of tensors"] --> S["System of sections<br/>and markings (I)"]
+  S --> D["Degree formula for sections (I)"]
+  D --> C["Global Langlands group Z_F and<br/>arithmetic tensor curve (I, III)"]
+  D --> H["Hilbert space of harmonic<br/>one-forms (II)"]
+  C --> L["Zeros of L-functions of<br/>representations of Z_F (IV)"]
   H --> L
-  C --> G["代数的な表現と Galois 表現の対応（V、VI）"]
+  C --> G["Algebraic representations and<br/>Galois representations (V, VI)"]
   L --> G
-  G --> V["カスプ保型表現から Z_F の表現へ（VII）"]
+  G --> V["From cuspidal automorphic representations<br/>to representations of Z_F (VII)"]
   L --> V
-  V --> R["Ramanujan 予想、Grand Riemann 予想（VII）"]
-  V --> E["Langlands 対応と関手性（VIII）"]
+  V --> R["Ramanujan conjecture,<br/>Grand Riemann hypothesis (VII)"]
+  V --> E["Langlands correspondence<br/>and functoriality (VIII)"]
   G --> E
 ```
 
-図には主な依存関係だけを示した。論文 I は、綜合的数論コホモロジー [[SynCohI26]](/references/#syncohi26) の次数の公式と、楕円曲線の $L$ 関数に関する原稿 [[EllipticRH26]](/references/#ellipticrh26) の結果も使う。
+The figure shows only the main dependencies. Paper I also uses the degree formula of synthetic arithmetic cohomology [[SynCohI26]](/references/#syncohi26) and results of the manuscript [[EllipticRH26]](/references/#ellipticrh26) on $L$-functions of elliptic curves.
 
-## 段階ごとの内容
+## The stages
 
-| 段階 | 入力 | 出力 | 論文 |
+| Stage | Input | Output | Papers |
 |---|---|---|---|
-| 1. 切断の体系 | 素数 2 での条件を満たす tensor price | 全ての素点で評価できる「束」の圏。階数と次数は実数値 | I §2–§8 |
-| 2. 次数の公式 | 零点の条件をつけた切断の空間 | 表現ごとの重複度 $m_\rho(t)$。0 以上の整数 | I §9–§15 |
-| 3. 数論的テンソル曲線 | 次数の公式と、素数での切断の一致 | 群 $Z_F$、閉軌道、 $\mathcal C_F$ | I §16–§23 |
-| 4. 局所 Langlands 群 | 素点の近くでの切断の長さ | 固定群 $W_{F_v}\times\mathrm{SU}(2)$ | III |
-| 5. 調和形式 | 楕円曲線のベクトル束から arithmetic bundle への関手 | Hilbert 空間 $\mathcal H$ と、流れのユニタリな作用 | II |
-| 6. 零点 | $Z_F$ のユニタリ表現 $V$ | $L$ 関数の零点と調和形式の対応 | IV |
-| 7. カスプ保型表現 | $\mathrm{GL}_n$ のカスプ形式 | $Z_F$ の $n$ 次元ユニタリ表現 | VII |
-| 8. 逆対応 | $Z_F$ の既約ユニタリ表現 | 対応するカスプ保型表現 | VIII |
-| 9. Galois 表現 | 幾何的な $\ell$ 進表現 | 代数的な $Z_F$ の表現。逆対応も構成する | V、VI |
+| 1. System of sections | A tensor price satisfying a condition at the prime 2 | A category of "bundles" that can be evaluated at all places. Ranks and degrees are real numbers | I §2–§8 |
+| 2. Degree formula | Spaces of sections with vanishing conditions | The multiplicity $m_\rho(t)$ for each representation, a nonnegative integer | I §9–§15 |
+| 3. Arithmetic tensor curve | The degree formula and the coincidence of sections at primes | The group $Z_F$, closed orbits, $\mathcal C_F$ | I §16–§23 |
+| 4. Local Langlands groups | Lengths of sections near a place | The stabilizer $W_{F_v}\times\mathrm{SU}(2)$ | III |
+| 5. Harmonic forms | Functors from vector bundles on an elliptic curve to arithmetic bundles | The Hilbert space $\mathcal H$ and the unitary action of the flow | II |
+| 6. Zeros | A unitary representation $V$ of $Z_F$ | The correspondence between zeros of $L$-functions and harmonic forms | IV |
+| 7. Cuspidal automorphic representations | Cusp forms for $\mathrm{GL}_n$ | $n$-dimensional unitary representations of $Z_F$ | VII |
+| 8. The inverse correspondence | Irreducible unitary representations of $Z_F$ | The corresponding cuspidal automorphic representations | VIII |
+| 9. Galois representations | Geometric $\ell$-adic representations | Algebraic representations of $Z_F$. The inverse correspondence is also constructed | V, VI |
 
-1 から 4 は [数論的テンソル曲線の構成](/arithmetic-tensor-curve/construction/) と [局所 Langlands 群](/arithmetic-tensor-curve/local-langlands-groups/)、5 と 6 は [調和形式と零点](/arithmetic-tensor-curve/harmonic-forms/)、7 と 8 は [カスプ形式と Langlands 対応](/langlands-correspondence/cusp-forms/)、9 は [Galois 表現と同変局所系の対応](/langlands-correspondence/galois-representations/) で説明する。
+Stages 1 to 4 are explained in [Construction of the arithmetic tensor curve](/arithmetic-tensor-curve/construction/) and [Local Langlands groups](/arithmetic-tensor-curve/local-langlands-groups/), stages 5 and 6 in [Harmonic forms and zeros of L-functions](/arithmetic-tensor-curve/harmonic-forms/), stages 7 and 8 in [Cusp forms and the Langlands correspondence](/langlands-correspondence/cusp-forms/), and stage 9 in [Galois representations and equivariant local systems](/langlands-correspondence/galois-representations/).
 
-## 有限体上の曲線の場合との比較
+## Comparison with curves over finite fields
 
-| 有限体上の曲線 | OpenAI 連作 |
+| Curves over finite fields | The OpenAI series |
 |---|---|
-| 曲線、積、Frobenius | 段階 1–3。数論的テンソル曲線は、切断から作る |
-| Weil の証明（曲線の Riemann 予想） | 段階 2 と 5。ただし Dedekind $\zeta$ 関数の場合は前提にする |
-| Deligne の証明（一般の係数） | 段階 2 と 6。ユニタリな表現を係数にする。零点の位置は段階 2 で決まり、段階 6 で、分岐素点と無限素点の因子も含む $L$ 関数に広げる |
-| Drinfeld と L. Lafforgue の証明（Langlands 対応） | 段階 7 と 8。shtuka のモジュライの代わりに、格子の変形の列と切断の交点数を使う |
+| The curve, its products, Frobenius | Stages 1–3. The arithmetic tensor curve is built from sections |
+| Weil's proof (the Riemann hypothesis for curves) | Stages 2 and 5. The case of Dedekind $\zeta$ functions, however, is taken as an input |
+| Deligne's proof (general coefficients) | Stages 2 and 6, with unitary representations as coefficients. Stage 2 determines the location of the zeros, and stage 6 extends the result to $L$-functions that include the factors at ramified and archimedean places |
+| The proofs of Drinfeld and L. Lafforgue (the Langlands correspondence) | Stages 7 and 8. Sequences of lattice modifications and intersection numbers of sections replace the moduli of shtukas |
 
-段階 2 では、零点の条件をつけた切断の空間の次元を評価する。有限体上の曲線に対する証明の中では Stepanov–Bombieri の方法に近く、論文 I もこの方法から着想を得たと述べている [[TensorCurveI26, §1.4]](/references/#tensorcurvei26)。
+Stage 2 estimates the dimensions of spaces of sections with vanishing conditions. Among the proofs for curves over finite fields it is closest to the method of Stepanov and Bombieri, and Paper I says that it was inspired by this method [[TensorCurveI26, §1.4]](/references/#tensorcurvei26).
 
-## 証明の前提
+## Inputs of the proof
 
-OpenAI 連作は、Dedekind $\zeta$ 関数の Riemann 予想と Artin $L$ 関数の正則性を、別の原稿の結果として引用する。これらは論文 I で切断の体系と次数の公式を作るときに使われ、その結果として、 $\mathrm{GL}_n$ のカスプ保型表現の $L$ 関数の Riemann 予想が得られる。零点の位置を仮定するのは、 $\zeta$ 関数と Artin 表現の $L$ 関数だけである（[2026 年に発表された ζ の Riemann 予想の証明](/background/proofs-of-rh-2026/)）。
+The OpenAI series cites the Riemann hypothesis for Dedekind $\zeta$ functions and the holomorphy of Artin $L$-functions as results of separate manuscripts. Paper I uses them to construct the system of sections and the degree formula, and the Riemann hypothesis for $L$-functions of cuspidal automorphic representations of $\mathrm{GL}_n$ comes out as a consequence. The location of zeros is assumed only for $\zeta$ functions and $L$-functions of Artin representations ([Proofs of the Riemann hypothesis for ζ announced in 2026](/background/proofs-of-rh-2026/)).
 
-前提となる原稿は OpenAI 連作を引用していない。ただし、論文 I が使う楕円曲線の原稿 [[EllipticRH26]](/references/#ellipticrh26) は [[BSD26]](/references/#bsd26) と互いに引用し合っており、両者の証明が循環していないかどうかは確認されていない。OpenAI 連作の Lean コードは、 $\zeta$ 関数の Riemann 予想も独自に証明する（[論文と Lean コードの証明方法の違い](/claims/lean-openai/#論文と-lean-コードの証明方法の違い)）。
+The manuscripts that serve as inputs do not cite the OpenAI series. However, the manuscript [[EllipticRH26]](/references/#ellipticrh26) on elliptic curves, which Paper I uses, and [[BSD26]](/references/#bsd26) cite each other, and it has not been checked whether their proofs are circular. The Lean code of the OpenAI series also gives its own proof of the Riemann hypothesis for the $\zeta$ function ([Differences in method of proof between the papers and the Lean code](/claims/lean-openai/#論文と-lean-コードの証明方法の違い)).
 
-## Galois 表現との対応の証明
+## Proof of the correspondence with Galois representations
 
-代数的な $Z_F$ の表現と幾何的な $\ell$ 進表現の対応（論文 VI）は、カスプ保型表現を使わずに証明される。カスプ保型表現との対応（論文 VII、VIII）の証明では、この結果が使われる。
+The correspondence between algebraic representations of $Z_F$ and geometric $\ell$-adic representations (Paper VI) is proved without cuspidal automorphic representations. The proof of the correspondence with cuspidal automorphic representations (Papers VII and VIII) uses this result.
 
-- **Galois 表現から同変局所系へ**: Frobenius の固有値の絶対値と半単純性を示した後（論文 V）、Frobenius の跡を、数論的テンソル曲線の 2 点での切断の比較によって、 $K_F$ の指標として実現する。
-- **同変局所系から Galois 表現へ**: 素数での跡の代数性と高さの評価を示し、 $\ell$ 進の補間で Galois 群上の連続関数を作る。この関数を既約な Galois 表現の跡に分解し、各成分が幾何的であることを示す。
+- **From Galois representations to equivariant local systems**: Paper V establishes the absolute values of the eigenvalues of Frobenius and semisimplicity. The traces of Frobenius are then realized as a character of $K_F$ by comparing sections at two points of the arithmetic tensor curve.
+- **From equivariant local systems to Galois representations**: One shows that the traces at primes are algebraic and bounds their heights, and then constructs a continuous function on the Galois group by $\ell$-adic interpolation. This function is decomposed into traces of irreducible Galois representations, and each component is shown to be geometric.
 
-どちらの証明も、カスプ保型表現との対応を使わない [[TensorCurveGuide26, §2.4]](/references/#tensorcurveguide26)。志村多様体のコホモロジーや、Taylor–Wiles の方法による保型性の持ち上げも、論文 V と VI には現れない。
-
-
-
+Neither proof uses the correspondence with cuspidal automorphic representations [[TensorCurveGuide26, §2.4]](/references/#tensorcurveguide26). The cohomology of Shimura varieties and automorphy lifting by the Taylor–Wiles method do not appear in Papers V and VI either.

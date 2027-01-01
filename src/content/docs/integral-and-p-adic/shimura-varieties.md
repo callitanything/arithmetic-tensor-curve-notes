@@ -1,103 +1,101 @@
 ---
-title: "志村多様体のコホモロジー"
+title: "Cohomology of Shimura varieties"
 ---
 
-志村多様体は、数体上で定義される代数多様体で、コホモロジーに Galois 群と Hecke 作用素の両方が作用する。モジュラー曲線や Hilbert モジュラー多様体が例である。Langlands と Kottwitz は、Frobenius と Hecke 作用素の跡を、保型表現の跡と比べた。論文 XXVIII は、係数を $p$ 冪を法とする環にし、跡ではなく、個々の作用素の作用を調べる。
+Shimura varieties are algebraic varieties defined over number fields, and both Galois groups and Hecke operators act on their cohomology. Modular curves and Hilbert modular varieties are examples. Langlands and Kottwitz compared the traces of Frobenius and Hecke operators with traces of automorphic representations. Paper XXVIII takes coefficients in rings where a power of $p$ is zero and studies the action of the individual operators instead of their traces.
 
-[局所対称空間の整係数コホモロジー](/integral-and-p-adic/locally-symmetric-spaces/) で説明した論文 XXVI は、 $\mathrm{GL}_n$ の、代数多様体とは限らない空間を扱う。XXVIII は、一般の簡約群の志村多様体を扱い、Galois 群の作用も記述する。
+Paper XXVI, explained in [Integral cohomology of locally symmetric spaces](/integral-and-p-adic/locally-symmetric-spaces/), treats spaces for $\mathrm{GL}_n$ that need not be algebraic varieties. Paper XXVIII treats Shimura varieties for general reductive groups and also describes the action of the Galois group.
 
-## 以前の結果との比較
+## Comparison with earlier results
 
-| 主題 | 以前の結果 | 論文 XXVIII の主張 |
+| Topic | Earlier results | Claim of Paper XXVIII |
 |---|---|---|
-| Galois パラメータのスタックによる公式 | Emerton と Zhu の提案を、Emerton、Gee、Hellmann [[EGH22]](/references/#egh22) が予想として定式化した。Johansson、Newton、Wang-Erickson [[JNW26]](/references/#jnw26) が、 $\mathrm{PGL}_2$ のモジュラー曲線の極小 tame レベルで、 $p\ge5$ と剰余表現についての仮定の下で示した | 全ての純志村データと全ての素数 $p$ で、法 $p$ の公式を示す |
-| コホモロジーが中央の次数に集まる条件 | Caraiani と Tamiozzo が、Hilbert モジュラー多様体で、 $p$ が奇素数で、剰余表現の像が非可解な場合に示した | 全ての純志村データで、Galois パラメータについての条件の下で示す |
-| 整係数の、コンパクト台のコホモロジーから通常のコホモロジーへの写像 | XXVIII の序論には、一般の場合の結果は挙げられていない | 全ての純志村データと全ての $p$ で、写像を同型を除いて決定する |
+| Formula in terms of a stack of Galois parameters | Emerton, Gee and Hellmann [[EGH22]](/references/#egh22) formulated a proposal of Emerton and Zhu as a conjecture. Johansson, Newton and Wang-Erickson [[JNW26]](/references/#jnw26) proved it for modular curves for $\mathrm{PGL}_2$ at minimal tame level, with $p\ge5$ and under hypotheses on the residual representation | Proves a formula modulo $p$ for all pure Shimura data and all primes $p$ |
+| Conditions for cohomology to be concentrated in the middle degree | Caraiani and Tamiozzo proved concentration for Hilbert modular varieties when $p$ is an odd prime and the residual representation has nonsolvable image | Proves concentration for all pure Shimura data under a condition on Galois parameters |
+| The integral map from compactly supported to ordinary cohomology | The introduction of Paper XXVIII mentions no results in the general case | Determines the map up to isomorphism for all pure Shimura data and all $p$ |
 
-志村多様体を定める群と付加データの組を**志村データ**という。志村多様体がコンパクトでない場合、コンパクト台のコホモロジーと通常のコホモロジーは異なる。
+The group defining a Shimura variety, with its additional data, is called a **Shimura datum**. When the Shimura variety is not compact, its compactly supported cohomology differs from its ordinary cohomology.
 
-## 例
+## Examples
 
-### 3 個の点への Galois 群の作用
+### Galois action on 3 points
 
-志村多様体のうち最も簡単なのは、群がトーラスの場合の、有限個の点である。群を $\mathbb G_m$、レベルを 7 とすると、志村多様体は、 $\mathbb Q(\zeta_7)$ に含まれる 3 次の実部分体の、3 つの埋め込みになる。[局所対称空間の例](/integral-and-p-adic/locally-symmetric-spaces/#固有値では分からない作用) と同じ 3 個の点だが、ここでは Galois 群も作用する。
+The simplest Shimura varieties are those for tori, which are finite sets of points. For the group $\mathbb G_m$ at level 7, the Shimura variety consists of the three embeddings of the real cubic subfield of $\mathbb Q(\zeta_7)$. These are the same 3 points as in the [example for locally symmetric spaces](/integral-and-p-adic/locally-symmetric-spaces/#固有値では分からない作用), but now the Galois group acts as well.
 
-2 による Hecke 作用素を $T$ とし、 $\zeta_7$ を $\zeta_7^2$ に移す Galois 群の元を $\sigma$ とする。どちらも、3 個の点の巡回を引き起こす。XXVIII の規約では、関数の空間に $\sigma$ は $T^{-1}$ として作用する [[TensorCurveXXVIII26, 命題 2.1]](/references/#tensorcurvexxviii26)。係数を $\mathbb F_3$ にすると、 $T$ と $T^{-1}$ の固有値はどちらも 1 だけで、固有値からは 2 つを区別できない。 $T=1+u$ とおくと、関数の空間は $\mathbb F_3[u]/(u^3)$ と同型になり、 $T^{-1}=1-u+u^2$ である。 $u$ の作用まで見れば、2 つを区別できる。
+Let $T$ be the Hecke operator at 2, and let $\sigma$ be an element of the Galois group that sends $\zeta_7$ to $\zeta_7^2$. Both permute the 3 points cyclically. In the conventions of Paper XXVIII, $\sigma$ acts on the space of functions as $T^{-1}$ [[TensorCurveXXVIII26, Proposition 2.1]](/references/#tensorcurvexxviii26). With coefficients in $\mathbb F_3$, the only eigenvalue of $T$ and of $T^{-1}$ is 1, so the eigenvalues do not distinguish the two. Put $T=1+u$. The space of functions is then isomorphic to $\mathbb F_3[u]/(u^3)$, and $T^{-1}=1-u+u^2$. The action of $u$ tells the two operators apart.
 
-### モジュラー曲線の次数 0
+### Modular curves in degree 0
 
-モジュラー曲線では、中央の次数は 1 である。次数 0 のコホモロジーは定数関数からなり、レベルと素な素数 $q$ の Hecke 作用素 $T_q$ は $q+1$ 倍で作用する。この値は、円分指標を $\varepsilon$ として、可約な 2 次元 Galois 表現 $1\oplus\varepsilon$ の、算術的 Frobenius の跡に等しい。このように、中央以外の次数の Hecke 固有値には、可約な Galois 表現が対応する。
+For modular curves the middle degree is 1. The cohomology in degree 0 consists of constant functions, and the Hecke operator $T_q$ at a prime $q$ not dividing the level acts as multiplication by $q+1$. This value equals the trace of the arithmetic Frobenius on the reducible two-dimensional Galois representation $1\oplus\varepsilon$, where $\varepsilon$ is the cyclotomic character. Hecke eigenvalues outside the middle degree thus correspond to a reducible Galois representation.
 
-## 法 $p$ の公式
+## The formula modulo $p$
 
-### 主張
+### The claim
 
-志村データの群を $G$、志村多様体の複素次元を $m$、反射体（reflex field）を $E$ とする。 $p$ を含む素数の十分大きい有限集合 $S$ を固定し、その外では hyperspecial なレベルをとる。中心のレベルは十分小さく固定する。 $k=\overline{\mathbb F}_p$ とし、レベル $U$ の志村多様体を $Y_U$ と書く。XXVIII の定理 9.3 は、次の同型を主張する。
+Let $G$ be the group of the Shimura datum, $m$ the complex dimension of the Shimura variety and $E$ its reflex field. Fix a sufficiently large finite set $S$ of primes containing $p$, and take hyperspecial level outside it. Fix a sufficiently small level in the center. Put $k=\overline{\mathbb F}_p$ and write $Y_U$ for the Shimura variety of level $U$. Theorem 9.3 of Paper XXVIII claims the following isomorphism.
 
 $$
 R\Gamma_c(Y_{U,\overline E},k){[m]}(m)\simeq R\mathrm{Hom}_{\mathcal X_S}(\Psi_U,V\otimes\mathcal L)
 $$
 
-左辺は、コンパクト台のコホモロジーを計算する複体に、次数のずらし $[m]$ と Tate 捻り $(m)$ を施したものである。右辺は、 $\mathrm{GL}_n$ の局所対称空間の[公式](/integral-and-p-adic/locally-symmetric-spaces/#公式) と同じ形をしている。
+The left side is the complex computing compactly supported cohomology, with a shift $[m]$ in degree and a Tate twist $(m)$. The right side has the same form as the [formula](/integral-and-p-adic/locally-symmetric-spaces/#公式) for locally symmetric spaces for $\mathrm{GL}_n$.
 
-| | 局所対称空間（論文 XXVI） | 志村多様体（論文 XXVIII） |
+| | Locally symmetric spaces (Paper XXVI) | Shimura varieties (Paper XXVIII) |
 |---|---|---|
-| スタック $\mathcal X_S$ | $S$ の外で不分岐な $\mathrm{GL}_n$ の Galois 表現 | $S$ の外で不分岐な、 $G$ の双対群に値をとる Galois パラメータ |
-| 第 1 変数 | 局所的な層 $P_v^\vee$ の引き戻しのテンソル積 | 同様の引き戻しのテンソル積で、レベル $U$ の条件を入れた $\Psi_U$ |
-| 第 2 変数 | 無限素点の寄与 $W$ | 志村データの余指標が定めるベクトル束 $V$ と、有限位数の直線束 $\mathcal L$ |
-| Galois 群の作用 | なし | $E$ の絶対 Galois 群が $V$ に作用する |
-| 左辺 | 通常のコホモロジーの双対 | コンパクト台のコホモロジー |
+| The stack $\mathcal X_S$ | Galois representations for $\mathrm{GL}_n$ unramified outside $S$ | Galois parameters with values in the dual group of $G$, unramified outside $S$ |
+| First variable | Tensor product of pullbacks of the local sheaves $P_v^\vee$ | $\Psi_U$, a similar tensor product of pullbacks that incorporates the condition of level $U$ |
+| Second variable | The archimedean contribution $W$ | A vector bundle $V$ determined by the cocharacter of the Shimura datum, and a line bundle $\mathcal L$ of finite order |
+| Galois action | None | The absolute Galois group of $E$ acts on $V$ |
+| Left side | Dual of ordinary cohomology | Compactly supported cohomology |
 
-第 2 変数に $V$ が加わることで、志村多様体のコホモロジーへの Galois 作用が表される。レベルを変える写像と、 $S$ の素数での Hecke 作用素は $\Psi_U$ に作用し、 $S$ の外の Hecke 作用素は $\mathcal X_S$ 上の関数の積として作用する。 $\Psi_U$ を作るとき、 $p$ では [p 進係数の局所対応](/integral-and-p-adic/local-correspondence/) を、 $S$ のほかの素数では Fargues と Scholze の spectral action（[証明の考え方](/integral-and-p-adic/local-correspondence/#証明の考え方)）を使う。
+The additional factor $V$ in the second variable accounts for the Galois action on the cohomology of the Shimura variety. Maps that change the level and Hecke operators at primes in $S$ act on $\Psi_U$. Hecke operators outside $S$ act by multiplication by functions on $\mathcal X_S$. The construction of $\Psi_U$ uses the [local correspondence with p-adic coefficients](/integral-and-p-adic/local-correspondence/) at $p$, and the spectral action of Fargues and Scholze ([Idea of the proof](/integral-and-p-adic/local-correspondence/#証明の考え方)) at the other primes of $S$.
 
-前の 3 個の点の例では、 $V$ は階数 1 で、志村データの余指標で決まる。[02 での計算](/integral-and-p-adic/locally-symmetric-spaces/#3-個の点の例) と同じく、関数の空間は $\mathrm{Spec}(\mathbb F_3[u]/(u^3))$ の構造層の大域切断になり、 $T$ は関数 $1+u$ で作用する。これに加えて、 $\sigma$ が、 $V$ を通して $1-u+u^2$ で作用する。
+In the example with 3 points above, $V$ has rank 1 and is determined by the cocharacter of the Shimura datum. As in the [computation for locally symmetric spaces](/integral-and-p-adic/locally-symmetric-spaces/#3-個の点の例), the space of functions is the space of global sections of the structure sheaf of $\mathrm{Spec}(\mathbb F_3[u]/(u^3))$, and $T$ acts as the function $1+u$. In addition, $\sigma$ acts through $V$ as $1-u+u^2$.
 
-### 中央の次数への集中
+### Concentration in the middle degree
 
-固定した素数の外の Hecke 固有値の組に対し、Frobenius の共役類がそれと合う、法 $p$ の Galois パラメータを全て考える。そのどれも、像が双対群の真の放物型部分群を正規化しないとする。 $\mathrm{GL}_2$ の場合は、対応する Galois 表現が既約であることにあたる。このとき、XXVIII は次を主張する [[TensorCurveXXVIII26, 系 192.2、192.3]](/references/#tensorcurvexxviii26)。
+Given a system of Hecke eigenvalues outside a fixed set of primes, consider all Galois parameters modulo $p$ whose Frobenius conjugacy classes match it. Assume that none of them has image normalizing a proper parabolic subgroup of the dual group. For $\mathrm{GL}_2$ this means that the corresponding Galois representation is irreducible. Under this assumption Paper XXVIII claims the following [[TensorCurveXXVIII26, Corollaries 192.2 and 192.3]](/references/#tensorcurvexxviii26).
 
-- この固有値は、どちらのコホモロジーでも、中央の次数 $m$ だけに現れる。
-- 整係数のコホモロジーの捩れには現れない。
-- 定数係数のコホモロジーに現れる場合は、同じレベルの標数 0 の固有値に持ち上がる。
+- In both kinds of cohomology, the system of eigenvalues occurs only in the middle degree $m$.
+- It does not occur in the torsion of integral cohomology.
+- If it occurs in cohomology with constant coefficients, it lifts to a system of eigenvalues in characteristic 0 at the same level.
 
-対偶をとると、中央以外の次数や、捩れに現れる固有値には、像が双対群の真の放物型部分群を正規化するパラメータが対応する。 $\mathrm{GL}_2$ の場合は、可約な Galois 表現である。
+By contraposition, if a system of eigenvalues occurs outside the middle degree or in torsion, then some matching parameter has image normalizing a proper parabolic subgroup of the dual group. For $\mathrm{GL}_2$ this is a reducible Galois representation.
 
-## 整係数の写像
+## The integral map
 
-### 法 $p$ の情報との違い
+### What is lost modulo $p$
 
-$\mathbb Z_p$ から $\mathbb Z_p$ への $p$ 倍写像と $p^2$ 倍写像は、 $p$ を法とすると、どちらも 0 になる。しかし、余核は $\mathbb Z/p$ と $\mathbb Z/p^2$ で、異なる。法 $p$ の公式からは整係数のコホモロジーが決まらないので、XXVIII は別の方法で調べる。
+Multiplication by $p$ and multiplication by $p^2$, as maps from $\mathbb Z_p$ to $\mathbb Z_p$, both become 0 modulo $p$. Their cokernels $\mathbb Z/p$ and $\mathbb Z/p^2$ are different. The formula modulo $p$ thus does not determine integral cohomology, and Paper XXVIII studies the latter by a different method.
 
-XXVIII は、 $\mathbb Z/p^h$ 係数のコンパクト台の複体から通常の複体への写像を、全ての $h$ について同時に決定すると主張する [[TensorCurveXXVIII26, 系 197.2]](/references/#tensorcurvexxviii26)。「決定する」とは、次の入力から、写像を、有限アデール群と Galois 群の作用、レベルの変更、係数の還元も含めて、同型を除いて復元できることをいう。
+Paper XXVIII claims to determine the map from the compactly supported complex to the ordinary complex with coefficients in $\mathbb Z/p^h$, simultaneously for all $h$ [[TensorCurveXXVIII26, Corollary 197.2]](/references/#tensorcurvexxviii26). Here "determine" means that the input below suffices to recover, up to isomorphism, the map together with the actions of the finite adelic group and the Galois group, the changes of level and the reduction of coefficients.
 
-| 随伴群の単純因子 | 入力 |
+| Simple factor of the adjoint group | Input |
 |---|---|
-| $A_1$ 型以外 | 定値な形式の関数の空間と、そこへの Hecke 作用素、中心、レベルの変更の作用。連結成分の番号を合わせるための基準点 |
-| $A_1$ 型 | 階数の高い古典群の志村多様体から得た、Galois パラメータのスタックによる公式 |
+| Not of type $A_1$ | The space of functions on a definite form, with the action of Hecke operators, the center and changes of level. Base points that fix the labeling of the connected components |
+| Type $A_1$ | The formula in terms of a stack of Galois parameters, obtained from Shimura varieties for classical groups of higher rank |
 
-### 定値な形式からの復元
+### Recovery from a definite form
 
-$G$ の内部形式のうち、実数体上で中心を除いてコンパクトなものを、**定値な形式**と呼ぶ。定値な形式の局所対称空間は有限個の点で、コホモロジーは関数の空間だけになる。正の次元の志村多様体のコホモロジーが、有限集合の関数から決まる理由は、次のように説明される [[TensorCurveXXVIII26, §1.3]](/references/#tensorcurvexxviii26)。
+An inner form of $G$ that is compact modulo its center over the real numbers is called a **definite form**. The locally symmetric space of a definite form is a finite set of points, and its cohomology is just a space of functions. The following two steps explain why functions on a finite set determine the cohomology of a Shimura variety of positive dimension [[TensorCurveXXVIII26, §1.3]](/references/#tensorcurvexxviii26).
 
-- **中央の次数**: 2 つの群の関数やコホモロジーを、局所対応でスタック $\mathcal X_S$ 上の層に移すと、 $p$ の外のレベルと大域的な情報を表す部分は、2 つの群で共通になる。定値な形式からこの共通の部分を求めると、志村多様体の中央の次数のコホモロジーが決まる [[TensorCurveXXVIII26, 補題 194.1]](/references/#tensorcurvexxviii26)。
-- **ほかの次数**: コンパクト台の複体と通常の複体は、中央の次数からの写像についての普遍性で特徴づけられる。このため、中央の次数から、2 つの複体と、その間の写像が決まる [[TensorCurveXXVIII26, 定理 28.5、112.3]](/references/#tensorcurvexxviii26)。
+- **The middle degree**: The local correspondence turns the functions and the cohomology for the two groups into sheaves on the stack $\mathcal X_S$. The part that carries the level away from $p$ and the global information is then common to both groups. Extracting this common part from the definite form determines the cohomology of the Shimura variety in the middle degree [[TensorCurveXXVIII26, Lemma 194.1]](/references/#tensorcurvexxviii26).
+- **The other degrees**: The compactly supported complex and the ordinary complex are characterized by universal properties of maps from the middle degree. The middle degree therefore determines both complexes and the map between them [[TensorCurveXXVIII26, Theorems 28.5 and 112.3]](/references/#tensorcurvexxviii26).
 
-$A_1$ 型の因子があると、2 つ目の議論に必要な評価が足りない。 $A_1$ 型の志村多様体には、モジュラー曲線や Hilbert モジュラー多様体がある。この場合は、より高い階数の古典群の志村多様体の境界から、比較を導く [[TensorCurveXXVIII26, 定理 190.2]](/references/#tensorcurvexxviii26)。この部分で、論文 XXVI の結果を使う（[2 つの論文の相互引用](/integral-and-p-adic/locally-symmetric-spaces/#論文-xxvi-と-xxviii-の相互引用)）。
+If there is a factor of type $A_1$, the estimates needed for the second step are not strong enough. Shimura varieties of type $A_1$ include modular curves and Hilbert modular varieties. In this case the comparison is derived from the boundary of Shimura varieties for classical groups of higher rank [[TensorCurveXXVIII26, Theorem 190.2]](/references/#tensorcurvexxviii26). This part uses results of Paper XXVI ([Mutual citations between the two papers](/integral-and-p-adic/locally-symmetric-spaces/#論文-xxvi-と-xxviii-の相互引用)).
 
-法 $p$ の公式でも、直線束 $\mathcal L$ の階数を決めるために、定値な形式での保型表現の[重複度](/reductive-groups/functoriality-and-multiplicity/)を数える。 $E_7$ 型では、必要な範囲で、重複度の公式の重みが 1 であることを別に示す [[TensorCurveXXVIII26, 定理 109.1]](/references/#tensorcurvexxviii26)。
+The formula modulo $p$ also requires counting the [multiplicities](/reductive-groups/functoriality-and-multiplicity/) of automorphic representations on a definite form, in order to determine the rank of the line bundle $\mathcal L$. For type $E_7$, a separate argument shows that the weight in the multiplicity formula is 1 in the range needed [[TensorCurveXXVIII26, Theorem 109.1]](/references/#tensorcurvexxviii26).
 
-## 局所的な対応に持ち上がらない作用
+## Actions that do not lift to the local correspondence
 
-論文 XXVIII は、 $p$ でのレベルを全て合わせた複体の自己準同型のうち、 $G(\mathbb Q_p)$ の作用と両立するものの全体を、合成を保って層の側に移せるかも調べる。法 $p$ の Galois 表現に対応する点だけに台をもつ層を使う場合、 $\mathbb Q(\sqrt5)$ の Hilbert モジュラー曲面では、答えが素数によって変わる [[TensorCurveXXVIII26, 定理 209.1、系 210.1]](/references/#tensorcurvexxviii26)。
+Consider the complex that combines all levels at $p$, and all of its endomorphisms that are compatible with the action of $G(\mathbb Q_p)$. Paper XXVIII also studies whether these can be transferred to the sheaf side in a way that preserves composition. For the Hilbert modular surface of $\mathbb Q(\sqrt5)$, if one uses sheaves supported only at the points corresponding to Galois representations modulo $p$, the answer depends on the prime [[TensorCurveXXVIII26, Theorem 209.1 and Corollary 210.1]](/references/#tensorcurvexxviii26).
 
-| 素数 $p$ | 全ての次数の自己準同型の移送 |
+| Prime $p$ | Transfer of endomorphisms of all degrees |
 |---|---|
-| 11（ $\mathbb Q(\sqrt5)$ で分解する） | 可能 |
-| 3（ $\mathbb Q(\sqrt5)$ で惰性的） | 次数 0 に限れば可能だが、全ての次数では不可能 |
+| 11 (splits in $\mathbb Q(\sqrt5)$) | Possible |
+| 3 (inert in $\mathbb Q(\sqrt5)$) | Possible in degree 0 alone, but not in all degrees |
 
-## 残る課題
+## Remaining problems
 
-- 法 $p$ の公式は、固定した素数の集合ごとの主張である。集合を大きくしたときの、公式どうしの両立は主張されていない [[TensorCurveXXVIII26, §1.2]](/references/#tensorcurvexxviii26)。
-- $A_1$ 型以外では、XXVIII は、定値な形式からの復元とは別に、整係数の写像を Galois パラメータのスタックで表す公式も示す。この公式には、 $p$ 以外の素数でのレベルの選び方などに条件が付く。
-
-
+- The formula modulo $p$ is a statement for each fixed set of primes. Compatibility between the formulas when the set is enlarged is not claimed [[TensorCurveXXVIII26, §1.2]](/references/#tensorcurvexxviii26).
+- Outside type $A_1$, Paper XXVIII also proves, separately from the recovery from a definite form, a formula that expresses the integral map in terms of a stack of Galois parameters. This formula is subject to conditions, for example on the choice of level at primes other than $p$.

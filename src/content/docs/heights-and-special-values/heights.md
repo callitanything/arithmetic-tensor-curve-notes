@@ -1,115 +1,113 @@
 ---
-title: "有理点の高さと調和形式"
+title: "Heights of rational points and harmonic forms"
 ---
 
-楕円曲線の有理点 $P$ は、表現の拡大を定め、 $\mathcal C_F$ 上の調和 1 形式に対応する（[Higgs 束と表現の拡大](/extensions-and-selmer-groups/higgs-bundles/)）。しかし、この対応は 1 通りには決まらない。全ての調和形式を一斉に 2 倍しても、有限素点での局所的な作用は変わらないので、調和形式の長さには、まだ意味がない。
+A rational point $P$ on an elliptic curve defines an extension of representations and corresponds to a harmonic one-form on $\mathcal C_F$ ([Higgs bundles and extensions of representations](/extensions-and-selmer-groups/higgs-bundles/)). This correspondence is not unique, however. Multiplying all harmonic forms by 2 at once does not change the local actions at finite places, so the length of a harmonic form does not yet have a meaning.
 
-論文 XIV は、対応を選び直し、 $P$ に対応する調和形式の長さの 2 乗が、 $P$ の **Néron–Tate の高さ**の 2 倍になるようにする。論文 XVIII は、 $L$ 関数を少し変化させて中心の零点を分け、 $P$ の高さが、分かれた零点にどう配分されるかを調べる。BSD 予想の階数の等式は、有理点の群の階数と零点の位数という 2 つの個数を比べる。この 2 つの論文は、1 つ 1 つの有理点を、調和形式や零点と結びつける。
+Paper XIV chooses the correspondence anew so that the squared length of the harmonic form corresponding to $P$ is twice the **Néron–Tate height** of $P$. Paper XVIII varies the $L$-function slightly to separate its central zero, and studies how the height of $P$ is distributed among the separated zeros. The rank equality in the BSD conjecture compares two numbers, the rank of the group of rational points and the order of the zero. These two papers relate individual rational points to harmonic forms and zeros.
 
-| 論文 | 問い | 主張 |
+| Paper | Question | Claim |
 |---|---|---|
-| XIV | $P$ に対応する調和形式の長さは何か | 内積が Néron–Tate の高さの内積に一致する |
-| XVIII | $r$ 位の零点が $r$ 個に分かれるとき、 $P$ はどう分かれるか | $P$ は直交する $r$ 個の成分に分かれ、長さの 2 乗の和が高さの 2 倍になる |
+| XIV | What is the length of the harmonic form corresponding to $P$? | The inner product agrees with that of the Néron–Tate height |
+| XVIII | When a zero of order $r$ separates into $r$ zeros, how does $P$ decompose? | $P$ decomposes into $r$ orthogonal components, and the sum of their squared lengths is twice the height |
 
-高さと $L$ 関数を結びつける従来の代表的な結果は、Gross と Zagier が 1986 年に示した公式である。この公式は、Heegner 点という特別な有理点の高さを、 $L$ 関数の 1 階微分で表す（[研究史](/background/rational-points-and-l-functions/#2025-年以前の主な結果)）。
+The best-known earlier result relating heights to $L$-functions is the formula proved by Gross and Zagier in 1986. It expresses the height of special rational points, the Heegner points, in terms of the first derivative of an $L$-function ([history](/background/rational-points-and-l-functions/#2025-年以前の主な結果)).
 
-| | 有理点 | 高さとの比較対象 |
+| | Rational points | Compared with the height |
 |---|---|---|
-| Gross–Zagier の公式 | Heegner 点 | $L$ 関数の 1 階微分 |
-| 論文 XIV | 全ての有理点 | 調和 1 形式の長さ |
+| Gross–Zagier formula | Heegner points | The first derivative of the $L$-function |
+| Paper XIV | All rational points | The length of the harmonic one-form |
 
-記号と、重みの符号の規約は [記号と用語: 表現の拡大、高さ、幾何的起源](/extensions-and-selmer-groups/notation/) による。
+The symbols and the sign convention for weights are those of [Notation and terms: extensions of representations, heights and geometric origin](/extensions-and-selmer-groups/notation/).
 
-## 例: 楕円曲線の点の高さ
+## Example: the height of a point on an elliptic curve
 
-楕円曲線 $E:y^2=x^3-25x$ の有理点 $P=(25/4,75/8)$ を 2 倍する操作を $m$ 回繰り返して $2^mP$ を作ると、 $x$ 座標の桁数が急に増える。
+Start with the rational point $P=(25/4,75/8)$ on the elliptic curve $E:y^2=x^3-25x$. Doubling it $m$ times gives $2^mP$, and the number of digits of the $x$-coordinate grows rapidly.
 
-| 点 | $x$ 座標 | 分子と分母の大きいほうの対数 $h$ | $h$ を $4^m$ で割った値 |
+| Point | $x$-coordinate | $h$, the logarithm of the larger of the numerator and the denominator | $h$ divided by $4^m$ |
 |---|---|---|---|
 | $P$ | $25/4$ | 3.219 | 3.219 |
 | $2P$ | $1681/144$ | 7.427 | 1.857 |
 | $4P$ | $11183412793921/2234116132416$ | 30.045 | 1.878 |
-| $8P$ | 分子は 53 桁 | 121.566 | 1.899 |
+| $8P$ | The numerator has 53 digits | 121.566 | 1.899 |
 
-$2P$ 以降は、点を 2 倍するごとに、 $h$ がほぼ 4 倍になる。そこで、 $h$ を $4^m$ で割って極限をとり、さらに 2 で割ったものを、 $P$ の Néron–Tate の高さ $\hat h(P)$ とする。この例では $2\hat h(P)\approx1.899$ である。2 で割るのは、 $x$ 座標が $E$ の原点に 2 位の極をもつためである。
+From $2P$ on, each doubling multiplies $h$ by about 4. The Néron–Tate height $\hat h(P)$ of $P$ is defined by dividing $h$ by $4^m$, taking the limit, and then dividing by 2. In this example $2\hat h(P)\approx1.899$. The division by 2 reflects the fact that the $x$-coordinate has a double pole at the origin of $E$.
 
-高さは二次形式で、有限位数の点でだけ 0 になる。したがって、
+The height is a quadratic form that vanishes only at points of finite order. Therefore
 
 $$
 \langle P,Q\rangle=\hat h(P+Q)-\hat h(P)-\hat h(Q)
 $$
 
-は、有理点の群を有限位数の点の部分群で割った群に、正定値の内積を与える。この内積では、 $P$ の長さの 2 乗は $2\hat h(P)$ である。一般のアーベル多様体 $A$ では、豊富で対称な直線束 $L$ を 1 つ選ぶごとに、高さ $\hat h_L$ が決まる。
+defines a positive definite inner product on the group of rational points modulo the subgroup of points of finite order. In this inner product the squared length of $P$ is $2\hat h(P)$. On a general abelian variety $A$, each choice of a symmetric ample line bundle $L$ determines a height $\hat h_L$.
 
-## 無限素点で高さを読む
+## Reading the height at the archimedean places
 
-### 積公式による移し替え
+### Moving contributions by the product formula
 
-Néron–Tate の高さは、全ての素点からの寄与の和である。一方、調和形式の積分は 1 つの複素数を与える。XIV は、有限素点の寄与を全て無限素点に移すことで、2 つを比べる [[TensorCurveXIV26, §1.2]](/references/#tensorcurvexiv26)。
+The Néron–Tate height is a sum of contributions from all places, whereas the integral of a harmonic form gives a single complex number. Paper XIV compares the two by moving all contributions of the finite places to the archimedean places [[TensorCurveXIV26, §1.2]](/references/#tensorcurvexiv26).
 
-$A$ の点 $P$ と、双対アーベル多様体 $A^\vee$ の点 $Q$ をとる。 $A\times A^\vee$ には Poincaré 直線束があり、 $(P,Q)$ でのファイバーは、 $F$ 上 1 次元のベクトル空間である。 $F=\mathbb Q$ として、ファイバーの 0 でない元 $s$ を 1 つ選ぶと、 $(P,Q)$ の高さは、各素点での $s$ のノルムの対数の和に、 $-1$ をかけたものになる。積公式により、この値は $s$ の選び方によらない。 $L$ が定める準同型 $\lambda_L:A\to A^\vee$ で $A$ の点 $R$ を移し、 $Q=\lambda_L(R)$ とすると、この値は $\hat h_L(P+R)-\hat h_L(P)-\hat h_L(R)$ になる。
+Take a point $P$ of $A$ and a point $Q$ of the dual abelian variety $A^\vee$. The product $A\times A^\vee$ carries the Poincaré line bundle, whose fiber at $(P,Q)$ is a one-dimensional vector space over $F$. Let $F=\mathbb Q$ and choose a nonzero element $s$ of the fiber. The height of $(P,Q)$ is $-1$ times the sum over all places of the logarithms of the norms of $s$. By the product formula, this value does not depend on the choice of $s$. If $Q=\lambda_L(R)$ is the image of a point $R$ of $A$ under the homomorphism $\lambda_L:A\to A^\vee$ defined by $L$, the value is $\hat h_L(P+R)-\hat h_L(P)-\hat h_L(R)$.
 
-$s$ を $p$ 倍すると、対数ノルムは、素数 $p$ で $\log p$ だけ減り、無限素点で $\log p$ だけ増える。他の素点では変わらない。 $P$ を適当な整数倍 $aP$ に置き換えれば、この操作だけで、全ての素数での対数ノルムを 0 にできる。このとき、 $(aP,Q)$ の高さは、無限素点での対数ノルムに $-1$ をかけたものになり、それを $a$ で割ると $(P,Q)$ の高さが得られる。
+Multiplying $s$ by $p$ lowers the logarithm of its norm by $\log p$ at the prime $p$, raises it by $\log p$ at the archimedean place, and leaves it unchanged at all other places. If $P$ is replaced by a suitable integer multiple $aP$, this operation alone makes the logarithm of the norm 0 at every prime. The height of $(aP,Q)$ is then $-1$ times the logarithm of the norm at the archimedean place, and dividing it by $a$ gives the height of $(P,Q)$.
 
-### 3 段の拡大の周期
+### The period of a three-step extension
 
-同じことを、表現の拡大の言葉で述べる。 $P$ は、自明な表現の $V_\ell A$ による拡大を定める。 $Q$ は、自明な表現の $V_\ell A^\vee$ による拡大を定め、その双対を円分指標でひねると、 $V_\ell A$ の $\mathbb Q_\ell(1)$ による拡大になる。2 つを続けた 3 段の拡大を、全ての有限素点で Selmer 群の条件を満たすように選ぶ。有限素点の条件は、 $s$ のノルムを 1 にそろえることにあたる。この拡大は、アーベル多様体とその点から作られるので、 $\ell$ 進表現のほかに、Betti 構造と de Rham 構造ももつ（[周期と表現の拡大](/background/periods/#周期と表現の拡大)）。無限素点では、自明な表現の元 1 を拡大に持ち上げる方法が、Betti 構造の実構造によるものと、de Rham 構造の Hodge フィルトレーションによるものの 2 つある。両者の差を**周期**といい、その実部が、符号を除いて $(P,Q)$ の高さになる。
+The same can be expressed in the language of extensions of representations. The point $P$ defines an extension of the trivial representation by $V_\ell A$. The point $Q$ defines an extension of the trivial representation by $V_\ell A^\vee$, whose dual, twisted by the cyclotomic character, is an extension of $V_\ell A$ by $\mathbb Q_\ell(1)$. Choose a three-step extension that combines the two and satisfies the Selmer condition at every finite place. The condition at finite places corresponds to normalizing the norms of $s$ to be 1. Since this extension is built from an abelian variety and its points, it has Betti and de Rham structures in addition to its $\ell$-adic representation ([Periods and extensions of representations](/background/periods/#周期と表現の拡大)). At the archimedean place there are two ways to lift the element 1 of the trivial representation to the extension, one by the real structure of the Betti structure and the other by the Hodge filtration of the de Rham structure. Their difference is called the **period**, and up to sign its real part is the height of $(P,Q)$.
 
-$\mathcal C_F$ の側では、 $P$ と $Q$ に対応する調和 1 形式のカップ積がある。カップ積が 0 でないとき、3 段の拡大を平坦な接続にするには、無限素点に補正の留数が必要だった（[無限素点での補正](/extensions-and-selmer-groups/higgs-bundles/#無限素点での補正)）。2 次の調和形式の空間は 1 次元なので、カップ積は 1 つの複素数で表される。これをカップ積の**次数**という。XIV の主定理では、この次数が、上の周期の実部の $i$ 倍になる [[TensorCurveXIV26, 定理 1.1]](/references/#tensorcurvexiv26)。 $\mathcal H$ の[反線形な作用素 $J$](/arithmetic-tensor-curve/harmonic-forms/#数論的テンソル曲線上の切断としての実現) と、 $L$ が定める偏極を使うと、カップ積は正定値の内積に直る。
+On the side of $\mathcal C_F$ there is the cup product of the harmonic one-forms corresponding to $P$ and $Q$. When the cup product is nonzero, a correcting residue at the archimedean places was needed to make the three-step extension into a flat connection ([Correction at the archimedean places](/extensions-and-selmer-groups/higgs-bundles/#無限素点での補正)). The space of harmonic forms of degree 2 is one-dimensional, so the cup product is given by a single complex number, called its **degree**. In the main theorem of Paper XIV, this degree is $i$ times the real part of the period above [[TensorCurveXIV26, Theorem 1.1]](/references/#tensorcurvexiv26). The [antilinear operator $J$](/arithmetic-tensor-curve/harmonic-forms/#数論的テンソル曲線上の切断としての実現) on $\mathcal H$ and the polarization defined by $L$ turn the cup product into a positive definite inner product.
 
-## 論文 XIV: 調和形式の正規化
+## Paper XIV: normalization of harmonic forms
 
-重みが $-1$ の幾何的な $U$ を、全て同時に考える。自明な表現の $U$ による拡大で、Selmer 群の条件を満たすもの $x$ に、 $R_F(U)$ を係数とする調和 1 形式 $u_x$ を対応させる写像を求める。まず次の条件を課す。
+Consider all geometric $U$ of weight $-1$ simultaneously. We look for a map that assigns to each extension $x$ of the trivial representation by $U$ satisfying the Selmer condition a harmonic one-form $u_x$ with coefficients in $R_F(U)$. First impose the following conditions.
 
-- 拡大の和に、調和形式の和が対応する。
-- アーベル多様体の準同型など、係数の間の写像と両立する。
+- The sum of extensions corresponds to the sum of harmonic forms.
+- The map is compatible with maps between coefficients, such as those given by homomorphisms of abelian varieties.
 
-この条件だけでは、 $u_x$ は決まらない。XIV は、数論的テンソル曲線の切断を使って拡大と調和形式を比べ、残る自由度を、全ての係数に共通の定数倍にまとめる [[TensorCurveXIV26, §1.3]](/references/#tensorcurvexiv26)。複素共役との両立と、1 つの点の高さを使うと、符号を除いて定数が決まる。高さで正規化する点には、前の例の $P=(25/4,75/8)$ を使う [[TensorCurveXIV26, 系 40.4]](/references/#tensorcurvexiv26)。点 $P$ の Kummer 類に対応する調和形式を $u_P$ と書く。この正規化だけで、全ての数体上の、全てのアーベル多様体の点について、次の等式が成り立つ。
+These conditions do not determine $u_x$. Paper XIV compares extensions with harmonic forms by means of sections on the arithmetic tensor curve, and reduces the remaining freedom to a constant factor common to all coefficients [[TensorCurveXIV26, §1.3]](/references/#tensorcurvexiv26). Compatibility with complex conjugation and the height of a single point then determine the constant up to sign. The point used for this normalization is the point $P=(25/4,75/8)$ of the example above [[TensorCurveXIV26, Corollary 40.4]](/references/#tensorcurvexiv26). Write $u_P$ for the harmonic form corresponding to the Kummer class of a point $P$. This one normalization yields the following equality for the points of all abelian varieties over all number fields.
 
 $$
 \langle u_P,u_Q\rangle_L=\hat h_L(P+Q)-\hat h_L(P)-\hat h_L(Q)
 $$
 
-とくに $\lVert u_P\rVert_L^2=2\hat h_L(P)$ である。 $u_P$ は $L$ の選び方によらず、内積だけが $L$ によって変わる。Tate–Shafarevich 群の有限性（OpenAI の 12 月の別の原稿の主張）を使うと、 $P\mapsto u_P$ は、 $A(F)\otimes\mathbb C$ から、流れで動かない調和形式の空間への同型になる。Deninger は、楕円曲線 $E/\mathbb Q$ について、これにあたる同型を予想していた。
+In particular, $\lVert u_P\rVert_L^2=2\hat h_L(P)$. The form $u_P$ does not depend on the choice of $L$; only the inner product varies with $L$. Using the finiteness of Tate–Shafarevich groups, which a separate OpenAI manuscript of December claims, $P\mapsto u_P$ becomes an isomorphism from $A(F)\otimes\mathbb C$ to the space of stationary harmonic forms, those fixed by the flow. For elliptic curves $E/\mathbb Q$, Deninger had conjectured an isomorphism of this kind.
 
-## 論文 XVIII: 零点の分裂と有理点の成分
+## Paper XVIII: separation of zeros and components of rational points
 
-### 問い
+### The question
 
-虚数乗法をもたない楕円曲線 $E/\mathbb Q$ の階数を $r\ge1$ とする。BSD 予想の階数の等式（[OpenAI 連作の主張](/extensions-and-selmer-groups/selmer-groups/#主定理)）により、 $L(E/\mathbb Q,s)$ は $s=1$ に $r$ 位の零点をもつ。 $r$ 個の零点が 1 点に重なっているとみると、有理点 $P$ のどの部分が、どの零点に対応するかを問うことができる。重なったままでは、零点を区別できない。
+Let $E/\mathbb Q$ be an elliptic curve without complex multiplication, of rank $r\ge1$. By the rank equality in the BSD conjecture ([as claimed in the OpenAI series](/extensions-and-selmer-groups/selmer-groups/#主定理)), $L(E/\mathbb Q,s)$ has a zero of order $r$ at $s=1$. If we regard it as $r$ zeros that coincide at one point, we can ask which part of a rational point $P$ corresponds to which zero. As long as the zeros coincide, they cannot be told apart.
 
-### 行列の固有値による例
+### An example with eigenvalues of a matrix
 
-$\mathbb R^3$ に内積があり、ある軸の周りの回転の速度を表す歪対称行列
+Give $\mathbb R^3$ an inner product, and consider the skew-symmetric matrix
 
 $$
 D=\begin{pmatrix}0&-a&0\\a&0&0\\0&0&0\end{pmatrix}\qquad(a\gt0)
 $$
 
-を考える。パラメータ $\varepsilon$ について、 $\det(s-\varepsilon D)=s(s^2+\varepsilon^2a^2)$ の根は、 $\varepsilon=0$ では 3 重根 $s=0$ で、 $\varepsilon\ne0$ では $0$ と $\pm i\varepsilon a$ に分かれる。根ごとの固有空間は、互いに直交する 3 本の直線である。軸と角 $\alpha$ をなすベクトル $P$ を、3 本の直線に射影すると、長さの 2 乗は次の割合に分かれる。
+which represents the velocity of a rotation about an axis. With a parameter $\varepsilon$, the roots of $\det(s-\varepsilon D)=s(s^2+\varepsilon^2a^2)$ form a triple root $s=0$ for $\varepsilon=0$ and separate into $0$ and $\pm i\varepsilon a$ for $\varepsilon\ne0$. The eigenspaces of these roots are three mutually orthogonal lines. If a vector $P$ makes an angle $\alpha$ with the axis, projecting it to the three lines divides its squared length in the following proportions.
 
-| 根 | 固有空間 | $\lVert P\rVert^2$ のうちの割合 |
+| Root | Eigenspace | Share of $\lVert P\rVert^2$ |
 |---|---|---|
-| $0$ | 回転の軸 | $\cos^2\alpha$ |
-| $i\varepsilon a$ | 回転面を複素化した平面の中の直線 | $\frac12\sin^2\alpha$ |
-| $-i\varepsilon a$ | 上の直線の複素共役 | $\frac12\sin^2\alpha$ |
+| $0$ | The axis of rotation | $\cos^2\alpha$ |
+| $i\varepsilon a$ | A line in the complexification of the plane of rotation | $\frac12\sin^2\alpha$ |
+| $-i\varepsilon a$ | The complex conjugate of that line | $\frac12\sin^2\alpha$ |
 
-回転の軸の向きを変えても、根は変わらないが、割合は変わる。したがって、根の位置だけから割合を知ることはできない。
+Changing the direction of the axis leaves the roots unchanged but changes the shares. The positions of the roots alone therefore do not determine the shares.
 
-### 主張
+### The claim
 
-XVIII は、有理点の空間 $E(\mathbb Q)\otimes\mathbb C$ に高さの内積を入れ、そこに作用する歪対称な行列 $D$ を選ぶ。良い還元をもつ素数での Euler 因子を、パラメータ $\varepsilon$ で少しずつ変化させ、 $s=1$ の近くの零点が、ちょうど $1+\varepsilon\lambda_j$ に分かれるようにする。 $\lambda_1,\ldots,\lambda_r$ は $D$ の固有値で、互いに異なり、実部は 0 である。 $r$ が奇数なら、そのうち 1 つは 0 になる。実数の $\varepsilon$ では、零点は直線 $\mathop{\mathrm{Re}}s=1$ 上を動く [[TensorCurveXVIII26, 定理 1.1]](/references/#tensorcurvexviii26)。
+Paper XVIII puts the height inner product on the space of rational points $E(\mathbb Q)\otimes\mathbb C$ and chooses a skew-symmetric matrix $D$ acting on it. It varies the Euler factors at primes of good reduction slightly with a parameter $\varepsilon$, in such a way that the zero near $s=1$ separates into exactly the points $1+\varepsilon\lambda_j$. Here $\lambda_1,\ldots,\lambda_r$ are the eigenvalues of $D$, which are distinct and have real part 0. If $r$ is odd, one of them is 0. For real $\varepsilon$ the zeros move on the line $\mathop{\mathrm{Re}}s=1$ [[TensorCurveXVIII26, Theorem 1.1]](/references/#tensorcurvexviii26).
 
-分かれた零点の 1 つ 1 つに、調和形式にあたるコホモロジー類が対応する。 $\varepsilon\to0$ とすると、これらの類は、 $u_P$ を $D$ の固有空間に射影した成分 $u_{P,j}$ になり、
+To each of the separated zeros corresponds a cohomology class that plays the role of a harmonic form. As $\varepsilon\to0$, these classes become the components $u_{P,j}$ obtained by projecting $u_P$ to the eigenspaces of $D$, and
 
 $$
 \sum_{j=1}^r\lVert u_{P,j}\rVert^2=2\hat h(P)
 $$
 
-が成り立つ。 $P$ が有限位数でなければ、XVIII が選ぶ $D$ では、どの成分も 0 でない。
+holds. For the $D$ chosen in Paper XVIII, none of the components is 0 unless $P$ has finite order.
 
-$D$ は、 $E$ から自然に決まるものではなく、構成の中で選ぶ。 $D$ の行列成分を十分に一般に選ぶと、1 つの射影 $u_{P,j}$ から、 $P$ が有限位数の点の差を除いて決まる。 $r\ge3$ では、 $\lVert u_{P,j}\rVert^2$ という 1 つの実数からでも、 $P$ は、符号と有限位数の点の差を除いて決まる [[TensorCurveXVIII26, 命題 12.2]](/references/#tensorcurvexviii26)。
+The matrix $D$ is not determined naturally by $E$ but is chosen in the construction. If the entries of $D$ are chosen sufficiently generally, a single projection $u_{P,j}$ determines $P$ up to points of finite order. For $r\ge3$, even the single real number $\lVert u_{P,j}\rVert^2$ determines $P$ up to sign and points of finite order [[TensorCurveXVIII26, Proposition 12.2]](/references/#tensorcurvexviii26).
 
-$\varepsilon\ne0$ で得られる $L$ 関数は、カスプ保型表現の $L$ 関数ではない [[TensorCurveXVIII26, 命題 6.2]](/references/#tensorcurvexviii26)。零点の分裂は、 $\varepsilon=0$ のときの有理点の構造を調べるための補助的な変形である。
-
-
+The $L$-functions obtained for $\varepsilon\ne0$ are not $L$-functions of cuspidal automorphic representations [[TensorCurveXVIII26, Proposition 6.2]](/references/#tensorcurvexviii26). The separation of zeros is an auxiliary deformation for studying the structure of the rational points at $\varepsilon=0$.

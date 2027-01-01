@@ -1,152 +1,150 @@
 ---
-title: "Selmer 群と L 関数の零点の位数"
+title: "Selmer groups and orders of zeros"
 ---
 
-$L$ 関数の特別な点での零点の位数は、数論的な群の階数を表すと考えられている。
+The order of the zero of an $L$-function at a special point is expected to equal the rank of an arithmetic group.
 
-| 対象 | 零点の位数 | 群の階数 | 状況 |
+| Object | Order of the zero | Rank of the group | Status |
 |---|---|---|---|
-| 数体 $F$ | $\zeta_F(s)$ の $s=0$ | 単数群 $\mathcal O_F^\times$ | Dirichlet の単数定理と類数公式から従う |
-| $F$ 上のアーベル多様体 $A$ | $L(A/F,s)$ の $s=1$ | 有理点の群 $A(F)$ | Birch–Swinnerton-Dyer 予想（以下、BSD 予想）の一部 |
+| Number field $F$ | $\zeta_F(s)$ at $s=0$ | The unit group $\mathcal O_F^\times$ | Follows from Dirichlet's unit theorem and the class number formula |
+| Abelian variety $A$ over $F$ | $L(A/F,s)$ at $s=1$ | The group of rational points $A(F)$ | Part of the Birch–Swinnerton-Dyer conjecture (below, the BSD conjecture) |
 
-Bloch と Kato は 1990 年に、この 2 つを含む予想を、一般の $\ell$ 進表現 $U$ について述べた。群の階数にあたるのは、**Selmer 群** $H^1_f(F,U)$ の次元である。OpenAI 連作は、論文 XI と XII で、BSD 予想を含む場合（幾何的 Frobenius による重みが $-1$ の場合）にこの予想を証明し、論文 XIII で一般の幾何的な $U$ に広げたと主張する。
+In 1990 Bloch and Kato stated a conjecture for general $\ell$-adic representations $U$ that includes both cases. The role of the rank is played by the dimension of the **Selmer group** $H^1_f(F,U)$. The OpenAI series claims to prove this conjecture in Papers XI and XII in the case that includes the BSD conjecture, where the weight by the geometric Frobenius is $-1$, and to extend it in Paper XIII to all geometric $U$.
 
-これまでに得られていた範囲と比べると、次のようになる（[研究史](/background/rational-points-and-l-functions/)）。
+The scope compares with that of earlier results as follows ([history](/background/rational-points-and-l-functions/)).
 
-| | 対象 | 零点の位数 |
+| | Objects | Order of the zero |
 |---|---|---|
-| 2025 年以前 | $\mathbb Q$ 上の楕円曲線と、総実体上の一部のアーベル多様体 | 1 以下 |
-| 2026 年 12 月の OpenAI の別の原稿の主張 [[BSD26]](/references/#bsd26)、[[StrongBSD26]](/references/#strongbsd26) | 数体上の全てのアーベル多様体 | 制限なし |
-| 論文 XI〜XIII の主張 | 数体上の全ての幾何的な $\ell$ 進表現 | 制限なし |
+| Before 2026 | Elliptic curves over $\mathbb Q$ and some abelian varieties over totally real fields | At most 1 |
+| Claims of separate OpenAI manuscripts of December 2026 [[BSD26]](/references/#bsd26), [[StrongBSD26]](/references/#strongbsd26) | All abelian varieties over number fields | No restriction |
+| Claims of Papers XI–XIII | All geometric $\ell$-adic representations over number fields | No restriction |
 
-このファイルでは、主に XI と XII を扱い、最後に XIII の位数の公式を述べる。記号と、重みの符号の規約は [記号と用語: 表現の拡大、高さ、幾何的起源](/extensions-and-selmer-groups/notation/) による。 $\mathcal C_F$ は [数論的テンソル曲線の性質](/arithmetic-tensor-curve/curve/)、調和 1 形式は [調和形式と L 関数の零点](/arithmetic-tensor-curve/harmonic-forms/) で説明する。
+This page deals mainly with Papers XI and XII, and ends with the formula of Paper XIII for the order. The symbols and the sign convention for weights are those of [Notation and terms: extensions of representations, heights and geometric origin](/extensions-and-selmer-groups/notation/). For $\mathcal C_F$ see [Properties of the arithmetic tensor curve](/arithmetic-tensor-curve/curve/), and for harmonic one-forms see [Harmonic forms and zeros of L-functions](/arithmetic-tensor-curve/harmonic-forms/).
 
-## 例: 有理点が定める表現の拡大
+## Example: the extension of representations defined by a rational point
 
-### 有理点から行列へ
+### From a rational point to a matrix
 
-$E$ を $F$ 上の楕円曲線、 $P\in E(F)$ とする。 $P_0=P$ から始めて、 $\ell P_{m+1}=P_m$ を満たす点 $P_m$ を $\overline F$ 上で順に選ぶ。 $g\in G_F$ は $P$ を動かさないので、 $gP_m$ も $\ell^m$ 倍すると $P$ になり、差 $gP_m-P_m$ は $E$ の $\ell^m$ 等分点になる。差を $m$ についてまとめると、Tate 加群 $V_\ell E$ の元 $c_P(g)$ が得られ、
+Let $E$ be an elliptic curve over $F$ and let $P\in E(F)$. Starting from $P_0=P$, choose points $P_m$ over $\overline F$ successively so that $\ell P_{m+1}=P_m$. An element $g\in G_F$ fixes $P$, so $gP_m$ multiplied by $\ell^m$ is again $P$, and the difference $gP_m-P_m$ is an $\ell^m$-torsion point of $E$. Together, the differences for all $m$ give an element $c_P(g)$ of the Tate module $V_\ell E$, and
 
 $$
 g\mapsto\begin{pmatrix}g|_{V_\ell E}&c_P(g)\\0&1\end{pmatrix}
 $$
 
-は 3 次元の Galois 表現になる。これを $M$ とすると、完全列 $0\to V_\ell E\to M\to\mathbb Q_\ell\to0$ がある。このような $M$ を、自明な表現 $\mathbb Q_\ell$ の $V_\ell E$ による**拡大**といい、その同値類を $P$ の **Kummer 類**という。 $P$ が有限位数のとき、またそのときに限り、拡大は分裂する。つまり、 $M$ は直和 $V_\ell E\oplus\mathbb Q_\ell$ と同型になる。 $P$ についての情報は、右上の成分 $c_P$ に含まれる。
+is a three-dimensional Galois representation. Call it $M$. There is an exact sequence $0\to V_\ell E\to M\to\mathbb Q_\ell\to0$. Such an $M$ is called an **extension** of the trivial representation $\mathbb Q_\ell$ by $V_\ell E$, and its equivalence class is called the **Kummer class** of $P$. The extension splits, meaning that $M$ is isomorphic to the direct sum $V_\ell E\oplus\mathbb Q_\ell$, if and only if $P$ has finite order. The information about $P$ is contained in the upper right entry $c_P$.
 
-### Selmer 群の定義
+### Definition of the Selmer group
 
-自明な表現の $U$ による拡大のうち、全ての有限素点で局所的な条件を満たすものの同値類が、Selmer 群 $H^1_f(F,U)$ をなす。条件は、 $\ell$ の上にない素点では惰性群に制限すると分裂すること、 $\ell$ の上の素点では係数を crystalline 周期環に広げると分裂することである。
+The Selmer group $H^1_f(F,U)$ consists of the equivalence classes of extensions of the trivial representation by $U$ that satisfy a local condition at every finite place. At places not above $\ell$, the extension must split after restriction to the inertia group. At places above $\ell$, it must split after extension of the coefficients to the crystalline period ring.
 
-重みが $-1$ のときは、この条件は、拡大で得られる Galois 表現が再び幾何的であることと同値である [[TensorCurveXI26, 定理 1.1]](/references/#tensorcurvexi26)。 $U=V_\ell A$ の場合、Selmer 群の次元は、有理点からの寄与と、Tate–Shafarevich 群からの寄与の和になる。
+In weight $-1$, this condition holds if and only if the Galois representation given by the extension is again geometric [[TensorCurveXI26, Theorem 1.1]](/references/#tensorcurvexi26). For $U=V_\ell A$, the dimension of the Selmer group is the sum of a contribution from the rational points and one from the Tate–Shafarevich group.
 
 $$
 \dim H^1_f(F,V_\ell A)=\mathrm{rank}A(F)+\dim V_\ell\mathrm{III}(A/F)
 $$
 
-第 2 項は、Tate–Shafarevich 群 $\mathrm{III}(A/F)$ が有限なら 0 になる。
+The second term is 0 if the Tate–Shafarevich group $\mathrm{III}(A/F)$ is finite.
 
-## 主定理
+## Main theorem
 
-$U$ を、重みが $-1$ の幾何的な $\ell$ 進表現とし、 $R=R_F(U)$ とする。半単純な $U$ について、次の 3 つの数が等しい [[TensorCurveXII26, 定理 1.1]](/references/#tensorcurvexii26)。
+Let $U$ be a geometric $\ell$-adic representation of weight $-1$, and put $R=R_F(U)$. For semisimple $U$ the following three numbers are equal [[TensorCurveXII26, Theorem 1.1]](/references/#tensorcurvexii26).
 
 $$
 \dim H^1_F(R)_0=\mathrm{ord}_{s=0}L(U,s)=\dim H^1_f(F,U)
 $$
 
-| 等式・不等式 | 内容 | 論文 |
+| Equality or inequality | Content | Paper |
 |---|---|---|
-| 左の等式 | 零点の位数は、流れで動かない調和 1 形式の空間の次元に等しい（[調和形式のノートの式 (2)](/arithmetic-tensor-curve/harmonic-forms/#l-関数の零点)）。 $R$ を、ユニタリ表現と、 $x\in\mathbb R$ が $e^{x/2}$ 倍で作用する指標の積に分けると、 $s=0$ は、ユニタリ表現の $L$ 関数の実部 $1/2$ の点に移る。この点では、無限素点の $\Gamma$ 因子は零点も極ももたないので、有限素点だけの積 $L(U,s)$ で位数を考えてよい | IV |
-| 右の等式の $\ge$ | Selmer 群の次元は、零点の位数以下である。 $U$ が半単純でなくても成り立つ | XI |
-| 右の等式の $\le$ | 零点の位数は、Selmer 群の次元以下である | XII |
+| The left equality | The order of the zero equals the dimension of the space of stationary harmonic one-forms, those fixed by the flow ([equation (2) in Harmonic forms and zeros of L-functions](/arithmetic-tensor-curve/harmonic-forms/#l-関数の零点)). Write $R$ as the product of a unitary representation and the character by which $x\in\mathbb R$ acts as multiplication by $e^{x/2}$. Then $s=0$ moves to the point of real part $1/2$ for the $L$-function of the unitary representation. At this point the $\Gamma$-factors at the archimedean places have neither zeros nor poles, so the order can be computed from $L(U,s)$, the product over finite places only | IV |
+| $\ge$ in the right equality | The dimension of the Selmer group is at most the order of the zero. This holds even if $U$ is not semisimple | XI |
+| $\le$ in the right equality | The order of the zero is at most the dimension of the Selmer group | XII |
 
-$U=V_\ell A$ のとき、 $L(U,s)=L(A/F,s+1)$ である。Tate–Shafarevich 群の有限性（OpenAI の 12 月の別の原稿の主張）と合わせると、BSD 予想のうち、階数の等式が得られる。
+For $U=V_\ell A$ we have $L(U,s)=L(A/F,s+1)$. Combined with the finiteness of the Tate–Shafarevich group, which a separate OpenAI manuscript of December claims, the theorem gives the rank equality in the BSD conjecture.
 
-XI の不等式だけからも、 $L(A/F,1)\ne0$ なら $A(F)$ が有限になることが従う。楕円曲線 $E/\mathbb Q$ では、Kolyvagin が 1980 年代末に、Heegner 点を使って同じ結論を示した（当時は modular な $E$ に限った）。Heegner 点の方法で階数が決まるのは、零点の位数が 1 以下の場合である。XI と XII は、位数に制限を付けない。
+The inequality of Paper XI alone implies that $A(F)$ is finite if $L(A/F,1)\ne0$. For elliptic curves $E/\mathbb Q$, Kolyvagin reached the same conclusion in the late 1980s using Heegner points, at that time only for modular $E$. The method of Heegner points determines the rank when the order of the zero is at most 1. Papers XI and XII place no restriction on the order.
 
-## 関数体の場合と数体での困難
+## Function fields, and the difficulty over number fields
 
-$C$ を有限体 $\mathbb F_q$ 上の曲線とし、 $F$ が $C$ の関数体の場合を考える。 $V_\ell A$ が定める $C$ 上の層のコホモロジー $H^1$ には、Frobenius が作用する。有理点の Kummer 類は、Frobenius で動かない元を与える。零点の位数は、同じ $H^1$ での固有値 1 の重複度である。したがって、 $A$ が定数部分をもたなければ、階数が零点の位数以下になることは、1 つの空間の中で示せる。
+Let $C$ be a curve over a finite field $\mathbb F_q$, and suppose that $F$ is the function field of $C$. Frobenius acts on the cohomology $H^1$ of the sheaf on $C$ defined by $V_\ell A$. The Kummer class of a rational point gives an element fixed by Frobenius, and the order of the zero is the multiplicity of the eigenvalue 1 on the same $H^1$. If $A$ has no constant part, the inequality between the rank and the order of the zero can therefore be proved within a single space: the rank is at most the order.
 
-数体では、比べる 2 つの空間は、別々の方法で構成されている。
+Over a number field, the two spaces to be compared are constructed by different methods.
 
-| | 流れで動かない調和形式 $H^1_F(R)_0$ | Selmer 群 $H^1_f(F,U)$ |
+| | Stationary harmonic forms $H^1_F(R)_0$ | Selmer group $H^1_f(F,U)$ |
 |---|---|---|
-| 係数 | 複素数 | $\ell$ 進数 |
-| 構成方法 | [楕円曲線のベクトル束からの関手の高さ](/arithmetic-tensor-curve/harmonic-forms/#高さから作る内積) | Galois 表現の拡大 |
+| Coefficients | Complex numbers | $\ell$-adic numbers |
+| Construction | [Heights of functors from vector bundles on an elliptic curve](/arithmetic-tensor-curve/harmonic-forms/#高さから作る内積) | Extensions of Galois representations |
 
-$U$ と $R_F(U)$ の対応は、Frobenius の跡を比べて作られた。拡大の行列は上三角なので、その跡は、右上の成分によらず、分裂する拡大と同じ値になる。このため、跡を比べる方法では、Kummer 類を見分けられない。XI と XII は、跡の代わりに、次の対象を使う。
+The correspondence between $U$ and $R_F(U)$ was constructed by comparing traces of Frobenius. The matrices of an extension are block upper triangular, so their traces do not depend on the upper right entry and equal those of the split extension. Comparing traces therefore cannot detect Kummer classes. Instead of traces, Papers XI and XII use the following objects.
 
-| 論文 | 比較の対象 |
+| Paper | What is compared |
 |---|---|
-| XI | Frobenius の固定点の位置 |
-| XII | 切断についての連立方程式。解の空間の階数を、 $\ell$ と無限素点の両方で計算できる |
+| XI | Positions of the fixed points of Frobenius |
+| XII | Systems of linear equations for sections. The rank of the solution space can be computed both at $\ell$ and at the archimedean places |
 
-## 論文 XI: 零点の位数による上からの評価
+## Paper XI: an upper bound by the order of the zero
 
-### 固定点の位置
+### Positions of fixed points
 
-拡大の行列は、平行移動を含む変換 $x\mapsto U(g)x+c(g)$ を表す。1 次元の例で、次の 2 つの変換を考える。
+The matrix of an extension represents the map $x\mapsto U(g)x+c(g)$, which includes a translation. As a one-dimensional example, consider the two maps
 
 $$
 \begin{pmatrix}2&0\\0&1\end{pmatrix}:\ x\mapsto2x,\qquad
 \begin{pmatrix}2&1\\0&1\end{pmatrix}:\ x\mapsto2x+1
 $$
 
-どちらの行列も跡は 3 だが、固定点は、前者では 0、後者では $-1$ である。固定点が異なるので、2 つの行列を同時に対角化することはできない。
+Both matrices have trace 3, but the first map has fixed point 0 and the second has fixed point $-1$. Since the fixed points differ, the two matrices cannot be diagonalized simultaneously.
 
-一般の $U$ でも、 $\ell$ の上になく、拡大が不分岐である素点の Frobenius $\phi$ について、重みが $-1$ なので $1-U(\phi)$ は可逆で、固定点
+For general $U$, let $\phi$ be the Frobenius at a place that is not above $\ell$ and at which the extension is unramified. Since the weight is $-1$, the operator $1-U(\phi)$ is invertible, and there is a unique fixed point
 
 $$
 v(\phi)=(1-U(\phi))^{-1}c(\phi)
 $$
 
-が 1 つに決まる。拡大が分裂するのは、全ての元に共通の固定点があるときである。したがって、分裂しない拡大では、全ての素点で固定点が一致することはなく、固定点の差が拡大の情報をもつ。
+The extension splits when all elements have a common fixed point. In a nonsplit extension, then, the fixed points at the various places do not all coincide, and their differences carry information about the extension.
 
-### 2 つの点での固定点の比較
+### Comparing fixed points at two points
 
-Frobenius $\phi$ は、 $F$ の素点の上にある $\overline F$ の素点を 1 つ選ぶごとに決まる。選び方を $g\in G_F$ で変えると、 $\phi$ は $g\phi g^{-1}$ に、固定点は
+A Frobenius $\phi$ is determined by choosing a place of $\overline F$ above the given place of $F$. Changing the choice by $g\in G_F$ replaces $\phi$ by $g\phi g^{-1}$ and the fixed point by
 
 $$
 v(g\phi g^{-1})=U(g)v(\phi)+c(g)
 $$
 
-に変わる。右辺の $c(g)$ が、拡大による平行移動である。拡大が分裂しなければ、どのように原点を選んでも $c(g)$ の全ては消えない。
+The term $c(g)$ on the right is the translation coming from the extension. If the extension does not split, no choice of origin makes all the $c(g)$ vanish.
 
-XI は、 $\mathcal C_F\times\mathcal C_F$ を使って、2 つの点での固定点を同時に扱う。2 つの点の相対的な位置が定める $g$ について、平行移動 $c(g)$ は、2 つの固定点の差にちょうど吸収され、比較の式には $U(g)$ だけが残る [[TensorCurveXI26, §1.4]](/references/#tensorcurvexi26)。これにより、拡大についての問題の一部が、 $U$ だけから決まる調和形式の計算に移る。
+Paper XI uses $\mathcal C_F\times\mathcal C_F$ to treat the fixed points at two points simultaneously. For the element $g$ determined by the relative position of the two points, the translation $c(g)$ is absorbed exactly into the difference of the two fixed points, and only $U(g)$ remains in the formula for the comparison [[TensorCurveXI26, §1.4]](/references/#tensorcurvexi26). In this way, part of the problem about extensions becomes a computation with harmonic forms that are determined by $U$ alone.
 
-独立な拡大類が $k$ 個あるとき、固定点の差から復元できる独立な成分は $k\cdot\dim U$ 個ある。一方、平行移動を打ち消した式から、その個数は $m\cdot\dim U$ 以下になる。 $m$ は、流れで動かない調和形式の空間の次元、つまり零点の位数である。したがって $k\le m$ となる [[TensorCurveXI26, §1.5]](/references/#tensorcurvexi26)。
+If there are $k$ independent extension classes, then $k\cdot\dim U$ independent components can be recovered from the differences of fixed points. On the other hand, the formula in which the translation has canceled shows that their number is at most $m\cdot\dim U$. Here $m$ is the dimension of the space of stationary harmonic forms, that is, the order of the zero. Hence $k\le m$ [[TensorCurveXI26, §1.5]](/references/#tensorcurvexi26).
 
-## 論文 XII: 零点から拡大類へ
+## Paper XII: from zeros to extension classes
 
-零点の位数を $m$ とすると、流れで動かない調和形式が $m$ 個ある。XII は、ここから $m$ 個以上の独立な拡大類があることを示す。
+If the order of the zero is $m$, there are $m$ independent stationary harmonic forms. From these, Paper XII shows that there are at least $m$ independent extension classes.
 
-**困難**: 複素数を係数とする調和形式から、 $\ell$ 進表現の拡大を直接作ることはできない。
+**Difficulty**: Extensions of $\ell$-adic representations cannot be constructed directly from harmonic forms, which have complex coefficients.
 
-**証明の方法**: $F=\mathbb Q$ で $U$ が絶対既約な場合に帰着する。 $\mathcal C_{\mathbb Q}$ の切断を未知数とし、素点の近くでの展開の係数が満たすべき条件を、整数係数の連立方程式として書く。同じ方程式を、素数 $\ell$ と無限素点の両方で解く [[TensorCurveXII26, §1.3–1.4]](/references/#tensorcurvexii26)。
+**Method of proof**: The proof reduces to the case where $F=\mathbb Q$ and $U$ is absolutely irreducible. Taking sections on $\mathcal C_{\mathbb Q}$ as unknowns, it writes the conditions on their expansion coefficients near places as a system of linear equations with integer coefficients. The same equations are solved both at the prime $\ell$ and at the archimedean place [[TensorCurveXII26, §1.3–1.4]](/references/#tensorcurvexii26).
 
-- **素数 $\ell$**: 解は $U$ による拡大を定める。分裂する拡大から生じる解を除くと、独立な解の個数は、 $\dim U\cdot\dim H^1_f(\mathbb Q,U)$ 以下である。
-- **無限素点**: $m$ 個の調和形式から、分裂する拡大によるものを除いて、 $m\cdot\dim U$ 個以上の独立な解が得られる。
+- **The prime $\ell$**: A solution determines an extension by $U$. Apart from the solutions that come from the split extension, there are at most $\dim U\cdot\dim H^1_f(\mathbb Q,U)$ independent solutions.
+- **The archimedean place**: Apart from those due to the split extension, the $m$ harmonic forms give at least $m\cdot\dim U$ independent solutions.
 
-XII は、方程式の係数の行列の階数が、 $\ell$ と無限素点で等しいことを示す。したがって、独立な解の個数も等しく、 $m\le\dim H^1_f(\mathbb Q,U)$ となる。
+Paper XII shows that the coefficient matrix of the equations has the same rank at $\ell$ and at the archimedean place. The numbers of independent solutions are therefore also equal, and $m\le\dim H^1_f(\mathbb Q,U)$.
 
-XII が比べるのは次元だけで、個々の調和形式に対応する拡大類は決まらない。有理点 $P$ ごとに調和形式 $u_P$ を決めるのは、論文 XIV である（[有理点と調和形式](/arithmetic-tensor-curve/harmonic-forms/#有理点と調和形式)）。
+Paper XII compares only dimensions and does not determine which extension class corresponds to a given harmonic form. Paper XIV assigns a harmonic form $u_P$ to each rational point $P$ ([Rational points and harmonic forms](/arithmetic-tensor-curve/harmonic-forms/#有理点と調和形式)).
 
-## 一般の重みの場合
+## General weights
 
-論文 XIII は、重みが混ざっていてもよい、一般の幾何的な $U$ について、次の等式を主張する [[TensorCurveXIII26, 定理 1.1]](/references/#tensorcurvexiii26)。
+For a general geometric $U$, possibly of mixed weight, Paper XIII claims the following equality [[TensorCurveXIII26, Theorem 1.1]](/references/#tensorcurvexiii26).
 
 $$
 \mathrm{ord}_{s=0}L(U^!,s)=\dim H^1_f(F,U)-\dim U^{G_F}
 $$
 
-$U^!=U^\vee(1)$ である。重みが $-1$ のときは、関数等式により $L(U^!,s)$ と $L(U,s)$ の $s=0$ での位数は等しく、 $U^{G_F}=0$ なので、[主定理](#主定理)の右の等式と一致する。冒頭の $\zeta_F$ の例も、この等式の特別な場合になる。
+Here $U^!=U^\vee(1)$. In weight $-1$, the functional equation shows that $L(U^!,s)$ and $L(U,s)$ have the same order at $s=0$, and $U^{G_F}=0$, so the formula agrees with the right equality of the [main theorem](#主定理). The example of $\zeta_F$ at the beginning of this page is also a special case.
 
-| $U$ | $L(U^!,s)$ | $s=0$ での位数 | $\dim H^1_f(F,U)$ | $\dim U^{G_F}$ |
+| $U$ | $L(U^!,s)$ | Order at $s=0$ | $\dim H^1_f(F,U)$ | $\dim U^{G_F}$ |
 |---|---|---|---|---|
-| $\mathbb Q_\ell(1)$ | $\zeta_F(s)$ | 単数群の階数 | 単数群の階数 | 0 |
-| $\mathbb Q_\ell$ | $\zeta_F(s+1)$ | $-1$ （1 位の極） | 0 | 1 |
-| $V_\ell A$ | $L(A^\vee/F,s+1)$ | $L(A/F,s)$ の $s=1$ での位数 | Selmer 群の次元 | 0 |
+| $\mathbb Q_\ell(1)$ | $\zeta_F(s)$ | Rank of the unit group | Rank of the unit group | 0 |
+| $\mathbb Q_\ell$ | $\zeta_F(s+1)$ | $-1$ (a simple pole) | 0 | 1 |
+| $V_\ell A$ | $L(A^\vee/F,s+1)$ | Order of $L(A/F,s)$ at $s=1$ | Dimension of the Selmer group | 0 |
 
-論文 XIII は、次元だけでなく、拡大そのものも $\mathcal C_F$ 上の対象に対応させる（[Higgs 束と表現の拡大](/extensions-and-selmer-groups/higgs-bundles/)）。
-
-
+Paper XIII matches not only dimensions but also the extensions themselves with objects on $\mathcal C_F$ ([Higgs bundles and extensions of representations](/extensions-and-selmer-groups/higgs-bundles/)).

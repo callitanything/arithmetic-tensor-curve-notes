@@ -1,139 +1,137 @@
 ---
-title: "完備コホモロジーと eigenvariety"
+title: "Completed cohomology and eigenvarieties"
 ---
 
-モジュラー形式の重みを $p$ 進的に動かすと、Hecke 固有値も連続に動き、族になることがある。このような族の全体を表す空間を **eigenvariety** という。論文 XXVII は、 $\mathrm{GL}_n$ の eigenvariety について、絶対既約な $p$ 進 Galois 表現 $r$ を 1 つ固定し、 $r$ に対応する点がどれだけあるか、各点の近くで空間が何次元かを調べる。
+When the weight of a modular form varies $p$-adically, its Hecke eigenvalues may vary continuously with it and form a family. The space that parametrizes all such families is called an **eigenvariety**. For the eigenvarieties of $\mathrm{GL}_n$, Paper XXVII fixes an absolutely irreducible $p$-adic Galois representation $r$ and studies how many points correspond to $r$ and what dimension the space has near each of them.
 
-出発点は、重みを選ぶ前の対象である**完備コホモロジー**である。XXVII は、その $r$ の部分を、[p 進係数の局所対応](/integral-and-p-adic/local-correspondence/) で決める。使う比較の公式は、[局所対称空間の整係数コホモロジー](/integral-and-p-adic/locally-symmetric-spaces/#複体の比較) で説明した論文 XXVI のものである。
+The starting point is **completed cohomology**, an object that exists before any weight is chosen. Paper XXVII determines its $r$-part by means of the [local correspondence with p-adic coefficients](/integral-and-p-adic/local-correspondence/). The comparison formula it uses is that of Paper XXVI, explained in [Integral cohomology of locally symmetric spaces](/integral-and-p-adic/locally-symmetric-spaces/#複体の比較).
 
-## 以前の結果との比較
+## Comparison with earlier results
 
-| 主題 | 以前の結果 | 論文 XXVII の主張 |
+| Topic | Earlier results | Claim of Paper XXVII |
 |---|---|---|
-| 完備コホモロジーの固有空間 | $\mathrm{GL}_2/\mathbb Q$ で、Emerton が局所的な表現の積になると予想し、剰余表現についての仮定の下で示した | 任意の数体と $n\ge2$ で、最初の次数の固有空間を決める |
-| 固有値が現れる条件 | $\mathrm{GL}_2/\mathbb Q$ の eigenvariety（eigencurve）は Coleman と Mazur [[ColemanMazur98]](/references/#colemanmazur98) が最初に構成した。一般の $n$ での条件は Hansen [[Hansen17]](/references/#hansen17) が予想した | 絶対既約な $r$ について、必要十分条件を与える |
-| eigenvariety の次元 | 下からの評価は Newton が示した。次元の公式は、Urban の予想の特別な場合として Hansen [[Hansen17, 予想 1.1.4]](/references/#hansen17) が述べ、コホモロジーの次数の幅が 1 以下の場合に、条件を満たす古典点を通る成分について示した | 絶対既約で、奇で幾何的な $r$ の点で、次元の公式を示す |
+| Eigenspaces in completed cohomology | For $\mathrm{GL}_2/\mathbb Q$, Emerton conjectured that they are products of local representations and proved this under hypotheses on the residual representation | For any number field and $n\ge2$, determines the eigenspace in the first degree |
+| Condition for eigenvalues to occur | The eigenvariety for $\mathrm{GL}_2/\mathbb Q$ (the eigencurve) was first constructed by Coleman and Mazur [[ColemanMazur98]](/references/#colemanmazur98). Hansen [[Hansen17]](/references/#hansen17) conjectured the condition for general $n$ | For absolutely irreducible $r$, gives a necessary and sufficient condition |
+| Dimension of eigenvarieties | Newton proved a lower bound. Hansen [[Hansen17, Conjecture 1.1.4]](/references/#hansen17) stated a dimension formula as a special case of a conjecture of Urban, and proved it for components through classical points satisfying certain conditions when the range of cohomological degrees has length at most 1 | Proves the dimension formula at points whose $r$ is absolutely irreducible, odd and geometric |
 
-## 例: Ramanujan の Δ
+## Example: Ramanujan's Δ
 
-Ramanujan のカスプ形式 $\Delta$ は、重み 12、レベル 1 で、素数 2 での Hecke 多項式は
+Ramanujan's cusp form $\Delta$ has weight 12 and level 1. Its Hecke polynomial at the prime 2 is
 
 $$
 X^2+24X+2^{11}
 $$
 
-である。2 つの根 $A$、 $B$ の 2 進付値は 3 と 8 になる。和が $-24$ で、その付値は 3、積の付値は 11 だからである。
+The two roots $A$, $B$ have 2-adic valuations 3 and 8, because their sum $-24$ has valuation 3 and their product has valuation 11.
 
-レベルを $\Gamma_0(2)$ に上げると、 $\Delta(z)$ と $\Delta(2z)$ が、2 以外の素数で同じ固有値をもつ。素数 2 の作用素 $U_2$ の固有ベクトルは、次の 2 つになる。
+At level $\Gamma_0(2)$ the forms $\Delta(z)$ and $\Delta(2z)$ have the same eigenvalues at all primes other than 2. The eigenvectors of the operator $U_2$ at the prime 2 are the following two.
 
-| 固有形式 | $U_2$ の固有値 | 傾き（固有値の付値） |
+| Eigenform | Eigenvalue of $U_2$ | Slope (valuation of the eigenvalue) |
 |---|---|---|
 | $\Delta(z)-B\Delta(2z)$ | $A$ | 3 |
 | $\Delta(z)-A\Delta(2z)$ | $B$ | 8 |
 
-1 つの $\Delta$ が、eigenvariety の 2 つの点を与える。重みを動かすと、2 つの点は異なる族に属しうる。
+The single form $\Delta$ gives two points on the eigenvariety. As the weight varies, the two points can belong to different families.
 
-この選択は、 $\Delta$ に付随する 2 進 Galois 表現 $r_\Delta$ の、素数 2 での制限に現れる。この制限は crystalline で、 $p$ 進 Hodge 理論により、2 次元のベクトル空間 $D_{\mathrm{cris}}(r_\Delta)$ が対応する。この空間には Frobenius が作用し、固有値 $A$、 $B$ の固有直線が 2 本ある。どちらの固有直線も、 $r_\Delta$ の部分表現からは来ない。しかし、Galois 表現を Robba 環上の $(\varphi,\Gamma)$ 加群（[局所解析的表現](/integral-and-p-adic/local-correspondence/#局所解析的表現)）に直すと、どちらの直線からも、部分加群による 2 段のフィルトレーションが得られる。このように、各段の商が階数 1 の $(\varphi,\Gamma)$ 加群になるフィルトレーションを **triangulation** という [[TensorCurveXXVII26, §1.1]](/references/#tensorcurvexxvii26)。
+The choice between them is visible in the restriction at the prime 2 of the 2-adic Galois representation $r_\Delta$ attached to $\Delta$. This restriction is crystalline, and $p$-adic Hodge theory associates with it a two-dimensional vector space $D_{\mathrm{cris}}(r_\Delta)$. Frobenius acts on this space with two eigenlines, for the eigenvalues $A$ and $B$. Neither eigenline comes from a subrepresentation of $r_\Delta$. But when the Galois representation is converted into a $(\varphi,\Gamma)$-module over the Robba ring ([Locally analytic representations](/integral-and-p-adic/local-correspondence/#局所解析的表現)), each of the two lines gives a two-step filtration by submodules. A filtration whose successive quotients are $(\varphi,\Gamma)$-modules of rank 1 is called a **triangulation** [[TensorCurveXXVII26, §1.1]](/references/#tensorcurvexxvii26).
 
-| 保型形式の側 | Galois 表現の側 |
+| Automorphic side | Galois side |
 |---|---|
-| $U_2$ の固有値 $A$、 $B$ の選択 | triangulation の選択 |
-| 重みと $U_2$ の固有値 | 各段の商が定める、 $\mathbb Q_2^\times$ の指標の順序付きの列 |
+| The choice of the eigenvalue $A$ or $B$ of $U_2$ | The choice of a triangulation |
+| The weight and the eigenvalue of $U_2$ | The ordered list of characters of $\mathbb Q_2^\times$ given by the successive quotients |
 
-## 完備コホモロジー
+## Completed cohomology
 
-### 定義
+### Definition
 
-$p$ の外のレベル（tame レベル）を固定し、 $p$ でのレベルを小さくしていく。 $\mathcal O/\varpi^s$ 係数のコホモロジーの、 $p$ でのレベルについての順極限をとり、次に $s$ についての逆極限をとって、最後に $p$ を可逆にしたものを完備コホモロジーという。 $p$ でのレベルを固定しないので、 $\prod_{v\mid p}\mathrm{GL}_n(F_v)$ が連続に作用する $p$ 進 Banach 空間になる。この構成では、保型形式の重みを選ばない。
+Fix the level away from $p$ (the tame level) and let the level at $p$ shrink. Take the direct limit over the level at $p$ of the cohomology with coefficients in $\mathcal O/\varpi^s$, then the inverse limit over $s$, and finally invert $p$. The result is called completed cohomology. Since the level at $p$ is not fixed, it is a $p$-adic Banach space with a continuous action of $\prod_{v\mid p}\mathrm{GL}_n(F_v)$. The construction does not choose a weight of automorphic forms.
 
-### 固有空間
+### Eigenspaces
 
-$r$ を、有限個の素点の外で不分岐な、 $n$ 次元の絶対既約な $p$ 進 Galois 表現とする。各実素点での複素共役の固有値 $\pm1$ の重複度の差が 1 以下のとき、 $r$ は**奇**であるという。 $F$ の実素点と複素素点の個数を $r_1$、 $r_2$ とし、
+Let $r$ be an absolutely irreducible $p$-adic Galois representation of dimension $n$, unramified outside finitely many places. We call $r$ **odd** if at each real place the multiplicities of the eigenvalues $\pm1$ of complex conjugation differ by at most 1. Let $r_1$ and $r_2$ be the numbers of real and complex places of $F$, and put
 
 $$
 a_n=r_1\left\lfloor\frac{n^2}4\right\rfloor+r_2\binom n2
 $$
 
-とおく。[局所対称空間のコホモロジー](/integral-and-p-adic/locally-symmetric-spaces/#局所対称空間と次数) で、カスプ保型表現が現れる最初の次数である。
+This is the first degree in which cuspidal automorphic representations occur in the [cohomology of locally symmetric spaces](/integral-and-p-adic/locally-symmetric-spaces/#局所対称空間と次数).
 
-$r$ が奇で、コホモロジーの係数の無限素点での符号が $r$ と合うとき、次数 $a_n$ の $r$ の固有空間は、
+If $r$ is odd and the signs of the coefficients at the archimedean places match $r$, the eigenspace of $r$ in degree $a_n$ is
 
 $$
 L(r)\otimes\widehat{\bigotimes_{v\mid p}}\Pi_v(r_v)
 $$
 
-になる [[TensorCurveXXVII26, 定理 2.2]](/references/#tensorcurvexxvii26)。 $\Pi_v(r_v)$ は、 $r$ の $v$ での制限 $r_v$ に局所対応で対応する Banach 表現（[パケット](/integral-and-p-adic/local-correspondence/#整係数のパケット) の $p$ を可逆にしたもの）で、 $L(r)$ は、tame レベルと、 $p$ の外の素点での $r$ の制限から決まる有限次元の空間である。 $L(r)=0$ の場合、 $r$ が奇でない場合、または符号が合わない場合は、 $r$ はどの次数にも現れない。
+[[TensorCurveXXVII26, Theorem 2.2]](/references/#tensorcurvexxvii26). Here $\Pi_v(r_v)$ is the Banach representation attached by the local correspondence to the restriction $r_v$ of $r$ at $v$, that is, the [packet](/integral-and-p-adic/local-correspondence/#整係数のパケット) with $p$ inverted. The finite-dimensional space $L(r)$ is determined by the tame level and the restrictions of $r$ at places away from $p$. If $L(r)=0$, if $r$ is not odd, or if the signs do not match, then $r$ does not occur in any degree.
 
-tame レベルを $r$ の導手に合わせると、 $L(r)$ は 1 次元になる [[TensorCurveXXVII26, 命題 2.4]](/references/#tensorcurvexxvii26)。 $\mathrm{GL}_2/\mathbb Q$ の新形式が、導手のレベルで、定数倍を除いて 1 つに決まることに対応する。
+When the tame level is matched to the conductor of $r$, the space $L(r)$ is one-dimensional [[TensorCurveXXVII26, Proposition 2.4]](/references/#tensorcurvexxvii26). This corresponds to the fact that a newform for $\mathrm{GL}_2/\mathbb Q$ is unique up to scalars at the level given by its conductor.
 
-$r$ が幾何的、つまり $p$ の上の全ての素点で de Rham なら、固有空間は次数 $a_n$ だけに現れる。このとき、 $r$ の変形空間が滑らかになるためである [[TensorCurveXXVII26, 命題 5.2]](/references/#tensorcurvexxvii26)。
+If $r$ is geometric, that is, de Rham at all places above $p$, the eigenspace occurs only in degree $a_n$. The reason is that the deformation space of $r$ is then smooth [[TensorCurveXXVII26, Proposition 5.2]](/references/#tensorcurvexxvii26).
 
-## 固有値が現れる条件
+## Condition for eigenvalues to occur
 
-$p$ の上の各素点 $v$ で、対角行列の Hecke 作用素の固有値と重みを指定する。これは、 $F_v^\times$ の指標の順序付きの列を与えることと同じである。例えば $\Delta$ の 2 つの固有形式は、 $A$ と $B$ の順序が逆の、2 つの列を与える。
+At each place $v$ above $p$, specify the eigenvalues of the Hecke operators of diagonal matrices together with the weight. This amounts to giving an ordered list of characters of $F_v^\times$. For example, the two eigenforms obtained from $\Delta$ give two lists in which $A$ and $B$ appear in opposite orders.
 
-対角行列の作用素の固有値が 0 でない部分を、有限傾斜のコホモロジーという。有限傾斜のコホモロジーに、 $r$ と指標の列が同時に現れる条件は、次の 3 つである [[TensorCurveXXVII26, 定理 15.2]](/references/#tensorcurvexxvii26)。
+The part of cohomology on which the operators of diagonal matrices have nonzero eigenvalues is called finite-slope cohomology. The representation $r$ and a list of characters occur together in finite-slope cohomology if and only if the following three conditions hold [[TensorCurveXXVII26, Theorem 15.2]](/references/#tensorcurvexxvii26).
 
-1. $r$ が奇で、無限素点の符号が合う。
-2. $L(r)\ne0$ である。
-3. $p$ の上の各素点で、指標の列が、 $r_v$ の triangulation から得られる列に、次の操作を有限回（0 回でもよい）行って得られる。操作では、 $F_v$ の 1 つの埋め込みを選ぶ。列の中の後の指標の重みが、前の指標の重みより正の整数だけ大きいとき、2 つの指標の重みを入れ替える。
+1. $r$ is odd and the signs at the archimedean places match.
+2. $L(r)\ne0$.
+3. At each place above $p$, the list of characters is obtained from the list given by a triangulation of $r_v$ by applying the following operation finitely many times, possibly zero. Choose an embedding of $F_v$. If the weight of a later character in the list exceeds the weight of an earlier one by a positive integer, exchange the weights of the two characters.
 
-$\Delta$ の 2 つの列は、どちらも triangulation から直接得られる。
+Both lists for $\Delta$ come directly from triangulations.
 
-条件が成り立つとき、 $r$ と指標の列は、
+When the conditions hold, put
 
 $$
 l_0=r_1\left\lceil\frac n2\right\rceil+r_2n-1
 $$
 
-として、次数 $a_n$ から $a_n+l_0$ までの全ての次数に現れる。完備コホモロジーの場合と違って次数が広がるのは、指標の列を指定する条件が加わるからである。
+Then $r$ and the list of characters occur in every degree from $a_n$ to $a_n+l_0$. In contrast to completed cohomology, several degrees appear here, because specifying the list of characters adds further conditions.
 
-## eigenvariety の次元
+## Dimension of eigenvarieties
 
-### 公式
+### The formula
 
-重みの空間は、 $p$ の上の素点での対角行列のうち、成分が単数のものの指標を動かす空間で、次元は $[F:\mathbb Q]n$ である。重みを自由に動かしても、 $r$ を含む族が、その全ての方向に延びるとは限らない。XXVII は、 $r$ が絶対既約で、奇で幾何的なら、 $r$ の点を通る eigenvariety の全ての枝の次元が
+The weight space parametrizes the characters of the diagonal matrices with unit entries at the places above $p$, and its dimension is $[F:\mathbb Q]n$. Although the weight can move freely, a family containing $r$ need not extend in all of these directions. Paper XXVII claims that if $r$ is absolutely irreducible, odd and geometric, then every branch of the eigenvariety through a point of $r$ has dimension
 
 $$
 [F:\mathbb Q]n-l_0=1+r_1\left\lfloor\frac n2\right\rfloor+r_2n
 $$
 
-であると主張する [[TensorCurveXXVII26, 定理 16.1]](/references/#tensorcurvexxvii26)。重みの空間の次元から、 $r$ が現れる次数の幅 $l_0$ を引いた数になる。
+[[TensorCurveXXVII26, Theorem 16.1]](/references/#tensorcurvexxvii26). This is the dimension of the weight space minus the length $l_0$ of the range of degrees in which $r$ occurs.
 
-| $F$ | $n$ | 現れる次数 | 重みの空間の次元 | eigenvariety の次元 |
+| $F$ | $n$ | Degrees of occurrence | Dimension of the weight space | Dimension of the eigenvariety |
 |---|---|---|---|---|
 | $\mathbb Q$ | 2 | 1 | 2 | 2 |
-| 虚 2 次体 | 2 | 1、2 | 4 | 3 |
-| $\mathbb Q$ | 3 | 2、3 | 3 | 2 |
+| Imaginary quadratic field | 2 | 1, 2 | 4 | 3 |
+| $\mathbb Q$ | 3 | 2, 3 | 3 | 2 |
 
-$\mathrm{GL}_2/\mathbb Q$ の次元 2 は、2 つの重みを独立に動かした場合の数である。行列式による捻りを除くと、通常の eigencurve の次元 1 になる。虚 2 次体では、重みの 4 次元の空間の中で、族は 3 次元の範囲にしか延びない。
+The dimension 2 for $\mathrm{GL}_2/\mathbb Q$ counts two weights that vary independently. Removing twists by the determinant gives the dimension 1 of the usual eigencurve. Over an imaginary quadratic field, families extend only over a three-dimensional part of the four-dimensional weight space.
 
-Hansen の予想は、中心にある単数の作用について条件を課した、より小さい重みの空間で述べられている。XXVII は、この違いを補正して、カスプ保型表現に対応する点で、Hansen の次元の公式を示す [[TensorCurveXXVII26, 定理 21.4]](/references/#tensorcurvexxvii26)。
+Hansen's conjecture is stated on a smaller weight space, with a condition on the action of units in the center. Paper XXVII corrects for this difference and proves Hansen's dimension formula at points corresponding to cuspidal automorphic representations [[TensorCurveXXVII26, Theorem 21.4]](/references/#tensorcurvexxvii26).
 
-### 証明の考え方
+### Idea of the proof
 
-$r$ の点の近くで、eigenvariety は、 $r$ の大域的な変形と指標の列の組のうち、[固有値が現れる条件](#固有値が現れる条件)の 2 と 3 にあたる条件を満たすものの空間と一致する [[TensorCurveXXVII26, 定理 15.3]](/references/#tensorcurvexxvii26)。したがって、次元の問題は、Galois 表現の変形の問題になる。下からの評価は、変形の空間を定める方程式の個数から得られる。上からの評価には、大域的な変形を $p$ での変形に制限する写像の係数が、ある[周期](/periods/periods-of-the-curve/)の体上で代数的に独立であるという、論文 XXIX の定理を使う。 $r$ が奇なら、2 つの評価は一致する。
+Consider pairs consisting of a global deformation of $r$ and a list of characters that satisfy the analogues of conditions 2 and 3 in [Condition for eigenvalues to occur](#固有値が現れる条件). Near a point of $r$, the eigenvariety coincides with the space of such pairs [[TensorCurveXXVII26, Theorem 15.3]](/references/#tensorcurvexxvii26). The question of dimension therefore becomes one about deformations of Galois representations. The lower bound comes from the number of equations defining the deformation space. The upper bound uses a theorem of Paper XXIX: the coefficients of the map that restricts global deformations to deformations at $p$ are algebraically independent over a certain field of [periods](/periods/periods-of-the-curve/). If $r$ is odd, the two bounds agree.
 
-### 次元と次数の関係
+### Dimension and degrees
 
-重みの空間からの次元の減少と、次数の幅は、どちらも $l_0$ である。 $r$ が現れる次数は、対象によって次のように変わる [[TensorCurveXXVII26, 系 20.3]](/references/#tensorcurvexxvii26)。
+The drop in dimension from the weight space and the length of the range of degrees are both $l_0$. The degrees in which $r$ occurs depend on the object as follows [[TensorCurveXXVII26, Corollary 20.3]](/references/#tensorcurvexxvii26).
 
-| 対象 | $r$ が現れる次数（絶対既約、奇、幾何的な場合） |
+| Object | Degrees in which $r$ occurs (absolutely irreducible, odd, geometric case) |
 |---|---|
-| 完備コホモロジー | $a_n$ |
-| 重みを動かす族の、 $r$ の点の近くの部分 | $a_n+l_0$ |
-| 重みを固定した、有限傾斜のコホモロジー | $a_n,a_n+1,\ldots,a_n+l_0$ |
+| Completed cohomology | $a_n$ |
+| The family with varying weight, near a point of $r$ | $a_n+l_0$ |
+| Finite-slope cohomology at a fixed weight | $a_n,a_n+1,\ldots,a_n+l_0$ |
 
-## Serre の重み
+## Serre weights
 
-法 $p$ の Galois 表現 $\overline r$ については、XXVII は、どの係数のコホモロジーに現れるかを扱う。 $\mathrm{GL}_2/\mathbb Q$ では、Serre [[Serre87]](/references/#serre87) が、法 $p$ の Galois 表現が現れるモジュラー形式の重みを予想した。一般の $n$ では、モジュラー形式の重みの代わりに、有限群 $\mathrm{GL}_n(k_v)$ の既約な法 $p$ の表現 $\sigma_v$ を使う。 $k_v$ は、 $p$ の上の素点 $v$ の剰余体である。
+For a Galois representation $\overline r$ modulo $p$, Paper XXVII asks for which coefficients it occurs in cohomology. For $\mathrm{GL}_2/\mathbb Q$, Serre [[Serre87]](/references/#serre87) conjectured the weights of the modular forms in which a Galois representation modulo $p$ occurs. For general $n$, the weight of a modular form is replaced by an irreducible representation $\sigma_v$ modulo $p$ of the finite group $\mathrm{GL}_n(k_v)$, where $k_v$ is the residue field of a place $v$ above $p$.
 
-有限個の半単純な $\overline r$ に対し、符号の条件が合うとき、tame レベルを共通に十分深くとる。このとき、 $\mathrm{GL}_n(\mathcal O_v)$ の表現とみた係数 $\bigotimes_{v\mid p}\sigma_v$ のコホモロジーの、どれかの次数に $\overline r$ が現れるのは、 $p$ の上の全ての素点 $v$ で、 $\sigma_v$ の双対が、 $\overline r$ の制限に対応する $\mathrm{GL}_n(F_v)$ の表現 $\Pi_v$ に、 $\mathrm{GL}_n(\mathcal O_v)$ の表現として含まれるとき、かつそのときに限る [[TensorCurveXXVII26, 命題 7.1、定理 8.6]](/references/#tensorcurvexxvii26)。
+Given finitely many semisimple $\overline r$ whose signs satisfy the matching condition, choose a common, sufficiently deep tame level. Regard the coefficients $\bigotimes_{v\mid p}\sigma_v$ as representations of the groups $\mathrm{GL}_n(\mathcal O_v)$. Then $\overline r$ occurs in some degree of the cohomology with these coefficients if and only if the following holds at every place $v$ above $p$: the dual of $\sigma_v$ is contained, as a representation of $\mathrm{GL}_n(\mathcal O_v)$, in the representation $\Pi_v$ of $\mathrm{GL}_n(F_v)$ corresponding to the restriction of $\overline r$ [[TensorCurveXXVII26, Proposition 7.1 and Theorem 8.6]](/references/#tensorcurvexxvii26).
 
-## 残る課題
+## Remaining problems
 
-- 次元の公式は、 $r$ が幾何的な点で示されている。下からの評価は、 $r$ が絶対既約な点で成り立つが、上からの評価は、論文 XXIX の定理を使うので、幾何的な点に限る。
-- 幾何的な点は、eigenvariety の中で稠密とは限らない。このため、幾何的な点で示した性質を、稠密性によってほかの点に広げられるとは限らない [[TensorCurveXXVII26, 命題 21.5]](/references/#tensorcurvexxvii26)。
-- 次元と次数の主張は、絶対既約な $r$ に限る。
-
-
+- The dimension formula is proved at points where $r$ is geometric. The lower bound holds at points where $r$ is absolutely irreducible, but the upper bound uses the theorem of Paper XXIX and is limited to geometric points.
+- Geometric points need not be dense in the eigenvariety. Properties proved at geometric points therefore cannot always be extended to other points by density [[TensorCurveXXVII26, Proposition 21.5]](/references/#tensorcurvexxvii26).
+- The claims about dimension and degrees are limited to absolutely irreducible $r$.

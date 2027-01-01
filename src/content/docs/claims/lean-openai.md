@@ -1,96 +1,91 @@
 ---
-title: "OpenAI の Lean で形式化された主張"
+title: "Claims formalized in OpenAI's Lean code"
 ---
 
-OpenAI 連作には、Lean コードが付いている。対象は論文 I〜VIII と XI〜XIII で、第三者が照合するための主張が 11 個ある（`lean/ComparatorChallenges/`）。ここでは、11 個の主張の内容と、論文との違いをまとめる。論文の主張は [論文で主張されている定理](/claims/papers/) にある。
+The OpenAI series comes with Lean code. It covers Papers I–VIII and XI–XIII and includes 11 statements for third parties to check against (`lean/ComparatorChallenges/`). This page summarizes these 11 reference statements and how they differ from the papers. For the claims of the papers themselves, see [Theorems claimed in the papers](/claims/papers/).
 
-## 論文との大きな違い
+## Main differences from the papers
 
-| 項目 | 論文 | Lean コード |
+| Item | Papers | Lean code |
 |---|---|---|
-| 主張の範囲 | 分岐素点と無限素点での対応、完備 $L$ 関数、自己共役作用素についての部分を含む | 11 個の主張には、これらの一部しか入っていない |
-| 数論的テンソル曲線 $\mathcal C_F$ | 構成を定理として述べる | 11 個の主張には現れない（[数論的テンソル曲線の形式化](#数論的テンソル曲線の形式化)） |
-| ζ の Riemann 予想 | 前提とする | 証明する（[証明方法の違い](#論文と-lean-コードの証明方法の違い)） |
+| Scope of the claims | Include the correspondence at ramified and archimedean places, completed $L$-functions, and self-adjoint operators | The 11 statements contain only part of this |
+| The arithmetic tensor curve $\mathcal C_F$ | Its construction is stated as a theorem | Does not appear in the 11 statements ([Formalization of the arithmetic tensor curve](#数論的テンソル曲線の形式化)) |
+| The Riemann hypothesis for ζ | Taken as an input | Proved in the code ([Differences in method of proof](#論文と-lean-コードの証明方法の違い)) |
 
-## 照合用の主張
+## The reference statements
 
-$F$ は任意の数体、 $n$ は任意の正の整数である。「主張の範囲外」の列は、対応する論文の主張にあって、Lean コードの主張にない内容を示す。
+Here $F$ is an arbitrary number field and $n$ an arbitrary positive integer. The column "Not covered" lists what the corresponding claim of the papers contains and the Lean statement does not.
 
-### 保型表現
+### Automorphic representations
 
-| ファイル | Lean コードの主張 | 主張の範囲外 |
+| File | Statement in the Lean code | Not covered |
 |---|---|---|
-| `HeckeRiemannHypothesis` | ユニタリな Hecke 指標の Euler 積が有理型に接続され、 $0\lt\mathop{\mathrm{Re}}s\lt1$ にある零点は全て臨界線上にある。自明な指標の場合として、Dedekind $\zeta$ 関数を含む | 関数等式、零点の虚部を固有値にもつ作用素 |
-| `GrandRiemannHypothesis` | 有限個の素点を除いた標準 $L$ 関数と Rankin–Selberg $L$ 関数について、 $\mathop{\mathrm{Re}}s\gt0$ の範囲で、零点は全て臨界線上にあり、極は全て $\mathop{\mathrm{Re}}s=1$ にある 1 位の極である | 完備 $L$ 関数、関数等式 |
-| `GeneralizedRamanujan` | ユニタリなカスプ保型表現の局所成分は、全ての素点で緩増加である。不分岐素点の Satake パラメータの絶対値は 1 である | |
-| `GlobalLanglandsGroup` | コンパクト群 $K$ があり、 $\mathbb R\times K$ の $n$ 次元既約ユニタリ表現と、ユニタリなカスプ保型表現が、同型を除いて一対一に対応する。不分岐素点では Satake パラメータが一致する | 分岐素点と無限素点での局所パラメータとの一致、局所 Langlands 群の埋め込み、数論的テンソル曲線との関係 |
-| `LanglandsFunctoriality` | $\mathrm{GL}_{n_j}(\mathbb C)$ の積から $\mathrm{GL}_m(\mathbb C)$ への連続準同型ごとに、カスプ保型表現の組を isobaric 和へ移せる。不分岐素点では Satake パラメータが一致する | 底変換、保型誘導、分岐素点での対応 |
-| `StrongArtin` | 有限 Galois 群の既約な複素表現に、カスプ保型表現が対応する。不分岐になる素点は両側で一致し、そこで Frobenius の固有値と Satake パラメータが一致する | 分岐素点での局所パラメータ |
+| `HeckeRiemannHypothesis` | The Euler product of a unitary Hecke character continues meromorphically, and all its zeros with $0\lt\mathop{\mathrm{Re}}s\lt1$ lie on the critical line. The trivial character gives the Dedekind $\zeta$ function | The functional equation, the operator whose eigenvalues are the imaginary parts of the zeros |
+| `GrandRiemannHypothesis` | For standard and Rankin–Selberg $L$-functions with finitely many places removed, in the region $\mathop{\mathrm{Re}}s\gt0$ all zeros lie on the critical line, and all poles are simple and lie on $\mathop{\mathrm{Re}}s=1$ | Completed $L$-functions, the functional equation |
+| `GeneralizedRamanujan` | The local components of a unitary cuspidal automorphic representation are tempered at every place. The Satake parameters at unramified places have absolute value 1 | |
+| `GlobalLanglandsGroup` | There is a compact group $K$ such that $n$-dimensional irreducible unitary representations of $\mathbb R\times K$ correspond bijectively, up to isomorphism, to unitary cuspidal automorphic representations. The Satake parameters agree at unramified places | Agreement with local parameters at ramified and archimedean places, embeddings of local Langlands groups, the relation with the arithmetic tensor curve |
+| `LanglandsFunctoriality` | For every continuous homomorphism from a product of groups $\mathrm{GL}_{n_j}(\mathbb C)$ to $\mathrm{GL}_m(\mathbb C)$, a tuple of cuspidal automorphic representations can be transferred to an isobaric sum. The Satake parameters agree at unramified places | Base change, automorphic induction, the correspondence at ramified places |
+| `StrongArtin` | An irreducible complex representation of a finite Galois group has a corresponding cuspidal automorphic representation. The two are unramified at the same places, and there the eigenvalues of Frobenius agree with the Satake parameters | Local parameters at ramified places |
 
-`GlobalLanglandsGroup` は、 $K$ の連結成分による商が絶対 Galois 群に一致することと、Frobenius にあたる元、惰性群にあたる部分群が、全ての有限 Galois 拡大で通常のものに写ることも主張する。
+`GlobalLanglandsGroup` also states that the component group of $K$ is the absolute Galois group, and that the elements playing the role of Frobenius and the subgroups playing the role of inertia groups map to the usual ones in every finite Galois extension.
 
-### Galois 表現とモチーフ
+### Galois representations and motives
 
-| ファイル | Lean コードの主張 | 主張の範囲外 |
+| File | Statement in the Lean code | Not covered |
 |---|---|---|
-| `GaloisReciprocity` | 既約で幾何的な $p$ 進表現は、ユニタリなカスプ保型表現 $\pi$ と整数 $w$ の組のうち、 $\pi$ を $\lvert\det\rvert^{-w/2}$ で捻ると代数的になるものと、一対一に対応する。不分岐素点（ $p$ の上も含む）での一致、Hodge–Tate 重みと無限素点のパラメータの一致、実素点での符号の一致も含む | 分岐素点で、局所 Langlands 対応の**値**が一致すること |
-| `WeightMonodromy` | 数体の幾何的な $p$ 進表現が、既約であるか、ほとんど全ての素点で一定の Frobenius 重みをもつなら、重みモノドロミー予想の形の条件が、 $p$ の上も含む全ての有限素点で成り立つ。半単純な Galois 表現では Frobenius の作用も半単純である | $p$ 進体上の多様体についての主張 |
-| `HasseWeil` | 純次元で滑らかで固有な多様体の、次数ごとの $L$ 関数が有理型に接続され、関数等式を満たし、完備化の零点の実部が一定である | 保型性。悪い還元の素点の Euler 因子、無限素点の因子、導手が、多様体のコホモロジーから定まること |
-| `BlochKato` | Frobenius 重みが $-1$ の幾何的な Galois 表現について、 $s=0$ での零点の位数が Selmer 群の次元に等しい | ほかの重みの場合 |
-| `UnramifiedFontaineMazur` | 連続な $p$ 進表現が、有限個の素数の上を除いて不分岐で、 $p$ の上でも不分岐なら、像は有限である | |
+| `GaloisReciprocity` | Irreducible geometric $p$-adic representations correspond bijectively to pairs of a unitary cuspidal automorphic representation $\pi$ and an integer $w$ such that the twist of $\pi$ by $\lvert\det\rvert^{-w/2}$ is algebraic. The statement includes agreement at unramified places (also above $p$), agreement of Hodge–Tate weights with the parameters at archimedean places, and agreement of signs at real places | That the **values** of the local Langlands correspondence agree at ramified places |
+| `WeightMonodromy` | If a geometric $p$-adic representation of a number field is irreducible, or has a constant Frobenius weight at almost all places, then a condition of the form of the weight–monodromy conjecture holds at all finite places, including those above $p$. For semisimple Galois representations the action of Frobenius is also semisimple | The claim about varieties over $p$-adic fields |
+| `HasseWeil` | The $L$-function in each degree of a smooth proper variety of pure dimension continues meromorphically and satisfies a functional equation, and the zeros of its completion have constant real part | Automorphy. That the Euler factors at places of bad reduction, the archimedean factors and the conductor are determined by the cohomology of the variety |
+| `BlochKato` | For a geometric Galois representation of Frobenius weight $-1$, the order of vanishing at $s=0$ equals the dimension of the Selmer group | Other weights |
+| `UnramifiedFontaineMazur` | If a continuous $p$-adic representation is unramified outside the places above finitely many primes, and is also unramified above $p$, then its image is finite | |
 
-`GaloisReciprocity` は、分岐素点について、「2 つのカスプ保型表現の局所成分が同型であることと、対応する 2 つの Weil–Deligne 表現が同型であることが同値である」という形で述べる。対応の値が、通常の局所 Langlands 対応と一致するとは述べていない。
+At ramified places, `GaloisReciprocity` takes the following form: the local components of two cuspidal automorphic representations are isomorphic if and only if the two corresponding Weil–Deligne representations are isomorphic. It does not say that the values of the correspondence agree with the usual local Langlands correspondence.
 
-## 数論的テンソル曲線の形式化
+## Formalization of the arithmetic tensor curve
 
-空間の構成は、証明のファイルの中にある。`FundamentalCurve/CommonCover.lean` の `CommonCover.proved` がまとめの定理で、次の内容を含む。
+The construction of the space is in the proof files. The summary theorem is `CommonCover.proved` in `FundamentalCurve/CommonCover.lean`, which contains the following.
 
-- 群 $K$ と、その連結成分による商が $G_{\mathbb Q}$ に一致すること
-- 大域 Langlands 群 $Z_F$ による商スタック $[Z_F\backslash Y]$ の普遍被覆が $Y$ であること
-- 素点が、流れで不変な最小の閉部分に対応すること
-- 固定群の $\mathbb R$ 成分と、Weil 群への射影
+- The group $K$, and the fact that its component group is $G_{\mathbb Q}$
+- The fact that $Y$ is the universal cover of the quotient stack $[Z_F\backslash Y]$ by the global Langlands group $Z_F$
+- The correspondence between places and minimal closed flow-invariant parts
+- The $\mathbb R$-components of the stabilizers, and the projection to the Weil group
 
-11 個の照合用の主張の証明は、この定理のファイルを import しない。たとえば `GlobalLanglandsGroup` の証明は約 37,000 ファイルに依存し、その中に群 $K$ の構成は含まれるが、`CommonCover` は含まれない。したがって、11 個の主張が検査に合格しても、空間の構成が検査されたことにはならない。
+The proofs of the 11 reference statements do not import the file of this theorem. The proof of `GlobalLanglandsGroup`, for example, depends on about 37,000 files. They include the construction of the group $K$ but not `CommonCover`. Even if the 11 statements pass the check, the construction of the space will not thereby have been checked.
 
-空間の定義も論文と異なる。
+The definition of the space also differs from that in the papers.
 
-| | 論文 I | Lean |
+| | Paper I | Lean |
 |---|---|---|
-| 位相 | 自明な Grothendieck 位相 | アフィンな底の方向の、fppf 型の位相 |
-| $Y$ の連結性 | $Y$ 上の定数でない局所定数関数がないこと（補題 21.17） | 加えて、 $Y$ 上の torsor が自明であること（単連結性） |
-| 普遍被覆 | 述べていない | $Y\to[Z_F\backslash Y]$ が普遍被覆であること |
+| Topology | The trivial Grothendieck topology | A topology of fppf type in the direction of the affine base |
+| Connectedness of $Y$ | There are no nonconstant locally constant functions on $Y$ (Lemma 21.17) | In addition, torsors on $Y$ are trivial (simple connectedness) |
+| Universal cover | Not stated | $Y\to[Z_F\backslash Y]$ is the universal cover |
 
-2 つの定義を比較する定理は見つかっていない。Lean で証明された性質が、論文の $Y$ でも成り立つかは分からない。
+We have found no theorem comparing the two definitions. It is not known whether the properties proved in Lean also hold for the $Y$ of the papers.
 
+## Differences in method of proof between the papers and the Lean code
 
-## 論文と Lean コードの証明方法の違い
-
-| 項目 | 論文 | Lean |
+| Item | Papers | Lean |
 |---|---|---|
-| ζ の Riemann 予想 | [[ERH26]](/references/#erh26) から引用する | `HeckeLFunctions/PulseClosure.lean` などで、Mathlib の `RiemannHypothesis` を仮定なしに証明する。[[ERH26]](/references/#erh26) の Lean コードは import せず、素数の和を直接、上から評価する |
-| Dedekind $\zeta$ 関数の Riemann 予想 | 同上 | `HeckeLFunctions/DedekindGRH.lean`。ζ の証明を使わない、別の方法による |
-| 説明文が参照する原稿 | 公開された論文 I〜XXIX | "Paper 1" から "Paper 9" などの番号をもつ原稿。公開された論文にない節のラベルも使う |
+| The Riemann hypothesis for ζ | Cited from [[ERH26]](/references/#erh26) | `HeckeLFunctions/PulseClosure.lean` and other files prove Mathlib's `RiemannHypothesis` without hypotheses. They do not import the Lean code of [[ERH26]](/references/#erh26) and bound a sum over primes directly from above |
+| The Riemann hypothesis for Dedekind $\zeta$ functions | Same as above | `HeckeLFunctions/DedekindGRH.lean`, by a different method that does not use the proof for ζ |
+| Manuscripts referred to in the docstrings | The released Papers I–XXIX | Manuscripts numbered "Paper 1" to "Paper 9" and so on. The docstrings also use labels of sections that do not occur in the released papers |
 
+In many places the numbers and labels in the docstrings of the Lean code do not match those of the released papers. This suggests that the Lean code was written to follow manuscripts organized differently from the released versions.
 
+For this reason, a successful check of the Lean theorems does not confirm that the individual lemmas of the papers are correct.
 
-Lean コードの説明文が参照する番号とラベルは、公開された論文のものと一致しない箇所が多い。Lean コードは、公開版と構成の異なる原稿に沿って書かれたと推測できる。
+## Status of the checks
 
-このため、Lean の定理が検査に合格しても、論文の個々の補題が正しいことの確認にはならない。
+The status as of January 1, 2027 is as follows.
 
-## 検査の状況
-
-2027-01-01 の時点で、次のとおりである。
-
-| 項目 | 状況 |
+| Item | Status |
 |---|---|
-| 規模 | `lean/OAI/NumberTheory/Langlands/` に約 64,000 ファイル、約 720 万行。ほかの分野のフォルダにある関連ファイルを加えると、約 67,000 ファイル、約 770 万行 |
-| 許可した公理 | `propext`、`Classical.choice`、`Quot.sound` |
-| `sorry` と独自の公理 | 証明のファイルには見つからない（文字列検索） |
-| 第三者による検査 | 報告は見つかっていない |
-| 定義が標準的なものと一致するか | 確定していない |
+| Size | About 64,000 files and 7.2 million lines in `lean/OAI/NumberTheory/Langlands/`. With related files in the folders of other fields, about 67,000 files and 7.7 million lines |
+| Axioms allowed | `propext`, `Classical.choice`, `Quot.sound` |
+| `sorry` and custom axioms | None found in the proof files (by text search) |
+| Third-party check | No report has been found |
+| Do the definitions agree with the standard ones? | Not settled |
 
-`ComparatorChallenges/` の中の `sorry` は、主張だけを取り出すために証明を省いたもので、証明の欠落ではない。
+The occurrences of `sorry` in `ComparatorChallenges/` omit proofs in order to isolate the statements. They are not gaps in the proofs.
 
-**定義の読みやすさ**: 11 個の主張のファイルは、それぞれ 26 行から 1,180 行で、Mathlib だけを import する。[[constantterm26]](/references/#constantterm26) の主張のファイル（37,779 行）より短く、読んで確認しやすい。一方、カスプ保型表現、Satake パラメータ、 $p$ 進周期環などは独自に定義されている。主張の結論には、そのようなデータが存在し、標準的な条件を満たすことも含まれる。
-
-
+**Readability of the definitions**: The files of the 11 statements have between 26 and 1,180 lines each and import only Mathlib. They are shorter than the statement file of [[constantterm26]](/references/#constantterm26) (37,779 lines) and easier to read and check. On the other hand, cuspidal automorphic representations, Satake parameters, $p$-adic period rings and other notions are defined from scratch. The conclusions of the statements include the existence of such data and the standard conditions they satisfy.

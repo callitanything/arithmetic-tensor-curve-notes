@@ -1,120 +1,118 @@
 ---
-title: "Galois 表現の拡大とサイクル"
+title: "Extensions of Galois representations and cycles"
 ---
 
-既約な Galois 表現が代数多様体から得られても、それらをつなぐ拡大が代数多様体から得られるとは限らない。拡大には、Galois 表現の拡大そのものを代数多様体から得る問題と、Selmer 群の元を、指定した多様体上の代数的サイクルから得る問題がある（[4 つの問題の比較](/geometric-origin/irreducible-representations/)）。論文 XVI.A〜XVI.D が前者を、論文 XVI が後者を扱う。
+Even when irreducible Galois representations come from algebraic varieties, the extensions connecting them need not. There are two problems about extensions: to obtain the extension of Galois representations itself from algebraic varieties, and to obtain the elements of a Selmer group from algebraic cycles on a given variety ([comparison of the four problems](/geometric-origin/irreducible-representations/)). Papers XVI.A–XVI.D treat the first, and Paper XVI the second.
 
-| 論文 | 以前の結果 | 主張 |
+| Paper | Earlier results | Claim |
 |---|---|---|
-| XVI.B | $\mathbb Q_\ell(n)$ だけをつなぐ拡大（混合 Tate モチーフ）は、Deligne と Goncharov などが扱った | 正の Tate 捻りをもつ、一般の係数 |
-| XVI.C | 虚数乗法をもたない楕円曲線の 2 乗について、導手が平方因子をもたず $\ell\ge5$ の場合（Mildenhall、Flach、Langer、斎藤） | $\mathbb Q$ 上の任意の 2 つの楕円曲線と、全ての $\ell$ |
-| XVI.D | 既約な Galois 表現についての Fontaine–Mazur 予想を、拡大も含む形に広げた問題は、Corwin が定式化した | 楕円曲線の Tate 加群をつなぐ、全ての幾何的な Galois 表現 |
-| XVI.A | 高次 Chow 群の元から拡大を作る方法は、Scholl が与えた | 与えられた拡大を作るのに必要な、最小の種類 |
-| XVI | Selmer 群の元がサイクルから得られるという予想を、Bloch と Kato、および Jannsen が立てた | 予想と同値な、台についての条件 |
+| XVI.B | Extensions connecting only the $\mathbb Q_\ell(n)$ (mixed Tate motives) were treated by Deligne and Goncharov, among others | General coefficients with a positive Tate twist |
+| XVI.C | The square of an elliptic curve without complex multiplication, when the conductor is squarefree and $\ell\ge5$ (Mildenhall, Flach, Langer, Saito) | Any two elliptic curves over $\mathbb Q$, and every $\ell$ |
+| XVI.D | Corwin formulated the problem that extends the Fontaine–Mazur conjecture for irreducible Galois representations so as to include extensions | All geometric Galois representations connecting Tate modules of elliptic curves |
+| XVI.A | Scholl gave a method for constructing extensions from elements of higher Chow groups | The least kind of element needed to construct a given extension |
+| XVI | Bloch and Kato, and Jannsen, conjectured that elements of Selmer groups come from cycles | A condition on supports equivalent to the conjecture |
 
-以前の結果は、各論文の序論による。
+The earlier results are as described in the introductions of the papers.
 
-このファイルの「重み」は、幾何的 Frobenius による重みを指す。 $\mathbb Q_\ell(1)$ の重みは $-2$、アーベル多様体の Tate 加群の重みは $-1$ である（[重みの符号](/extensions-and-selmer-groups/notation/#frobenius-重みの符号)）。
+On this page "weight" means the weight defined by the geometric Frobenius. The weight of $\mathbb Q_\ell(1)$ is $-2$, and that of the Tate module of an abelian variety is $-1$ ([sign of Frobenius weights](/extensions-and-selmer-groups/notation/#frobenius-重みの符号)).
 
-## 例: 冪根と有理点
+## Examples: roots of numbers and rational points
 
-### 冪根が定める拡大
+### Extensions defined by roots of a number
 
-滑らかで射影的な多様体の各次数のコホモロジーは、1 つの重みだけをもつ。重みの異なる成分をつなぐ拡大を得るには、多様体 $X$ と閉部分多様体 $Y$ の組（以下、**対**）を考え、**相対コホモロジー** $H^i(X,Y)$ と、その双対の相対ホモロジー $H_i(X,Y)$ を使う。
+Each cohomology group of a smooth projective variety has a single weight. To obtain extensions connecting constituents of different weights, one takes a variety $X$ with a closed subvariety $Y$ (below, a **pair**) and uses the **relative cohomology** $H^i(X,Y)$ and its dual, the relative homology $H_i(X,Y)$.
 
-素数 3 の冪根は、 $\mathbb Q_\ell$ の $\mathbb Q_\ell(1)$ による拡大を定める（[素数の冪根の場合](/extensions-and-selmer-groups/higgs-bundles/#素数の冪根の場合)）。 $X$ を射影直線から 0 と $\infty$ を除いたもの、 $Y$ を 2 点 $1$、 $3$ とすると、この拡大は $H_1(X,Y)$ から得られる。0 の周りの閉路が $\mathbb Q_\ell(1)$ を、1 から 3 への道が $\mathbb Q_\ell$ を与える。複素数の側では、この道の上の $dx/x$ の積分 $\log3$ が、同じ拡大の周期になる（[周期と表現の拡大](/background/periods/#周期と表現の拡大)）。
+The $\ell$-power roots of the prime 3 define an extension of $\mathbb Q_\ell$ by $\mathbb Q_\ell(1)$ ([the case of roots of a prime](/extensions-and-selmer-groups/higgs-bundles/#素数の冪根の場合)). Let $X$ be the projective line with 0 and $\infty$ removed, and let $Y$ consist of the two points $1$ and $3$. The extension is then obtained from $H_1(X,Y)$: a loop around 0 gives $\mathbb Q_\ell(1)$, and a path from 1 to 3 gives $\mathbb Q_\ell$. On the complex side, the integral $\log3$ of $dx/x$ along this path is the period of the same extension ([periods and extensions of representations](/background/periods/#周期と表現の拡大)).
 
-### 有理数係数の拡大と $\ell$ 進係数の拡大
+### Extensions with rational and with $\ell$-adic coefficients
 
-対の相対コホモロジーは、 $\ell$ 進コホモロジーのほかに、有理数を係数とする Betti コホモロジーももつ。対の相対コホモロジーから、直和、テンソル積、双対、Tate 捻り、部分商をとる操作を、有理数係数のまま行って得られる拡大を、**有理的**な拡大という。有理的な拡大の類は、 $\mathbb Q$ 上のベクトル空間をなす。
+Besides $\ell$-adic cohomology, a pair also has relative Betti cohomology with rational coefficients. An extension is called **rational** if it is obtained from the relative cohomology of pairs by direct sums, tensor products, duals, Tate twists and subquotients, all carried out with rational coefficients. The classes of rational extensions form a vector space over $\mathbb Q$.
 
-$F=\mathbb Q$ とし、有理数 $x$ の冪根が定める拡大類を $\kappa(x)$ と書く。 $\kappa(3)$ は有理的である。 $a$、 $b$ を $\ell$ 進数とすると、 $a\kappa(2)+b\kappa(3)$ も幾何的な拡大類である。しかし、比 $a/b$ が有理数でなければ、これは有理的な拡大類の定数倍にならない。このような拡大も含めるために、係数を $\mathbb Q_\ell$ またはその有限次拡大に広げた後で、同じ操作を行うことも許す。こうして得られる Galois 表現や拡大を、**対から得られる**という。
+Let $F=\mathbb Q$, and write $\kappa(x)$ for the extension class defined by the roots of a rational number $x$. The class $\kappa(3)$ is rational. If $a$ and $b$ are $\ell$-adic numbers, then $a\kappa(2)+b\kappa(3)$ is also a geometric extension class. But unless the ratio $a/b$ is rational, it is not a scalar multiple of a rational extension class. To include such extensions, we also allow the same operations after extending the coefficients to $\mathbb Q_\ell$ or a finite extension of it. We say that the Galois representations and extensions obtained in this way **come from pairs**.
 
-### サイクルが定める拡大
+### Extensions defined by cycles
 
-楕円曲線 $E$ の有理点 $P$ は、 $E$ 上のサイクル $[P]-[0]$ を与える。一般に、コホモロジー類が 0 になる代数的サイクルは、**Abel–Jacobi 写像**によって、自明な表現の拡大を定める。 $[P]-[0]$ の像は、 $P$ の Kummer 類である。
+A rational point $P$ of an elliptic curve $E$ gives the cycle $[P]-[0]$ on $E$. In general, an algebraic cycle whose cohomology class is 0 defines an extension of the trivial representation through the **Abel–Jacobi map**. The image of $[P]-[0]$ is the Kummer class of $P$.
 
-Bloch の**高次 Chow 群** $\mathrm{CH}^b(Z,r)$ は、余次元 $b$ の代数的サイクルの群 $\mathrm{CH}^b(Z)=\mathrm{CH}^b(Z,0)$ を、 $r=1,2,\ldots$ に広げたものである。 $r=1$ の元の例を 2 つ挙げる。
+Bloch's **higher Chow groups** $\mathrm{CH}^b(Z,r)$ extend the group $\mathrm{CH}^b(Z)=\mathrm{CH}^b(Z,0)$ of algebraic cycles of codimension $b$ to $r=1,2,\ldots$. Here are two examples for $r=1$.
 
 - $\mathrm{CH}^1(\mathrm{Spec}F,1)=F^\times$
-- 曲面 $Z$ の $\mathrm{CH}^2(Z,1)$ の元は、 $Z$ の中の曲線と、その上の有理関数の組を、有理関数の因子の和が 0 になるように集めたもので表される。
+- For a surface $Z$, elements of $\mathrm{CH}^2(Z,1)$ are represented by collections of pairs, each consisting of a curve in $Z$ and a rational function on it, such that the divisors of the functions add up to 0.
 
-$\mathrm{CH}^b(Z,r)$ の元のうち、コホモロジー類が 0 のものは、自明な表現の $H^{2b-r-1}(Z)(b)$ による拡大を定める。 $Z$ が滑らかで射影的なら、この係数の重みは
+An element of $\mathrm{CH}^b(Z,r)$ whose cohomology class is 0 defines an extension of the trivial representation by $H^{2b-r-1}(Z)(b)$. If $Z$ is smooth and projective, the weight of this coefficient is
 
 $$
 (2b-r-1)-2b=-(r+1)
 $$
 
-である。 $r=0$ は有理点の場合の重み $-1$、 $r=1$ は冪根の場合の重み $-2$ にあたる。
+The case $r=0$ corresponds to the weight $-1$ of rational points, and $r=1$ to the weight $-2$ of the extensions defined by roots of a number.
 
-## 拡大を対から得る: 論文 XVI.B〜XVI.D
+## Extensions from pairs: Papers XVI.B–XVI.D
 
-### 正の Tate 捻りがある場合
+### The case of a positive Tate twist
 
-$U$ を、相対ホモロジーの有限個の直和の部分商とする。XVI.B は、自明な表現の $U(1)$ による幾何的な拡大が、全て対から得られると主張する。正確には、有理的な拡大類の空間の係数を $\mathbb Q_\ell$ に広げると、幾何的な拡大類の全体になる [[TensorCurveXVIB26, 定理 16.1]](/references/#tensorcurvexvib26)。冪根の場合は $U=\mathbb Q_\ell$ である。
+Let $U$ be a subquotient of a finite direct sum of relative homologies. Paper XVI.B claims that every geometric extension of the trivial representation by $U(1)$ comes from pairs. More precisely, extending the coefficients of the space of rational extension classes to $\mathbb Q_\ell$ gives all geometric extension classes [[TensorCurveXVIB26, Theorem 16.1]](/references/#tensorcurvexvib26). The extensions defined by roots of a number are the case $U=\mathbb Q_\ell$.
 
-次の 2 つの場合は、この定理の対象に含まれない。
+The theorem does not cover the following two cases.
 
-| 係数 | 除外の理由 | 結果 |
+| Coefficients | Reason for the exclusion | Result |
 |---|---|---|
-| アーベル多様体の Tate 加群 $V_\ell A$ | 重みが $-1$ である。 $U(1)$ の重みは $-2$ 以下になる | 有理点の Kummer 類は、対 $(A,\lbrace0,P\rbrace)$ から得られる。Tate–Shafarevich 群が有限なら、Kummer 類が Selmer 群を張るので、Selmer 群の全ての元が対から得られる |
-| 楕円曲線の Tate 加群の積 $V_\ell E\otimes V_\ell E^{\prime}$ | 重みは $-2$ だが、 $U(1)$ の形に書くと、 $U$ が相対ホモロジーの部分商にならない | $F=\mathbb Q$ の場合を XVI.C が扱う |
+| The Tate module $V_\ell A$ of an abelian variety | Its weight is $-1$, while the weights of $U(1)$ are at most $-2$ | The Kummer class of a rational point comes from the pair $(A,\lbrace0,P\rbrace)$. If the Tate–Shafarevich group is finite, Kummer classes span the Selmer group, so every element of the Selmer group comes from pairs |
+| The product $V_\ell E\otimes V_\ell E^{\prime}$ of Tate modules of elliptic curves | The weight is $-2$, but when the product is written in the form $U(1)$, $U$ is not a subquotient of relative homology | Paper XVI.C treats the case $F=\mathbb Q$ |
 
-### 楕円曲線の積
+### Products of elliptic curves
 
-XVI.C は、 $\mathbb Q$ 上の 2 つの楕円曲線 $E$、 $E^{\prime}$ について、自明な表現の $V_\ell E\otimes V_\ell E^{\prime}$ による幾何的な拡大が、全て $\mathrm{CH}^2(E\times E^{\prime},1)$ の元から、 $\ell$ 進数を係数とする一次結合で得られると主張する [[TensorCurveXVIC26, 定理 1.1、定理 1.2]](/references/#tensorcurvexvic26)。
+For two elliptic curves $E$ and $E^{\prime}$ over $\mathbb Q$, Paper XVI.C claims that every geometric extension of the trivial representation by $V_\ell E\otimes V_\ell E^{\prime}$ is obtained from elements of $\mathrm{CH}^2(E\times E^{\prime},1)$ by linear combinations with $\ell$-adic coefficients [[TensorCurveXVIC26, Theorem 1.1, Theorem 1.2]](/references/#tensorcurvexvic26).
 
-Weil 対により $V_\ell E\otimes V_\ell E^{\prime}$ は $\mathrm{Hom}(V_\ell E,V_\ell E^{\prime}(1))$ と同型なので、これは、 $V_\ell E$ の $V_\ell E^{\prime}(1)$ による拡大についての主張でもある。
+By the Weil pairing, $V_\ell E\otimes V_\ell E^{\prime}$ is isomorphic to $\mathrm{Hom}(V_\ell E,V_\ell E^{\prime}(1))$. The claim is therefore also one about extensions of $V_\ell E$ by $V_\ell E^{\prime}(1)$.
 
-### 楕円曲線の Tate 加群をつなぐ拡大
+### Extensions connecting Tate modules of elliptic curves
 
-XVI.D は、 $\mathbb Q$ 上の楕円曲線の Tate 加群とその Tate 捻りを既約成分とする、全ての幾何的な Galois 表現が、対から得られると主張する。成分の個数に制限はなく、成分ごとに異なる楕円曲線が現れてよい [[TensorCurveXVID26, 定理 1.1]](/references/#tensorcurvexvid26)。
+Paper XVI.D claims that every geometric Galois representation whose irreducible constituents are Tate modules of elliptic curves over $\mathbb Q$ and their Tate twists comes from pairs. The number of constituents is not restricted, and different constituents may involve different elliptic curves [[TensorCurveXVID26, Theorem 1.1]](/references/#tensorcurvexvid26).
 
-## 必要なサイクルの種類: 論文 XVI.A
+## The kind of cycle needed: Paper XVI.A
 
-XVI.A は、有理的な拡大を、高次 Chow 群の元から作るときに必要な最小の $r$ を決める。自明な表現の、重みが全て負の $U$ による拡大を考える。 $U$ の部分 $U^{\prime}$ のうち、 $U/U^{\prime}$ による拡大に移すと分裂するものの中で、最小のものをとる。 $U^{\prime}$ の最も低い重みを $-d$ とすると、最小の $r$ は $d-1$ である [[TensorCurveXVIA26, 定理 1.1]](/references/#tensorcurvexvia26)。
+Paper XVI.A determines the least $r$ needed to construct a rational extension from an element of a higher Chow group. Consider an extension of the trivial representation by $U$, all of whose weights are negative. Among the subobjects $U^{\prime}$ of $U$ such that the extension splits when pushed out to an extension by $U/U^{\prime}$, take the smallest. If the lowest weight of $U^{\prime}$ is $-d$, the least $r$ is $d-1$ [[TensorCurveXVIA26, Theorem 1.1]](/references/#tensorcurvexvia26).
 
-| 拡大 | 重み $-d$ | 最小の $r$ | 高次 Chow 群の元 |
+| Extension | Weight $-d$ | Least $r$ | Element of the higher Chow group |
 |---|---|---|---|
-| 有理点 $P$ の Kummer 類 | $-1$ | 0 | $[P]-[0]$ |
-| 有理数の冪根 | $-2$ | 1 | $F^\times$ の元 |
-| $V_\ell E\otimes V_\ell E^{\prime}$ による拡大 | $-2$ | 1 | $E\times E^{\prime}$ 上の曲線と有理関数の組 |
+| Kummer class of a rational point $P$ | $-1$ | 0 | $[P]-[0]$ |
+| Roots of a rational number | $-2$ | 1 | Element of $F^\times$ |
+| Extension by $V_\ell E\otimes V_\ell E^{\prime}$ | $-2$ | 1 | Pairs of a curve on $E\times E^{\prime}$ and a rational function |
 
-$\mathrm{CH}^b(Z,r)$ の元が直接定めるのは、 $Z$ のコホモロジーによる拡大である。 $U$ による拡大を得るには、 $Z$ のコホモロジーから $U$ への写像で移す。XVI.A では、 $Z$ を自由に選ぶことができ、この写像は、Betti、de Rham、 $\ell$ 進の構造と両立すればよい。写像自体が代数的サイクルから定まることは、示していない。
+An element of $\mathrm{CH}^b(Z,r)$ directly defines an extension by the cohomology of $Z$. To obtain an extension by $U$, one applies a map from the cohomology of $Z$ to $U$. In Paper XVI.A the variety $Z$ may be chosen freely, and the map only has to be compatible with the Betti, de Rham and $\ell$-adic structures. The paper does not show that the map itself is given by an algebraic cycle.
 
-## 指定した多様体上のサイクル: 論文 XVI
+## Cycles on a given variety: Paper XVI
 
-### 予想
+### The conjecture
 
-$X$ を数体 $F$ 上の滑らかで射影的な多様体とする。 $X$ の余次元 $m$ の代数的サイクルのうち、コホモロジー類が 0 のものは、Abel–Jacobi 写像により、 $U=H^{2m-1}_{\text{ét}}(X_{\overline F},\mathbb Q_\ell)(m)$ の [Selmer 群](/extensions-and-selmer-groups/selmer-groups/#selmer-群の定義)の元を与える。 $U$ の重みは $-1$ である。像が張る部分空間を $W$ とすると、Bloch と Kato、および Jannsen は
+Let $X$ be a smooth projective variety over a number field $F$. The Abel–Jacobi map sends algebraic cycles of codimension $m$ on $X$ whose cohomology class is 0 to elements of the [Selmer group](/extensions-and-selmer-groups/selmer-groups/#selmer-群の定義) of $U=H^{2m-1}_{\text{ét}}(X_{\overline F},\mathbb Q_\ell)(m)$. The weight of $U$ is $-1$. Let $W$ be the subspace spanned by the image. Bloch and Kato, and Jannsen, conjectured that
 
 $$
 W=H^1_f(F,U)
 $$
 
-を予想した。 $X$ が楕円曲線で $m=1$ のときは、Tate–Shafarevich 群の有限性から従う。一般の場合、右辺の次元は $L$ 関数の零点の位数に等しいと、[論文 XI〜XIII](/extensions-and-selmer-groups/selmer-groups/#一般の重みの場合)が主張する。しかし、それだけの個数の独立なサイクルを $X$ 上に作る一般的な方法は、知られていない。
+When $X$ is an elliptic curve and $m=1$, this follows from the finiteness of the Tate–Shafarevich group. In general, [Papers XI–XIII](/extensions-and-selmer-groups/selmer-groups/#一般の重みの場合) claim that the dimension of the right-hand side equals the order of vanishing of an $L$-function. But no general method is known for constructing that many independent cycles on $X$.
 
-### 台による特徴づけ
+### Characterization by supports
 
-XVI は、Selmer 群の元を $X$ 上のエタールコホモロジー類で表し、その類を、 $X$ のどれだけ小さい部分集合の上に集められるかを調べる。一般の定理 [[TensorCurveXVI26, 定理 1.1]](/references/#tensorcurvexvi26) を、3 次元の $X$ で $m=2$ の場合に説明する。
+Paper XVI represents elements of the Selmer group by étale cohomology classes on $X$ and asks how small a subset of $X$ can carry these classes. We describe the general theorem [[TensorCurveXVI26, Theorem 1.1]](/references/#tensorcurvexvi26) in the case where $X$ has dimension 3 and $m=2$.
 
-$U$ の中の整係数コホモロジーの像を $T$ とし、 $U/T$ を係数とする Selmer 群を $S$ とする。射影 $U\to U/T$ は、写像 $H^1_f(F,U)\to S$ を定める。 $S$ の元は、 $H^4_{\text{ét}}(X,(\mathbb Q_\ell/\mathbb Z_\ell)(2))$ の類のうち、 $\overline F$ 上で 0 になるもので表される。類を閉部分集合 $Z\subset X$ の外に制限すると 0 になるとき、類は $Z$ に**台をもつ**という。 $S$ の 2 つの部分群を、次のように定義する。
+Let $T$ be the image of integral cohomology in $U$, and let $S$ be the Selmer group with coefficients in $U/T$. The projection $U\to U/T$ defines a map $H^1_f(F,U)\to S$. Elements of $S$ are represented by classes in $H^4_{\text{ét}}(X,(\mathbb Q_\ell/\mathbb Z_\ell)(2))$ that vanish over $\overline F$. A class is said to be **supported** on a closed subset $Z\subset X$ if its restriction to the complement of $Z$ is 0. Define two subgroups of $S$ as follows.
 
-- $S_1$: 曲面の和集合に台をもつ類で表せる元の全体
-- $S_0$: 曲線の和集合に台をもつ類で表せる元の全体
+- $S_1$: the elements represented by classes supported on a union of surfaces
+- $S_0$: the elements represented by classes supported on a union of curves
 
-$\ell$ が十分大きければ、 $S_1=S$ で、 $S_0$ は $W$ の像に等しい。曲面に台をもつ類には、代数的サイクルの類のほかに、曲面の 2 次のコホモロジーからの寄与もある。 $S_1=S$ は、この寄与も使えば全ての元を表せるという主張である。曲線に台をもつ類は、曲線の基本類だけから決まるので、代数的サイクルから得られる。
+If $\ell$ is sufficiently large, then $S_1=S$, and $S_0$ equals the image of $W$. Classes supported on surfaces include contributions from the second cohomology of the surfaces, in addition to classes of algebraic cycles. The equality $S_1=S$ claims that with these contributions every element can be represented. Classes supported on curves are determined by the fundamental classes of the curves alone, and so they come from algebraic cycles.
 
-$S$ を $H^1_f(F,U)$ の像で割った商は有限群である。したがって、 $S_1/S_0$ が有限であることは、 $W$ の像と $H^1_f(F,U)$ の像の差がないこと、つまり予想 $W=H^1_f(F,U)$ と同値になる。この同値は、小さい $\ell$ も含めて成り立つ。
+The quotient of $S$ by the image of $H^1_f(F,U)$ is a finite group. Hence $S_1/S_0$ is finite if and only if the images of $W$ and $H^1_f(F,U)$ coincide, that is, if and only if the conjecture $W=H^1_f(F,U)$ holds. This equivalence is valid for small $\ell$ as well.
 
-## 残る課題
+## Remaining problems
 
-| 対象 | 未解決問題 |
+| Object | Open problem |
 |---|---|
-| 既約な Galois 表現 | 一般の Hodge–Tate 重みでの Fontaine–Mazur 予想 |
-| Galois 表現の拡大 | 既約成分が代数多様体から得られる幾何的な Galois 表現のうち、論文 XVI.B〜XVI.D が扱う場合以外 |
-| 指定した多様体上のサイクル | 予想 $W=H^1_f(F,U)$ |
+| Irreducible Galois representations | The Fontaine–Mazur conjecture for general Hodge–Tate weights |
+| Extensions of Galois representations | Geometric Galois representations whose irreducible constituents come from algebraic varieties, outside the cases treated in Papers XVI.B–XVI.D |
+| Cycles on a given variety | The conjecture $W=H^1_f(F,U)$ |
 
-初めの 2 つが全て示されれば、全ての幾何的な Galois 表現が対から得られる。このとき、論文 XXIX の $\mathcal C_F$ の周期と、Kontsevich–Zagier の周期は、同じ体を生成する（[2 種類の周期](/periods/periods-of-the-curve/#kontsevichzagier-の周期との関係)）。
-
-
+If the first two were settled completely, every geometric Galois representation would come from pairs. The periods of $\mathcal C_F$ in Paper XXIX and the Kontsevich–Zagier periods would then generate the same field ([the two kinds of periods](/periods/periods-of-the-curve/#kontsevichzagier-の周期との関係)).

@@ -1,136 +1,136 @@
 ---
-title: "記号表"
+title: "Notation"
 ---
 
-全体で共通の記号と、文脈によって意味が変わる記号を示す。[[constantterm26]](/references/#constantterm26) の Lean の識別子は [付録の記号表](/constantterm-gln/notation/) にある。
+This page lists the symbols common to all the notes and those whose meaning depends on the context. The Lean identifiers of [[constantterm26]](/references/#constantterm26) are in the [notation page of the appendix](/constantterm-gln/notation/).
 
-## 全体で共通の記号
+## Symbols common to all the notes
 
-### 体と Galois 群
+### Fields and Galois groups
 
-| 記号 | 意味 |
+| Symbol | Meaning |
 |---|---|
-| $F$ | 大域体。数体、または有限体上の曲線の関数体 |
-| $F'/F$ | $F$ の有限次拡大 |
-| $E$ | 楕円曲線 |
-| $\overline F$ | $F$ の代数閉包 |
-| $G_F$ | $F$ の絶対 Galois 群 $\mathrm{Gal}(\overline F/F)$ |
-| $v$ | $F$ の素点 |
-| $\mathcal O_v$ | 有限素点 $v$ での整数環 |
-| $q_v$ | 有限素点 $v$ での剰余体の位数 |
-| $\mathbb A_F$ | $F$ のアデール環 |
-| $\mathbb O$ | 関数体の整アデール環 |
-| $\mathbb F_q$ | 位数 $q$ の有限体 |
-| $W_K$ | 局所体 $K$ の Weil 群 |
+| $F$ | A global field: a number field or the function field of a curve over a finite field |
+| $F'/F$ | A finite extension of $F$ |
+| $E$ | An elliptic curve |
+| $\overline F$ | An algebraic closure of $F$ |
+| $G_F$ | The absolute Galois group $\mathrm{Gal}(\overline F/F)$ of $F$ |
+| $v$ | A place of $F$ |
+| $\mathcal O_v$ | The ring of integers at a finite place $v$ |
+| $q_v$ | The order of the residue field at a finite place $v$ |
+| $\mathbb A_F$ | The ring of adeles of $F$ |
+| $\mathbb O$ | The ring of integral adeles of a function field |
+| $\mathbb F_q$ | The finite field of order $q$ |
+| $W_K$ | The Weil group of a local field $K$ |
 
-### 群と双対群
+### Groups and dual groups
 
-| 記号 | 意味 |
+| Symbol | Meaning |
 |---|---|
-| $G$、 $H$ | 連結簡約群 |
-| $\widehat G$ | $G$ の Langlands 双対群 |
-| ${}^LG$ | $G$ の $L$ 群 $\widehat G\rtimes G_F$ |
-| $u$ | $L$ 準同型 |
-| $\mathcal L_F$ | 大域 Langlands 群（仮説上の群） |
+| $G$, $H$ | Connected reductive groups |
+| $\widehat G$ | The Langlands dual group of $G$ |
+| ${}^LG$ | The $L$-group $\widehat G\rtimes G_F$ of $G$ |
+| $u$ | An $L$-homomorphism |
+| $\mathcal L_F$ | The global Langlands group (a hypothetical group) |
 
-### 保型表現と Galois 表現
+### Automorphic and Galois representations
 
-| 記号 | 意味 |
+| Symbol | Meaning |
 |---|---|
-| $\pi$ | $\mathrm{GL}_n(\mathbb A_F)$ または $G(\mathbb A_F)$ の保型表現。 $\pi_v$ は $v$ での局所成分 |
-| $\Pi$ | isobaric 和、または関手性で移した先の保型表現 |
-| $\boxplus$ | isobaric 和をとる演算 |
-| $A_v(\pi)$ | 不分岐な $v$ での Satake パラメータ（重複集合または共役類） |
-| $\alpha_{v,i}$ | $A_v(\pi)$ の元 |
-| $\rho$ | Galois 表現。主に $\ell$ 進表現 |
-| $\overline\rho$ | $\rho$ の剰余表現（mod $\ell$ 表現） |
-| $\Phi_v$ | $v$ での幾何的 Frobenius |
-| $\iota$ | 固定した体の同型 $\overline{\mathbb Q}_\ell\simeq\mathbb C$ |
-| $\chi_\ell$ | $\ell$ 進円分指標。整係数と $p$ 進のノートでは $\varepsilon$ と書く |
-| $(r,N)$ | Weil–Deligne 表現。 $N$ は冪零作用素 |
-| $\rho_{E,p}$、 $\rho_{f,p}$ | 楕円曲線 $E$、固有形式 $f$ に付随する $p$ 進表現 |
+| $\pi$ | An automorphic representation of $\mathrm{GL}_n(\mathbb A_F)$ or $G(\mathbb A_F)$. Its local component at $v$ is $\pi_v$ |
+| $\Pi$ | An isobaric sum, or an automorphic representation obtained by functoriality |
+| $\boxplus$ | The operation of taking isobaric sums |
+| $A_v(\pi)$ | The Satake parameters at an unramified place $v$, as a multiset or a conjugacy class |
+| $\alpha_{v,i}$ | The elements of $A_v(\pi)$ |
+| $\rho$ | A Galois representation, usually $\ell$-adic |
+| $\overline\rho$ | The residual (mod $\ell$) representation of $\rho$ |
+| $\Phi_v$ | The geometric Frobenius at $v$ |
+| $\iota$ | A fixed isomorphism of fields $\overline{\mathbb Q}_\ell\simeq\mathbb C$ |
+| $\chi_\ell$ | The $\ell$-adic cyclotomic character. In the pages on integral and $p$-adic theory it is written $\varepsilon$ |
+| $(r,N)$ | A Weil–Deligne representation, with nilpotent operator $N$ |
+| $\rho_{E,p}$, $\rho_{f,p}$ | The $p$-adic representations attached to an elliptic curve $E$ and to an eigenform $f$ |
 
-### 曲線上の束と層
+### Bundles and sheaves on curves
 
-| 記号 | 意味 |
+| Symbol | Meaning |
 |---|---|
-| $X$ | 有限体または複素数体上の、滑らかで射影的な曲線 |
-| $\mathrm{Bun}_G$、 $\mathrm{Bun}_n$ | $X$ 上の $G$ 束、階数 $n$ のベクトル束のモジュライ |
-| $\mathrm{LocSys}_{\widehat G}$ | $\widehat G$ 局所系のモジュライ |
-| $\mathrm{Loc}_G(M)$ | 3 次元多様体 $M$ 上の $G$ 局所系のモジュライスタック |
-| $\varphi_G$ | $\mathrm{Loc}_G(M)$ 上の DT 層 |
-| $\mathrm{Sk}_{G,q}(M)$ | $M$ の、群 $G$ についての skein 加群 |
-| $\mathrm{Gr}_G$ | アフィン Grassmannian $G((t))/G[[t]]$ |
-| $\mathrm{Sht}_m$ | $m$ 本の leg をもつ shtuka のモジュライ |
-| $\mathcal E$ | ベクトル束 |
-| $\mathcal F$、 $\mathcal F_\sigma$ | $\mathrm{Bun}_G$ 上の層、 $\sigma$ を固有値とする Hecke 固有層 |
-| $\mathbb H_V$ | $\widehat G$ の表現 $V$ に対応する Hecke 関手 |
+| $X$ | A smooth projective curve over a finite field or the complex numbers |
+| $\mathrm{Bun}_G$, $\mathrm{Bun}_n$ | The moduli of $G$-bundles and of vector bundles of rank $n$ on $X$ |
+| $\mathrm{LocSys}_{\widehat G}$ | The moduli of $\widehat G$-local systems |
+| $\mathrm{Loc}_G(M)$ | The moduli stack of $G$-local systems on a 3-manifold $M$ |
+| $\varphi_G$ | The DT sheaf on $\mathrm{Loc}_G(M)$ |
+| $\mathrm{Sk}_{G,q}(M)$ | The skein module of $M$ for the group $G$ |
+| $\mathrm{Gr}_G$ | The affine Grassmannian $G((t))/G[[t]]$ |
+| $\mathrm{Sht}_m$ | The moduli of shtukas with $m$ legs |
+| $\mathcal E$ | A vector bundle |
+| $\mathcal F$, $\mathcal F_\sigma$ | A sheaf on $\mathrm{Bun}_G$, and the Hecke eigensheaf with eigenvalue $\sigma$ |
+| $\mathbb H_V$ | The Hecke functor corresponding to a representation $V$ of $\widehat G$ |
 
-### 数論的テンソル曲線
+### The arithmetic tensor curve
 
-OpenAI 連作だけで使う記号は [記号と用語: 数論的テンソル曲線](/arithmetic-tensor-curve/notation/) にある。
+Symbols used only for the OpenAI series are in [Notation and terms: the arithmetic tensor curve](/arithmetic-tensor-curve/notation/).
 
-| 記号 | 意味 |
+| Symbol | Meaning |
 |---|---|
-| $\mathcal C_F$ | 数体 $F$ の数論的テンソル曲線（arithmetic tensor curve）。商スタック $[K_F\backslash Y]$ |
-| $K_F$ | $G_F$ への全射をもつコンパクト群 |
-| $Z_F$ | $\mathbb R\times K_F$。大域 Langlands 群 $\mathcal L_F$ の役割をする |
+| $\mathcal C_F$ | The arithmetic tensor curve of a number field $F$. The quotient stack $[K_F\backslash Y]$ |
+| $K_F$ | A compact group with a surjection onto $G_F$ |
+| $Z_F$ | $\mathbb R\times K_F$. It plays the role of the global Langlands group $\mathcal L_F$ |
 
-## 文脈によって意味が変わる記号
+## Symbols whose meaning depends on the context
 
-| 記号 | 意味 | 使用箇所 |
+| Symbol | Meaning | Where used |
 |---|---|---|
-| $F$ | 大域体 | 全体 |
-| | $F_S$ の形で、 $S$ の側に作用する Frobenius | [shtuka](/background/shtukas/) |
-| | 配置されたテンソルを測る汎関数 | [2026 年 11 月以降](/history/since-2026-11/) |
-| $G$ | 簡約群 | 全体 |
-| | $G_F$ の形で、絶対 Galois 群 | 全体 |
-| $K$ | 局所体 | [局所体](/history/local-fields/) |
-| | $K$、 $K_F$ の形で、数論的テンソル曲線のコンパクト群 | [記号と用語: 数論的テンソル曲線](/arithmetic-tensor-curve/notation/) |
-| $D$ | $Z_F\to W_F$ の核 | [大域 Langlands 群](/langlands-correspondence/global-langlands-group/) |
-| | $D_v$ の形で、素点 $v$ に対応する点の固定群 | [記号と用語: 数論的テンソル曲線](/arithmetic-tensor-curve/notation/) |
-| | de Rham 空間（ $B$ は Betti 空間） | [数論的テンソル曲線の周期](/periods/periods-of-the-curve/) |
-| $Y$ | 点の前層 | [記号と用語: 数論的テンソル曲線](/arithmetic-tensor-curve/notation/) |
-| $\gamma$、 $l(\gamma)$ | 流れの閉軌道と、その長さ | [Spec Z を曲線とみなす構想](/background/spec-z-as-a-curve/) |
-| | $\gamma$ だけで、Euler 定数 | [Euler 定数](/periods/euler-constant/) |
-| $h$ | 重複度の公式の重み | [F4 型と E 型の群](/reductive-groups/exceptional-groups/) |
-| $\xi$ | 緩増加からのずれを表す Lie 環の元 | [一般の簡約群の緩増加性](/reductive-groups/temperedness/) |
-| $\psi$、 $S_\psi$ | Arthur パラメータと、その中心化群から作る有限群 | [関手性と重複度](/reductive-groups/functoriality-and-multiplicity/) |
-| $\phi$ | 楕円カスプ固有形式 | [関手性と重複度](/reductive-groups/functoriality-and-multiplicity/) |
-| | Euler の関数 | [整数点の個数](/reductive-groups/poisson-summation/) |
-| $\lambda_d$、 $J_{U,d}$ | $L$ 関数を主要項で割り、対数をとったものの展開係数。 $\lambda_d$ は $p$ 進、 $J_{U,d}$ は複素数 | [Euler 定数](/periods/euler-constant/)、[p 進 L 関数の展開係数](/periods/p-adic-coefficients/) |
-| $M$ | $\mathcal C_F$ の周期が生成する体 | [数論的テンソル曲線の周期](/periods/periods-of-the-curve/) |
-| | Levi 部分群 | [F4 型と E 型の群](/reductive-groups/exceptional-groups/) |
-| $J$ | $p$ 進体上の簡約群の有理点の群 | [p 進係数の局所対応](/integral-and-p-adic/local-correspondence/) |
-| $\tau$ | 惰性群の生成元 | [結び目と素数の類似](/background/knots-and-primes/) |
-| | von Neumann 環の跡 | [Spec Z を曲線とみなす構想](/background/spec-z-as-a-curve/) |
-| $c$ | 量子幾何学的 Langlands 予想のレベル | [幾何学的](/history/geometric/) |
-| $S$ | 有限体上のスキーム（shtuka の族の底） | [shtuka](/background/shtukas/) |
-| | 分岐を許す素点の有限集合 | [モチーフ](/background/motives-and-fontaine-mazur/) |
-| | 整数点を数える 4 次超曲面 | [整数点の個数](/reductive-groups/poisson-summation/) |
-| $X$ | 曲線 | [shtuka](/background/shtukas/)、[束と Hecke modification](/background/bundles-and-hecke/) |
-| | 数体上の滑らかで射影的な多様体 | [モチーフ](/background/motives-and-fontaine-mazur/) |
-| | $X_U$ の形で、 $\mathrm{GL}_n$ の局所対称空間。志村多様体は $Y_U$ | [局所対称空間](/integral-and-p-adic/locally-symmetric-spaces/)、[志村多様体](/integral-and-p-adic/shimura-varieties/) |
-| | 固有多項式の変数 | [constantterm/gln の主張](/constantterm-gln/claims/) の式 (1) |
-| $\mathcal X_K$、 $\mathcal X_S$ | $p$ 進体 $K$ の Galois 表現のスタック、 $S$ の外で不分岐な大域 Galois 表現のスタック | [p 進係数の局所対応](/integral-and-p-adic/local-correspondence/) |
-| $T$ | $T_p$ の形で Hecke 作用素、単独で Hecke 環 | [保型表現と Galois 表現](/background/automorphic-and-galois/)、[Taylor–Wiles の方法](/background/taylor-wiles/) |
-| $N$ | Weil–Deligne 表現の冪零作用素 | [局所体](/history/local-fields/) |
-| | Taylor–Wiles 素数の合同の深さ（ $q\equiv1\pmod{p^N}$ ） | [Taylor–Wiles の方法](/background/taylor-wiles/) |
-| | パラメータの共役類の個数、または階数の上限 | [F4 型と E 型の群](/reductive-groups/exceptional-groups/)、[整数点の個数](/reductive-groups/poisson-summation/) |
-| $q$ | 有限体の位数 | 関数体と shtuka のファイル |
-| | skein 加群の量子パラメータ | [3 次元多様体](/history/three-manifolds/) |
-| | $q$ 展開の変数、または Taylor–Wiles 素数 | [保型表現と Galois 表現](/background/automorphic-and-galois/)、[Taylor–Wiles の方法](/background/taylor-wiles/) |
-| $W$ | $W_K$ の形で Weil 群、 $W(k)$ の形で Witt ベクトルの環 | [局所体](/history/local-fields/)、[Taylor–Wiles の方法](/background/taylor-wiles/) |
-| $k$ | モジュラー形式の重み | [重みの種類](/background/automorphic-and-galois/#重みの種類) |
-| | 代数閉体、または剰余体 | [shtuka](/background/shtukas/)、[モチーフ](/background/motives-and-fontaine-mazur/) |
-| $\sigma$ | $\widehat G$ 局所系、または Galois パラメータ | 関数体と幾何学的 Langlands 予想のファイル |
-| $r$ | Weil–Deligne 表現の $r$、leg の数、modification の型、Dynkin 図形の辺の重複度の最大値など | ファイルごとに定義する |
+| $F$ | A global field | Throughout |
+| | In the form $F_S$, the Frobenius acting on the $S$ side | [Shtukas](/background/shtukas/) |
+| | A functional measuring placed tensors | [Developments since November 2026](/history/since-2026-11/) |
+| $G$ | A reductive group | Throughout |
+| | In the form $G_F$, an absolute Galois group | Throughout |
+| $K$ | A local field | [History of the local Langlands conjecture](/history/local-fields/) |
+| | In the forms $K$ and $K_F$, the compact groups of the arithmetic tensor curve | [The arithmetic tensor curve](/arithmetic-tensor-curve/notation/) |
+| $D$ | The kernel of $Z_F\to W_F$ | [The global Langlands group](/langlands-correspondence/global-langlands-group/) |
+| | In the form $D_v$, the stabilizer of a point corresponding to a place $v$ | [The arithmetic tensor curve](/arithmetic-tensor-curve/notation/) |
+| | The de Rham space ($B$ is the Betti space) | [Periods of the arithmetic tensor curve](/periods/periods-of-the-curve/) |
+| $Y$ | The presheaf of points | [The arithmetic tensor curve](/arithmetic-tensor-curve/notation/) |
+| $\gamma$, $l(\gamma)$ | A closed orbit of the flow and its length | [Viewing Spec Z as a curve](/background/spec-z-as-a-curve/) |
+| | $\gamma$ alone is Euler's constant | [Euler's constant](/periods/euler-constant/) |
+| $h$ | The weight in the multiplicity formula | [Groups of types F4 and E](/reductive-groups/exceptional-groups/) |
+| $\xi$ | The element of a Lie algebra that measures the deviation from temperedness | [Temperedness for general reductive groups](/reductive-groups/temperedness/) |
+| $\psi$, $S_\psi$ | An Arthur parameter and the finite group built from its centralizer | [Functoriality and multiplicities](/reductive-groups/functoriality-and-multiplicity/) |
+| $\phi$ | An elliptic cuspidal eigenform | [Functoriality and multiplicities](/reductive-groups/functoriality-and-multiplicity/) |
+| | Euler's totient function | [Counts of integral points](/reductive-groups/poisson-summation/) |
+| $\lambda_d$, $J_{U,d}$ | Expansion coefficients of the logarithm of an $L$-function divided by its leading term: $p$-adic for $\lambda_d$, complex for $J_{U,d}$ | [Euler's constant](/periods/euler-constant/), [Expansion coefficients of p-adic L-functions](/periods/p-adic-coefficients/) |
+| $M$ | The field generated by the periods of $\mathcal C_F$ | [Periods of the arithmetic tensor curve](/periods/periods-of-the-curve/) |
+| | A Levi subgroup | [Groups of types F4 and E](/reductive-groups/exceptional-groups/) |
+| $J$ | The group of rational points of a reductive group over a $p$-adic field | [The local correspondence with p-adic coefficients](/integral-and-p-adic/local-correspondence/) |
+| $\tau$ | A generator of an inertia group | [The analogy between knots and primes](/background/knots-and-primes/) |
+| | The trace on a von Neumann algebra | [Viewing Spec Z as a curve](/background/spec-z-as-a-curve/) |
+| $c$ | The level in the quantum geometric Langlands conjecture | [History of the geometric Langlands conjecture](/history/geometric/) |
+| $S$ | A scheme over a finite field (the base of a family of shtukas) | [Shtukas](/background/shtukas/) |
+| | A finite set of places at which ramification is allowed | [Motives](/background/motives-and-fontaine-mazur/) |
+| | A quartic hypersurface whose integral points are counted | [Counts of integral points](/reductive-groups/poisson-summation/) |
+| $X$ | A curve | [Shtukas](/background/shtukas/), [Moduli of bundles and Hecke modifications](/background/bundles-and-hecke/) |
+| | A smooth projective variety over a number field | [Motives](/background/motives-and-fontaine-mazur/) |
+| | In the form $X_U$, a locally symmetric space for $\mathrm{GL}_n$. Shimura varieties are written $Y_U$ | [Locally symmetric spaces](/integral-and-p-adic/locally-symmetric-spaces/), [Shimura varieties](/integral-and-p-adic/shimura-varieties/) |
+| | The variable of a characteristic polynomial | Equation (1) in [Theorems claimed in constantterm/gln](/constantterm-gln/claims/) |
+| $\mathcal X_K$, $\mathcal X_S$ | The stack of Galois representations of a $p$-adic field $K$, and the stack of global Galois representations unramified outside $S$ | [The local correspondence with p-adic coefficients](/integral-and-p-adic/local-correspondence/) |
+| $T$ | In the form $T_p$, a Hecke operator. Alone, a Hecke algebra | [Automorphic and Galois representations](/background/automorphic-and-galois/), [The Taylor–Wiles method](/background/taylor-wiles/) |
+| $N$ | The nilpotent operator of a Weil–Deligne representation | [History of the local Langlands conjecture](/history/local-fields/) |
+| | The depth of the congruence for Taylor–Wiles primes ($q\equiv1\pmod{p^N}$) | [The Taylor–Wiles method](/background/taylor-wiles/) |
+| | The number of conjugacy classes of parameters, or an upper bound for the rank | [Groups of types F4 and E](/reductive-groups/exceptional-groups/), [Counts of integral points](/reductive-groups/poisson-summation/) |
+| $q$ | The order of a finite field | Pages on function fields and shtukas |
+| | The quantum parameter of skein modules | [Langlands duality for 3-manifolds](/history/three-manifolds/) |
+| | The variable of a $q$-expansion, or a Taylor–Wiles prime | [Automorphic and Galois representations](/background/automorphic-and-galois/), [The Taylor–Wiles method](/background/taylor-wiles/) |
+| $W$ | In the form $W_K$, a Weil group. In the form $W(k)$, a ring of Witt vectors | [History of the local Langlands conjecture](/history/local-fields/), [The Taylor–Wiles method](/background/taylor-wiles/) |
+| $k$ | The weight of a modular form | [Kinds of weight](/background/automorphic-and-galois/#重みの種類) |
+| | An algebraically closed field or a residue field | [Shtukas](/background/shtukas/), [Motives](/background/motives-and-fontaine-mazur/) |
+| $\sigma$ | A $\widehat G$-local system or a Galois parameter | Pages on function fields and the geometric Langlands conjecture |
+| $r$ | The $r$ of a Weil–Deligne representation, the number of legs, the type of a modification, the largest multiplicity of an edge in a Dynkin diagram, and others | Defined on each page |
 
-### 係数の素数の書き方
+### Symbols for the coefficient prime
 
-$\ell$ 進表現の係数の素数は、ふつう $\ell$ と書く。[Taylor–Wiles の方法](/background/taylor-wiles/) では文献の慣例に合わせて $p$ と書き、 $\ell$ は Frobenius を考える素数を表す。
+The coefficient prime of an $\ell$-adic representation is usually written $\ell$. In [The Taylor–Wiles method](/background/taylor-wiles/) we follow the custom of the literature and write $p$ for it, and $\ell$ for the prime whose Frobenius is considered.
 
-| | 係数の素数 | Frobenius を考える素数 |
+| | Coefficient prime | Prime whose Frobenius is considered |
 |---|---|---|
-| 通常 | $\ell$ | $p$ または $v$ |
-| Taylor–Wiles の方法 | $p$ | $\ell$ |
+| Usual | $\ell$ | $p$ or $v$ |
+| Taylor–Wiles method | $p$ | $\ell$ |

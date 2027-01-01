@@ -1,134 +1,130 @@
 ---
-title: "数論的テンソル曲線の構成"
+title: "Construction of the arithmetic tensor curve"
 ---
 
-有限体上の曲線では、曲線が先にあり、その上のベクトル束や切断を考える。OpenAI 連作の構成は逆の順序で、先に切断の空間を作り、切断の零点の条件から点を復元する。この考え方は [切断による点の復元](/arithmetic-tensor-curve/points-from-sections/) で、多項式と整数行列を例に説明した。ここでは、数体での構成を論文 I に沿って説明する。
+Over a finite field the curve comes first, and one then considers vector bundles and sections on it. The OpenAI series proceeds in the opposite order: it first constructs spaces of sections and then recovers points from the vanishing conditions on them. [Recovering points from sections](/arithmetic-tensor-curve/points-from-sections/) explains this idea with polynomials and integer matrices. This page describes the construction for number fields, following Paper I.
 
-構成は 3 段階に分かれる。切断の空間は $\mathbb Q$ 上で作り、そこから、全ての数体に共通の空間 $Y$ と、 $Y$ に作用するコンパクト群 $K$ が得られる。数体 $F$ の数論的テンソル曲線 $\mathcal C_F$ は、 $F$ に対応する部分群 $K_F\subset K$ で $Y$ を割った商である。
+The construction has three stages. The spaces of sections are built over $\mathbb Q$, and from them one obtains a space $Y$ common to all number fields and a compact group $K$ acting on $Y$. The arithmetic tensor curve $\mathcal C_F$ of a number field $F$ is the quotient of $Y$ by the subgroup $K_F\subset K$ corresponding to $F$.
 
-| [段階](/proof-overview/strategy/#段階ごとの内容) | 構成する対象 | 曲線で対応する対象 | 論文 I |
+| [Stage](/proof-overview/strategy/#段階ごとの内容) | Object constructed | Counterpart for curves | Paper I |
 |---|---|---|---|
-| 1. 切断の体系 | tensor price | 零点の個数と極の個数の関係 | §2–§3 |
-| | arithmetic bundle | ベクトル束 | §4–§7 |
-| | marking | 点につけた Galois 群の元 | §8 |
-| 2. 次数の公式 | 重複度 $m_\rho(t)$ | Frobenius の固有値の重複度 | §9–§15 |
-| 3. 数論的テンソル曲線 | 群 $K$ | Galois 群 | §16–§17 |
-| | 軌道 | 閉点 | §18–§20 |
-| | 空間 $Y$ と商 $\mathcal C_F$ | 曲線 | §21 |
+| 1. System of sections | tensor price | Relation between the numbers of zeros and poles | §2–§3 |
+| | arithmetic bundle | Vector bundle | §4–§7 |
+| | marking | Elements of a Galois group attached to points | §8 |
+| 2. Degree formula | Multiplicity $m_\rho(t)$ | Multiplicity of an eigenvalue of Frobenius | §9–§15 |
+| 3. Arithmetic tensor curve | The group $K$ | Galois group | §16–§17 |
+| | Orbits | Closed points | §18–§20 |
+| | The space $Y$ and the quotient $\mathcal C_F$ | The curve | §21 |
 
-## 段階 1: 切断の体系
+## Stage 1: the system of sections
 
-### tensor price
+### The tensor price
 
-射影曲線上の有理関数では、零点の個数と極の個数が等しい。極の位数を制限した切断に多くの零点を課すと、切断は 0 に限られる。整数行列でこれに対応するのは、素数を法とする階数の低下が、成分の大きさによって制限されることである（[整数行列の不等式](/arithmetic-tensor-curve/points-from-sections/#素数での重なりの総量を制限する不等式)）。
+A rational function on a projective curve has as many zeros as poles. If many zeros are imposed on sections whose poles have bounded order, only the zero section remains. The counterpart for integer matrices is that the size of the entries limits the drop in rank modulo primes ([the inequality for integer matrices](/arithmetic-tensor-curve/points-from-sections/#素数での重なりの総量を制限する不等式)).
 
-Weil や Stepanov の方法を数体に移すには、複数の独立な変数をもつ切断を扱う必要がある。その係数は、添字が 3 つ以上のテンソルになるが、テンソルには、行列の階数と同じ性質をもつ標準的な不変量がない。**tensor price** は、階数の対数に代わる不変量である（[数論的テンソル幾何](/background/arithmetic-tensor-geometry/#添字を空間の点に置く)）。テンソルの各添字を Euclid 空間の点に置くと、コストと呼ばれる実数が 1 つ定まる。行列 $M$ の行の添字と列の添字を、距離 $d$ だけ離れた 2 点に置いたときのコストは、 $d\log\mathrm{rank}M$ である。
+To carry the methods of Weil and Stepanov over to number fields, one has to handle sections in several independent variables. Their coefficients are tensors with three or more indices, and tensors have no standard invariant with the properties of the rank of a matrix. The **tensor price** is an invariant that replaces the logarithm of the rank ([Arithmetic tensor geometry](/background/arithmetic-tensor-geometry/#添字を空間の点に置く)). Placing each index of a tensor at a point of a Euclidean space determines a real number called the cost. If the row index and the column index of a matrix $M$ are placed at two points a distance $d$ apart, the cost is $d\log\mathrm{rank}M$.
 
-テンソルの場合に制限されるのは、コストの低いテンソルによる近似の精度である。 $T$ を $\mathbb Q$ 上のテンソルとする。有限個の素点 $v$ のそれぞれで、 $T^{\otimes k}$ を、コストが $k$ に比例して低いテンソルで近似し、相対誤差を $e^{-ka_v}$ 以下にできるとする。いくらでも大きい $k$ でこのような近似があれば、 $T$ の高さ $h(T)$ について
+For tensors, what is limited is the accuracy of approximation by tensors of low cost. Let $T$ be a tensor over $\mathbb Q$. Suppose that at each of finitely many places $v$ one can approximate $T^{\otimes k}$, with relative error at most $e^{-ka_v}$, by a tensor whose cost is lower by an amount proportional to $k$. If such approximations exist for arbitrarily large $k$, then the height $h(T)$ of $T$ satisfies the following inequality [[TensorCurveI26, Theorem 2.2]](/references/#tensorcurvei26).
 
 $$
 \sum_va_v\le h(T)
 $$
 
-が成り立つ [[TensorCurveI26, 定理 2.2]](/references/#tensorcurvei26)。この不等式が成り立つのは、**admissible** と呼ばれる tensor price に限られる。admissible の条件は素数 2 についてだけ課され、そこから全ての素点での不等式が従う [[TensorCurveI26, 定義 2.1]](/references/#tensorcurvei26)。
+The inequality holds only for tensor prices that are called **admissible**. Admissibility is a condition at the prime 2 alone, and the inequality over all places follows from it [[TensorCurveI26, Definition 2.1]](/references/#tensorcurvei26).
 
-### 切断の体系と arithmetic bundle
+### The system of sections and arithmetic bundles
 
-次に、次数が $N$ 未満の多項式の空間に代わるものとして、切断の空間 $T(w)$ を作る。 $w$ は正の実数で、 $T(w)$ の階数を表す。次数は 0 である。多項式の場合とは、次のように対応する。
+The next step is to construct spaces of sections $T(w)$ that replace the space of polynomials of degree less than $N$. Here $w$ is a positive real number, the rank of $T(w)$. The degree of $T(w)$ is 0. The correspondence with polynomials is as follows.
 
-| 多項式の例 | 切断の体系 |
+| Polynomials | System of sections |
 |---|---|
-| 空間 $V_N$ を $N$ で正規化した極限 | 切断の空間 $T(w)$ |
-| 点 $a$ | 実数 $x$。**時間**と呼ぶ |
-| 点 $a$ で $bN$ 位の零点をもつ条件 | 時間の区間 $I$ で $b$ 位の零点をもつ条件 |
-| 階数が $b$ だけ減る | 階数が、 $b$ と $I$ の長さの積だけ減る |
-| 点 $0$ と $p$ の条件が、 $p$ を法として重なる | $\log p$ だけずれた 2 つの区間の条件が、 $p$ を法として重なる。階数は変わらず、次数だけが変化する |
+| The limit of the spaces $V_N$, normalized by $N$ | The space of sections $T(w)$ |
+| A point $a$ | A real number $x$, called **time** |
+| The condition of vanishing to order $bN$ at $a$ | The condition of vanishing to order $b$ on an interval $I$ of time |
+| The rank drops by $b$ | The rank drops by the product of $b$ and the length of $I$ |
+| The conditions at the points $0$ and $p$ overlap modulo $p$ | The conditions on two intervals shifted by $\log p$ overlap modulo $p$. The rank does not change, only the degree does |
 
-時間は連続的に動くので、零点の条件は 1 点ではなく区間で課す。表の最後の性質から、後で素数 $p$ が長さ $\log p$ の閉軌道になる。
+Because time varies continuously, vanishing conditions are imposed on intervals and not at single points. The last property in the table is what later makes the prime $p$ a closed orbit of length $\log p$.
 
-$T(w)$ は、整数 $N$ を法とする剰余のベクトルの有限集合から、極限をとって作る。素数 $p$ での零点の条件には、 $p$ 進 Hodge 理論の Fontaine の写像 $\theta$ を使う。条件は素数ごとに別の式で書かれるが、1 つの部分空間を選んで、全ての素数での条件を同時に満たすようにできる。このとき、階数の減少は $b$ と $I$ の長さの積だけで、素数の個数によらない [[EllipticRH26, 定理 4.41]](/references/#ellipticrh26)。論文 I は、この結果をもとに、有限 Galois 拡大や楕円曲線についての条件も同時に扱える体系を作る [[TensorCurveI26, 定理 4.1]](/references/#tensorcurvei26)。
+The space $T(w)$ is constructed as a limit, starting from finite sets of vectors of residues modulo an integer $N$. The vanishing conditions at a prime $p$ use Fontaine's map $\theta$ from $p$-adic Hodge theory. The conditions are written by a different formula for each prime, but a single subspace can be chosen that satisfies the conditions at all primes simultaneously. The drop in rank is then just the product of $b$ and the length of $I$, regardless of the number of primes [[EllipticRH26, Theorem 4.41]](/references/#ellipticrh26). Starting from this result, Paper I constructs a system that also accommodates conditions for finite Galois extensions and elliptic curves [[TensorCurveI26, Theorem 4.1]](/references/#tensorcurvei26).
 
-$T(w)$ やその部分空間のように、階数と次数をもつ対象を **arithmetic bundle** という。曲線上のベクトル束や、整数環上の格子に対応する。
+Objects with a rank and a degree, such as $T(w)$ and its subspaces, are called **arithmetic bundles**. They are the counterparts of vector bundles on curves and of lattices over rings of integers.
 
-| 不変量 | 曲線上のベクトル束 | 格子 $L$ | arithmetic bundle |
+| Invariant | Vector bundle on a curve | Lattice $L$ | arithmetic bundle |
 |---|---|---|---|
-| 階数 | 生成点でのファイバーの次元 | $L\otimes\mathbb Q$ の次元 | 実数値をとる |
-| 次数 | 次数 | 余体積の対数の符号を変えたもの | 実数値をとる。素数での重なりが現れる |
+| Rank | Dimension of the fiber at the generic point | Dimension of $L\otimes\mathbb Q$ | A real number |
+| Degree | Degree | Minus the logarithm of the covolume | A real number. Reflects overlaps at primes |
 
-### marking
+### Markings
 
-曲線の有限次 Galois 被覆では、点のファイバーを Galois 群 $G$ の元で番号づけると、Frobenius の作用によって番号が変わる。切断の体系でこれに対応する構造を **marking** という。marking を与えると、零点の条件を、時間 $x$ とコンパクト Lie 群 $G$ の元 $g$ の組で指定できるようになる。 $g$ をラベルという。時間が $\log p$ だけ進むと、素数 $p$ でラベルは $g$ から $gh_p$ に変わる。
+In a finite Galois covering of curves, one can label the fiber over a point by elements of the Galois group $G$, and the action of Frobenius changes the labels. The corresponding structure on a system of sections is called a **marking**. Given a marking, a vanishing condition can be specified by a pair consisting of a time $x$ and an element $g$ of a compact Lie group $G$. The element $g$ is called the label. When time advances by $\log p$, the label at the prime $p$ changes from $g$ to $gh_p$.
 
-最初に与えられる marking は次のとおりである [[TensorCurveI26, 定理 8.8]](/references/#tensorcurvei26)。
+The markings given at the outset are the following [[TensorCurveI26, Theorem 8.8]](/references/#tensorcurvei26).
 
-| marking | 群 $G$ | 素数 $p$ でのラベルの変化 $h_p$ | 対象となる $p$ |
+| Marking | Group $G$ | Change of label $h_p$ at a prime $p$ | Primes $p$ covered |
 |---|---|---|---|
-| 自明な marking | 1 | 1 | 全ての素数 |
-| 有限 Galois 拡大 $E/\mathbb Q$ | $\mathrm{Gal}(E/\mathbb Q)$ | 数論的 Frobenius | $E$ が不分岐な素数 |
-| $\mathbb Q$ 上の楕円曲線 | $\mathrm{SU}(2)$。虚数乗法をもつ場合は、対角な円周の正規化群 | 跡が $a_p/\sqrt p$ の元 | 有限個を除く良い還元の素数 |
+| The trivial marking | 1 | 1 | All primes |
+| A finite Galois extension $E/\mathbb Q$ | $\mathrm{Gal}(E/\mathbb Q)$ | The arithmetic Frobenius | Primes at which $E$ is unramified |
+| An elliptic curve over $\mathbb Q$ | $\mathrm{SU}(2)$. In the case of complex multiplication, the normalizer of the diagonal circle | An element of trace $a_p/\sqrt p$ | All but finitely many primes of good reduction |
 
-## 段階 2: 切断の次数の公式
+## Stage 2: the degree formula for sections
 
-有限体上の曲線では、対角線と Frobenius のグラフの交点数が有理点の個数を与え、Lefschetz の跡公式によって Frobenius の固有値で表される。数体ではコホモロジーがまだないので、固有値に対応する量を、切断の空間の次数から取り出す。
+For a curve over a finite field, the intersection numbers of the diagonal with the graphs of Frobenius count rational points, and the Lefschetz trace formula expresses them in terms of eigenvalues of Frobenius. For number fields no cohomology is available yet, so the quantities corresponding to eigenvalues are extracted from the degrees of spaces of sections.
 
-時間 $x$ とラベル $g$ ごとに、零点の位数 $P(x,g)\ge0$ を指定する。 $P$ は有界で、有限の時間の範囲の外では 0 とする。 $T(w)$ の切断のうち、この条件を満たすものの空間を $K_w(P)$ とし、その次数の符号を変えたものを $h_w(P)$ と書く。条件を満たす切断が残る範囲 $w\gt\mu$ では、次の公式が成り立つ [[TensorCurveI26, 定理 1.2]](/references/#tensorcurvei26)。
+For each time $x$ and label $g$, prescribe an order of vanishing $P(x,g)\ge0$. Assume that $P$ is bounded and is 0 outside a bounded range of times. Let $K_w(P)$ be the space of sections in $T(w)$ that satisfy this condition, and write $h_w(P)$ for minus its degree. In the range $w\gt\mu$, where sections satisfying the condition remain, the following formula holds [[TensorCurveI26, Theorem 1.2]](/references/#tensorcurvei26).
 
 $$
 h_w(P)=(w-\mu)\nu+\frac12\sum_\rho\sum_{t\in\mathbb R}m_\rho(t)\lVert A_\rho(t)\rVert^2
 \qquad\text{(2)}
 $$
 
-| 記号 | 意味 |
+| Symbol | Meaning |
 |---|---|
-| $w-\mu$ | $K_w(P)$ の階数。 $\mu$ は $P$ の積分。 $G$ の測度は、全体が 1 の Haar 測度とする |
-| $\nu$ | $e^xP$ の積分 |
-| $\rho$ | $G$ の既約ユニタリ表現 |
-| $A_\rho(t)$ | $e^{x/2}P$ の、周波数 $t$ と表現 $\rho$ についての Fourier 変換。 $\lVert\cdot\rVert$ は Hilbert–Schmidt ノルム |
-| $m_\rho(t)$ | 0 以上の整数。 $P$ によらない |
+| $w-\mu$ | The rank of $K_w(P)$. Here $\mu$ is the integral of $P$, and $G$ carries the Haar measure of total mass 1 |
+| $\nu$ | The integral of $e^xP$ |
+| $\rho$ | An irreducible unitary representation of $G$ |
+| $A_\rho(t)$ | The Fourier transform of $e^{x/2}P$ at the frequency $t$ and the representation $\rho$. The norm $\lVert\cdot\rVert$ is the Hilbert–Schmidt norm |
+| $m_\rho(t)$ | A nonnegative integer that does not depend on $P$ |
 
-$m_\rho(t)$ は、 $\rho$ と $h_p$ から定まる Euler 積の、 $s=1/2+it$ での零点の位数に等しい（自明な $\rho$ では $s=1$ に極もある）。たとえば自明な $\rho$ では、 $\zeta$ 関数の自明でない零点の重複度になる。 $m_\rho(t)$ が整数になる理由は [調和形式のノート](/arithmetic-tensor-curve/harmonic-forms/#重複度が整数になる理由) にある。
+The number $m_\rho(t)$ equals the order of the zero at $s=1/2+it$ of the Euler product determined by $\rho$ and the $h_p$ (for trivial $\rho$ there is also a pole at $s=1$). For trivial $\rho$, for example, it is the multiplicity of a nontrivial zero of the $\zeta$ function. The reason why $m_\rho(t)$ is an integer is given in [Harmonic forms and zeros of L-functions](/arithmetic-tensor-curve/harmonic-forms/#重複度が整数になる理由).
 
-(2) の右辺の和は零点の側から次数を表す。一方、2 つの条件を離して課したときの次数には、素数での重なりが現れる。両者を比べると、素数の和と零点の和を結ぶ、Weil の明示公式に対応する式が得られる [[TensorCurveI26, 定理 13.4]](/references/#tensorcurvei26)。
+The sum on the right side of (2) expresses the degree in terms of zeros. On the other hand, when two conditions are imposed some distance apart, the degree reflects their overlap at primes. Comparing the two gives an identity between a sum over primes and a sum over zeros, the counterpart of Weil's explicit formula [[TensorCurveI26, Theorem 13.4]](/references/#tensorcurvei26).
 
-(2) で $t$ が実数に限られることは、零点の実部が $1/2$ であることを意味する。その理由は、 $K_w(P)$ の次数から決まる素数の和が、自明でない $\rho$ では有界になることにある。実部が $1/2$ より大きい零点があれば、この和は指数関数的に増大する [[TensorCurveI26, 補題 12.3、定理 15.1]](/references/#tensorcurvei26)。自明な表現と有限 Galois 群の表現については、Dedekind $\zeta$ 関数の Riemann 予想などを仮定する（[証明の前提](/proof-overview/strategy/#証明の前提)）。
+That $t$ is restricted to real numbers in (2) means that the zeros have real part $1/2$. The reason is that a certain sum over primes, determined by the degree of $K_w(P)$, is bounded for nontrivial $\rho$. A zero with real part greater than $1/2$ would make this sum grow exponentially [[TensorCurveI26, Lemma 12.3 and Theorem 15.1]](/references/#tensorcurvei26). For the trivial representation and representations of finite Galois groups, the Riemann hypothesis for Dedekind $\zeta$ functions and related results are assumed ([Inputs of the proof](/proof-overview/strategy/#証明の前提)).
 
-## 段階 3: 数論的テンソル曲線
+## Stage 3: the arithmetic tensor curve
 
-### 群 $K$
+### The group $K$
 
-曲線の全ての有限次 Galois 被覆をまとめると、Galois 群の逆極限が得られる。同じように、全ての marking をまとめて、1 つのコンパクト群 $K$ を作る。
+The finite Galois coverings of a curve, taken together, give an inverse limit of Galois groups. In the same way, all markings are combined into a single compact group $K$.
 
-問題になるのは、時間の進め方の基準が marking ごとに違いうることである。たとえば $G=\mathrm U(1)$ の marking があれば、時間 $x$ のラベルを $e^{icx}$ 倍に付け替えることで、 $h_p$ が $p^{ic}h_p$ に変わった別の marking が得られ、どちらを基準にするかが決まらない。このような付け替えは、 $\mathbb R$ から $G$ の中心への連続な準同型から生じるので、 $G$ の中心が有限群なら起こらない。段階 2 の結果を使うと、marking に現れる $G$ の中心は有限群であることが示される [[TensorCurveI26, 定理 17.4]](/references/#tensorcurvei26)。特に、 $G=\mathrm U(1)$ の marking は存在しない。
+The difficulty is that different markings may use different conventions for advancing time. Given a marking with $G=\mathrm U(1)$, for example, one could multiply the label at time $x$ by $e^{icx}$ and obtain another marking in which $h_p$ is replaced by $p^{ic}h_p$, and nothing would determine which of the two to take as the standard. Such relabelings come from continuous homomorphisms from $\mathbb R$ to the center of $G$, so they do not occur if the center of $G$ is finite. Using the results of stage 2, Paper I shows that the groups $G$ occurring in markings have finite center [[TensorCurveI26, Theorem 17.4]](/references/#tensorcurvei26). In particular, there is no marking with $G=\mathrm U(1)$.
 
-その結果、任意の 2 つの marking は共通の細分をもち、全ての marking の逆極限としてコンパクト群 $K$ が得られる [[TensorCurveI26, 定理 17.5]](/references/#tensorcurvei26)。 $Z=\mathbb R\times K$ とおく。有限 Galois 拡大の marking は、全射 $\gamma:K\to G_{\mathbb Q}$ を定める。 $\gamma$ の核は $K$ の単位元の連結成分 $K^\circ$ である [[TensorCurveVI26, 定理 82.1]](/references/#tensorcurvevi26)。Artin 表現は $G_{\mathbb Q}$ を経由する $K$ の表現に対応し、楕円曲線や Maass 形式は、 $K^\circ$ が自明でなく作用する表現に対応する。
+Consequently any two markings have a common refinement, and the compact group $K$ is obtained as the inverse limit over all markings [[TensorCurveI26, Theorem 17.5]](/references/#tensorcurvei26). Put $Z=\mathbb R\times K$. The markings of finite Galois extensions define a surjection $\gamma:K\to G_{\mathbb Q}$, and the kernel of $\gamma$ is the identity component $K^\circ$ of $K$ [[TensorCurveVI26, Theorem 82.1]](/references/#tensorcurvevi26). Artin representations correspond to representations of $K$ that factor through $G_{\mathbb Q}$. Elliptic curves and Maass forms correspond to representations on which $K^\circ$ acts nontrivially.
 
-### 軌道
+### Orbits
 
-空間の点は、ベクトル束や加群に、その点でのファイバーの次元を対応させる関数とみなせる。 $\mathop{\mathrm{Spec}}\mathbb Z$ の点 $p$ は、有限生成な加群 $M$ に $\dim_{\mathbb F_p}(M/pM)$ を対応させる。
+A point of a space can be viewed as a function that assigns to a vector bundle or a module the dimension of its fiber at that point. The point $p$ of $\mathop{\mathrm{Spec}}\mathbb Z$ assigns $\dim_{\mathbb F_p}(M/pM)$ to a finitely generated module $M$.
 
-| 加群 $M$ | 点 $p$ での値 | 点 $\ell\ne p$ での値 |
+| Module $M$ | Value at the point $p$ | Value at a point $\ell\ne p$ |
 |---|---|---|
 | $\mathbb Z$ | 1 | 1 |
 | $\mathbb Z/p$ | 1 | 0 |
 | $\mathbb Z/p^2$ | 1 | 0 |
 
-自由加群の値はどの点でも階数に等しく、点の違いは捩れをもつ加群に現れる。また、この値は剰余体を使わなくても求まる。 $M/p^kM$ の長さは、 $M=\mathbb Z$ なら $k$、 $M=\mathbb Z/p^2$ なら $\min(k,2)$ で、どちらも $k$ が小さい範囲では $k$ に比例し、その比例定数が上の表の値になる。
+For a free module the value is the rank at every point, and it is modules with torsion that distinguish the points. The value can also be found without using the residue field. The length of $M/p^kM$ is $k$ for $M=\mathbb Z$ and $\min(k,2)$ for $M=\mathbb Z/p^2$. Both are proportional to $k$ for small $k$, and the constant of proportionality is the value in the table.
 
-論文 I は、この方法で点を定める。素点 $v$ で、arithmetic bundle やその商 $M$ を実数の深さ $s$ まで還元し、 $s=0$ の近くでの長さの増加率を $\chi(M)$ とする。関数 $M\mapsto\chi(M)$ が、素点 $v$ に対応する点になる [[TensorCurveI26, §18–§19]](/references/#tensorcurvei26)。時間と $K$ は、 $M$ をずらすことで、このような関数に作用する。素点 $v$ から得られる点の全体 $X_v$ は、 $Z$ の 1 つの軌道である [[TensorCurveI26, 命題 19.10]](/references/#tensorcurvei26)。
+Paper I defines points by this method. At a place $v$, reduce an arithmetic bundle or a quotient $M$ of one to a real depth $s$, and let $\chi(M)$ be the rate of growth of the length near $s=0$. The function $M\mapsto\chi(M)$ is a point corresponding to the place $v$ [[TensorCurveI26, §18–§19]](/references/#tensorcurvei26). Time and $K$ act on such functions by shifting $M$. The set $X_v$ of all points obtained from a place $v$ is a single orbit of $Z$ [[TensorCurveI26, Proposition 19.10]](/references/#tensorcurvei26).
 
-| $v$ | 点を固定する元の $\mathbb R$ 成分 | $X_v$ を $K$ で割った空間 |
+| $v$ | $\mathbb R$-components of the elements fixing a point | Quotient of $X_v$ by $K$ |
 |---|---|---|
-| 素数 $p$ | $\log p$ の整数倍 | 長さ $\log p$ の円周 |
-| $\infty$ | 全ての実数 | 1 点 |
+| A prime $p$ | Integer multiples of $\log p$ | A circle of length $\log p$ |
+| $\infty$ | All real numbers | A single point |
 
-点の固定群については [局所 Langlands 群](/arithmetic-tensor-curve/local-langlands-groups/) で説明する。
+Stabilizers of points are explained in [Local Langlands groups](/arithmetic-tensor-curve/local-langlands-groups/).
 
-### 空間 $Y$ と商
+### The space $Y$ and its quotients
 
-最後に、素点ごとに得られた軌道 $X_v$ を含む 1 つの空間 $Y$ を作る。 $Y$ は前層として定義され、どの素点にも対応しない点も含む。2 つの点が等しいかどうかは、多項式の場合と同じように、零点の条件の包含関係で判定する（[点の区別](/arithmetic-tensor-curve/points-from-sections/#体上の多項式-点の区別)）。 $y'$ の近くで強い条件を満たす切断が、 $y$ の近くで弱い条件を自動的に満たすとき、 $y$ と $y'$ を等しいとみなす [[TensorCurveI26, 命題 21.15]](/references/#tensorcurvei26)。
+The last step is to build a single space $Y$ containing the orbits $X_v$ obtained from the individual places. It is defined as a presheaf and also contains points that do not correspond to any place. As with polynomials, inclusions between vanishing conditions decide whether two points are equal ([distinguishing points](/arithmetic-tensor-curve/points-from-sections/#体上の多項式-点の区別)). Two points $y$ and $y'$ are regarded as equal when every section satisfying a strong condition near $y'$ automatically satisfies a weak condition near $y$ [[TensorCurveI26, Proposition 21.15]](/references/#tensorcurvei26).
 
-数体 $F$ に対し、 $\gamma:K\to G_{\mathbb Q}$ による $G_F$ の逆像を $K_F$ とする。 $F$ の数論的テンソル曲線は、商 $\mathcal C_F=[K_F\backslash Y]$ である。1 つの空間になったことで、直積 $\mathcal C_F^n$ や $\mathcal C_F$ 上の局所系を考えられるようになる。
-
-
-
-
+For a number field $F$, let $K_F$ be the preimage of $G_F$ under $\gamma:K\to G_{\mathbb Q}$. The arithmetic tensor curve of $F$ is the quotient $\mathcal C_F=[K_F\backslash Y]$. Having a single space makes it possible to consider the products $\mathcal C_F^n$ and local systems on $\mathcal C_F$.

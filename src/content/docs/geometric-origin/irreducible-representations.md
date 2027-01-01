@@ -1,62 +1,60 @@
 ---
-title: "既約な Galois 表現の幾何的起源"
+title: "Geometric origin of irreducible Galois representations"
 ---
 
-数体 $F$ の絶対 Galois 群の $\ell$ 進表現のうち、幾何的なもの（有限個の素点の外で不分岐で、 $\ell$ の上の全ての素点で de Rham であるもの）は、代数多様体のコホモロジーから得られると予想されている。既約な Galois 表現については、これが [Fontaine–Mazur 予想](/background/motives-and-fontaine-mazur/#fontainemazur-予想の主張)である。既約でない Galois 表現については、成分をつなぐ拡大も代数多様体から得られるかが問題になる。
+Consider the geometric $\ell$-adic representations of the absolute Galois group of a number field $F$, that is, those that are unramified outside finitely many places and de Rham at every place above $\ell$. They are expected to come from the cohomology of algebraic varieties. For irreducible Galois representations this is the [Fontaine–Mazur conjecture](/background/motives-and-fontaine-mazur/#fontainemazur-予想の主張). For a Galois representation that is not irreducible, one must also ask whether the extensions connecting its constituents come from algebraic varieties.
 
-[Galois 表現と同変局所系の対応](/langlands-correspondence/galois-representations/) と、[Higgs 束との対応](/extensions-and-selmer-groups/higgs-bundles/) は、幾何的な Galois 表現を[数論的テンソル曲線](/arithmetic-tensor-curve/curve/) $\mathcal C_F$ 上の対象に対応させた。論文 XVI、XVI.A〜XVI.D、XVII は、 $F$ 上の代数多様体や代数的サイクルから Galois 表現を得る問題を扱う。
+The [correspondence between Galois representations and equivariant local systems](/langlands-correspondence/galois-representations/) and the [correspondence with Higgs bundles](/extensions-and-selmer-groups/higgs-bundles/) attach objects on the [arithmetic tensor curve](/arithmetic-tensor-curve/curve/) $\mathcal C_F$ to geometric Galois representations. Papers XVI, XVI.A–XVI.D and XVII treat the problem of obtaining Galois representations from algebraic varieties and algebraic cycles over $F$.
 
-| 対象 | 問題 | 論文 | 主張の範囲 |
+| Object | Problem | Paper | Scope of the claim |
 |---|---|---|---|
-| 既約な Galois 表現 | ある代数多様体のコホモロジーに現れるか | XVII | Hodge–Tate 重みが隣り合う 2 つの整数だけの場合。ほかの重みでは、像の Zariski 閉包についての条件を満たす場合 |
-| Galois 表現の拡大 | 代数多様体と閉部分多様体の対の、[相対コホモロジー](/geometric-origin/extensions-and-cycles/#冪根が定める拡大)から得られるか | XVI.B〜XVI.D | 正の Tate 捻りがある場合と、 $\mathbb Q$ 上の楕円曲線の Tate 加群をつなぐ場合 |
-| 代数多様体の対から得られる拡大 | どの種類のサイクルで表せるか | XVI.A | 必要な[高次 Chow 群](/geometric-origin/extensions-and-cycles/#サイクルが定める拡大) $\mathrm{CH}^b(Z,r)$ の、最小の $r$ |
-| 指定した多様体 $X$ の Selmer 群の元 | $X$ 上の代数的サイクルから得られるか | XVI | サイクルから得られる元の特徴づけ。全ての元が得られることは示していない |
+| Irreducible Galois representation | Does it occur in the cohomology of some algebraic variety? | XVII | The case where the Hodge–Tate weights are just two consecutive integers. For other weights, the case where the Zariski closure of the image satisfies a condition |
+| Extension of Galois representations | Does it come from the [relative cohomology](/geometric-origin/extensions-and-cycles/#冪根が定める拡大) of a pair consisting of an algebraic variety and a closed subvariety? | XVI.B–XVI.D | The case of a positive Tate twist, and extensions connecting Tate modules of elliptic curves over $\mathbb Q$ |
+| Extension obtained from a pair of algebraic varieties | What kind of cycle represents it? | XVI.A | The least $r$ for which the [higher Chow group](/geometric-origin/extensions-and-cycles/#サイクルが定める拡大) $\mathrm{CH}^b(Z,r)$ suffices |
+| Element of the Selmer group of a given variety $X$ | Does it come from an algebraic cycle on $X$? | XVI | A characterization of the elements that come from cycles. The paper does not show that every element does |
 
-初めの 3 つでは、多様体を自由に選んでよい。最後の問題では、多様体が初めに指定されている。このファイルでは論文 XVII を扱う。残りの 3 つは [Galois 表現の拡大とサイクル](/geometric-origin/extensions-and-cycles/) で扱う。
+In the first three problems the variety may be chosen freely. In the last one it is given in advance. This page covers Paper XVII. The other three problems are the subject of [Extensions of Galois representations and cycles](/geometric-origin/extensions-and-cycles/).
 
-このファイルでは、論文に合わせて、円分指標の Hodge–Tate 重みを 1 とする。ほかのノートの規約とは、符号が逆になる。
+On this page the cyclotomic character has Hodge–Tate weight 1, as in the paper. The sign is opposite to the convention of the other notes.
 
-## 例: 虚数乗法をもつ楕円曲線
+## Example: an elliptic curve with complex multiplication
 
-楕円曲線 $E/F$ の Tate 加群 $V_\ell E$ は、 $E$ の 1 次のコホモロジーの双対で、Hodge–Tate 重みは 0 と 1 である。
+The Tate module $V_\ell E$ of an elliptic curve $E/F$ is dual to the first cohomology of $E$, and its Hodge–Tate weights are 0 and 1.
 
-$E:y^2=x^3-x$ を $\mathbb Q(i)$ 上で考えると、 $(x,y)\mapsto(-x,iy)$ が $E$ に作用する。係数を $\overline{\mathbb Q}_\ell$ に広げた $V_\ell E$ は、この作用の固有値 $i$ と $-i$ により、1 次元の Galois 表現 2 つに分かれる。それぞれの Galois 表現は、2 つの埋め込み $\mathbb Q(i)\hookrightarrow\overline{\mathbb Q}_\ell$ の一方で重み 0、他方で重み 1 をもつ。1 次元の Galois 表現は、どちらの埋め込みでも重みを 1 つしかもたないが、全ての埋め込みを合わせると $\lbrace0,1\rbrace$ になる。
+Consider $E:y^2=x^3-x$ over $\mathbb Q(i)$, where $(x,y)\mapsto(-x,iy)$ acts on $E$. After extension of coefficients to $\overline{\mathbb Q}_\ell$, the eigenvalues $i$ and $-i$ of this action split $V_\ell E$ into two one-dimensional Galois representations. Each of them has weight 0 at one of the two embeddings $\mathbb Q(i)\hookrightarrow\overline{\mathbb Q}_\ell$ and weight 1 at the other. A one-dimensional Galois representation has only one weight at each embedding, but the weights at all the embeddings together form the set $\lbrace0,1\rbrace$.
 
-この 1 次元の Galois 表現の一方だけから、 $E$ は同種を除いて決まる [[TensorCurveXVII26, §1]](/references/#tensorcurvexvii26)。この例では、楕円曲線が初めに与えられている。XVII の主定理は、初めに Galois 表現だけが与えられたときに、Hodge–Tate 重みの条件から、対応するアーベル多様体が存在することを主張する。
+Either of these one-dimensional Galois representations alone determines $E$ up to isogeny [[TensorCurveXVII26, §1]](/references/#tensorcurvexvii26). In this example the elliptic curve is given at the start. The main theorem of Paper XVII claims that when only a Galois representation is given, the condition on its Hodge–Tate weights implies the existence of a corresponding abelian variety.
 
-## 論文 XVII の主張
+## The claims of Paper XVII
 
-$V$ を、 $\overline{\mathbb Q}_\ell$ を係数とする既約で幾何的な Galois 表現とし、全ての埋め込みでの Hodge–Tate 重みを集めた集合が $\lbrace0,1\rbrace$ であるとする。このとき、 $F$ 上単純なアーベル多様体 $A$ があり、 $V$ は $V_\ell A\otimes\overline{\mathbb Q}_\ell$ の直和因子になる。 $A$ は、 $F$ 上の同種を除いて 1 つに決まる [[TensorCurveXVII26, 定理 1.1]](/references/#tensorcurvexvii26)。数体 $F$ と、Galois 表現の次元には、制限がない。
+Let $V$ be an irreducible geometric Galois representation with coefficients in $\overline{\mathbb Q}_\ell$, and suppose that the set of its Hodge–Tate weights at all embeddings is $\lbrace0,1\rbrace$. Then there is an abelian variety $A$, simple over $F$, such that $V$ is a direct summand of $V_\ell A\otimes\overline{\mathbb Q}_\ell$. The variety $A$ is unique up to isogeny over $F$ [[TensorCurveXVII26, Theorem 1.1]](/references/#tensorcurvexvii26). There is no restriction on the number field $F$ or on the dimension of the Galois representation.
 
-| | 数体 | 次元 | 方法 |
+| | Number field | Dimension | Method |
 |---|---|---|---|
-| 2025 年以前の主な結果 [[Kisin09]](/references/#kisin09)、[[Taylor02]](/references/#taylor02) | $\mathbb Q$、総実体 | 2 | 保型形式との対応と、モジュラー曲線や志村多様体 |
-| 論文 XVII | 全ての数体 | 制限なし | Frobenius の固有値の比が一致するアーベル多様体の構成 |
+| Main results before 2026 [[Kisin09]](/references/#kisin09), [[Taylor02]](/references/#taylor02) | $\mathbb Q$, totally real fields | 2 | Correspondence with automorphic forms, and modular curves or Shimura varieties |
+| Paper XVII | All number fields | No restriction | Construction of an abelian variety with the same ratios of Frobenius eigenvalues |
 
-2025 年以前の結果は、奇な Galois 表現であることなどの条件も必要とする。一方、Hodge–Tate 重みは $\lbrace0,1\rbrace$ に限らない。
+The results before 2026 also require further conditions, for example that the Galois representation be odd. On the other hand, they are not limited to Hodge–Tate weights $\lbrace0,1\rbrace$.
 
-## 証明の考え方
+## Idea of the proof
 
-2025 年以前の方法では、 $V$ が保型的であることを示し、志村多様体のコホモロジーから多様体を得ていた。総実体と CM 体以外の数体では、 $\mathrm{GL}_n$ の保型表現を志村多様体のコホモロジーに実現する方法がない。XVII は、志村多様体を使わず、アーベル多様体を次の順に見つける [[TensorCurveXVII26, §1.3]](/references/#tensorcurvexvii26)。
+The methods used before 2026 show that $V$ is automorphic and then obtain a variety from the cohomology of a Shimura variety. Over number fields that are neither totally real nor CM, there is no known way to realize automorphic representations of $\mathrm{GL}_n$ in the cohomology of Shimura varieties. Paper XVII does not use Shimura varieties. It finds the abelian variety in the following steps [[TensorCurveXVII26, §1.3]](/references/#tensorcurvexvii26).
 
-1. $V$ の Frobenius の固有値の比と同じ比をもつ有限体上のアーベル多様体を、多くの素数で見つける。次に、その比を十分多くの素数で実現する、数体上のアーベル多様体 $B$ を 1 つ選ぶ。
-2. 比が十分多くの素数で一致することから、スカラーを除いた $V$ への作用が $V_\ell B$ から得られることを示す。
-3. スカラーの作用は、Hodge 構造の側で合わせる。重みが 0 と 1 だけなら、できあがる Hodge 構造は、あるアーベル多様体の $H_1$ になる。
+1. At many primes, find an abelian variety over a finite field whose Frobenius eigenvalues have the same ratios as those of $V$. Then choose a single abelian variety $B$ over a number field that realizes these ratios at sufficiently many primes.
+2. From the agreement of the ratios at sufficiently many primes, show that the action on $V$ modulo scalars comes from $V_\ell B$.
+3. Adjust the action of scalars on the side of Hodge structures. If the weights are only 0 and 1, the resulting Hodge structure is the $H_1$ of an abelian variety.
 
-数論的テンソル曲線は、手順 1 で、多くの素数での Frobenius の固有値を同時に比べるために使われる。この議論は、Dedekind $\zeta$ 関数の Riemann 予想を、別の原稿 [[ERH26]](/references/#erh26) から引用して前提とする（[証明の考え方](/background/proofs-of-rh-2026/)）。
+The arithmetic tensor curve is used in step 1, to compare Frobenius eigenvalues at many primes simultaneously. The argument takes the Riemann hypothesis for Dedekind $\zeta$ functions as an input, citing a separate manuscript [[ERH26]](/references/#erh26) ([ideas of the proof](/background/proofs-of-rh-2026/)).
 
-## ほかの Hodge–Tate 重み
+## Other Hodge–Tate weights
 
-重みの範囲が広い Galois 表現でも、アーベル多様体の Tate 加群から、テンソル積、双対、部分商などの操作で得られるものがある。例えば、虚数乗法をもたない楕円曲線の対称冪 $\mathrm{Sym}^kV_\ell E$ は、重み $0,1,\ldots,k$ をもつが、重みが $\lbrace0,1\rbrace$ の $V_\ell E$ から作られる。
+Some Galois representations with a wider range of weights can also be obtained from Tate modules of abelian varieties by tensor products, duals, subquotients and similar operations. For example, the symmetric power $\mathrm{Sym}^kV_\ell E$ of an elliptic curve without complex multiplication has weights $0,1,\ldots,k$, but it is built from $V_\ell E$, whose weights are $\lbrace0,1\rbrace$.
 
-XVII は、半単純で幾何的な Galois 表現 $V$ について、像の Zariski 閉包から得られる単純群 $J$ を調べる。 $V$ の Hodge–Tate 重みの差のうち、 $J$ から生じる部分は、 $J$ の極大トーラスの（有理的な）余指標で表される。余指標は、 $F$ の埋め込みごとに定まる。これらの全ての余指標について、測った重みの差が 1 以下である $J$ の既約表現を、**許容される**表現と呼ぶ。 $\mathrm{Sym}^kV_\ell E$ の場合、 $J=\mathrm{SL}_2$ で、2 次元の標準表現が許容される。
+For a semisimple geometric Galois representation $V$, Paper XVII studies the simple groups $J$ obtained from the Zariski closure of the image. The part of the differences between the Hodge–Tate weights of $V$ that comes from $J$ is described by (rational) cocharacters of a maximal torus of $J$, which are determined for each embedding of $F$. An irreducible representation of $J$ is called **allowed** if, for all these cocharacters, its weights differ by at most 1. For $\mathrm{Sym}^kV_\ell E$ we have $J=\mathrm{SL}_2$, and the two-dimensional standard representation is allowed.
 
-| 各 $J$ についての条件 | 結論 |
+| Condition on each $J$ | Conclusion |
 |---|---|
-| $V$ の $J$ への制限が、許容される表現から、テンソル積などの操作で得られる | $V$ は、アーベル多様体の Tate 加群から同じ操作で得られる。逆も成り立つ [[TensorCurveXVII26, 定理 1.2]](/references/#tensorcurvexvii26) |
-| 許容される表現の中に、自明でないものがある | $V$ は、滑らかで射影的な多様体のコホモロジー（Tate 捻りを付けたもの）から得られる [[TensorCurveXVII26, 定理 1.3]](/references/#tensorcurvexvii26) |
+| The restriction of $V$ to $J$ is obtained from allowed representations by tensor products and similar operations | $V$ is obtained from Tate modules of abelian varieties by the same operations. The converse also holds [[TensorCurveXVII26, Theorem 1.2]](/references/#tensorcurvexvii26) |
+| Some allowed representation is nontrivial | $V$ comes from the cohomology of a smooth projective variety, up to a Tate twist [[TensorCurveXVII26, Theorem 1.3]](/references/#tensorcurvexvii26) |
 
-許容される自明でない表現をもたない単純群が現れる場合は、示されていない。このため、一般の重みでの Fontaine–Mazur 予想は、未解決である。
-
-
+Nothing is shown when a simple group without nontrivial allowed representations occurs. The Fontaine–Mazur conjecture for general weights therefore remains open.
