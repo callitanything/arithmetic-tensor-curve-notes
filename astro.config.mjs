@@ -35,7 +35,7 @@ export default defineConfig({
       ],
       locales: { root: { label: 'English', lang: 'en' }, ja: { label: '日本語', lang: 'ja' } },
       customCss: ['katex/dist/katex.min.css', './src/styles/site.css'],
-      components: { Footer: './src/components/Footer.astro' },
+      components: { Footer: './src/components/Footer.astro', PageTitle: './src/components/PageTitle.astro' },
       social: [{ icon: 'github', label: 'GitHub', href: `https://github.com/callitanything/${repository}` }],
       sidebar,
     }),

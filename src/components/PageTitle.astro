@@ -1,0 +1,32 @@
+---
+// On a phone, Starlight leaves the language menu only at the end of the mobile menu, and readers who
+// follow a shared link land on any page. The notes themselves are not the place for this link, because
+// the same text is also read in the repository.
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.slice(base.length).replace(/index\.html$/, '');
+const other =
+	Astro.currentLocale === 'ja'
+		? { lang: 'en', label: 'English', href: base + (path.replace(/^\/ja(?=\/|$)/, '') || '/') }
+		: { lang: 'ja', label: '日本語', href: `${base}/ja${path}` };
+---
+
+<a class="other-language" hreflang={other.lang} lang={other.lang} href={other.href}>{other.label}</a>
+<Default />
+
+<style>
+	.other-language {
+		display: block;
+		width: fit-content;
+		margin-inline-start: auto;
+		/* Take back most of the top margin of the title. */
+		margin-bottom: -0.75rem;
+		padding-block: 0.25rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-text-accent);
+	}
+	/* From this width on, the header shows the language menu. */
+	@media (min-width: 50rem) {
+		.other-language { display: none; }
+	}
+</style>

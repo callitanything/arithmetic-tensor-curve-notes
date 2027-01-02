@@ -13,6 +13,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 function localLinks(html: string, page: string, japanese: boolean) {
   return html.replace(/(<a [^>]*?href=")([^"]*)"/g, (all, open, href) => {
+    // The link of PageTitle.astro leads to the other language on purpose.
+    if (open.includes('hreflang=')) return all;
     const [path, fragment] = href.split('#');
     if (path && !path.startsWith(`${base}/`)) return all;
     const prefixed = `${path}/`.startsWith(`${base}/ja/`);
